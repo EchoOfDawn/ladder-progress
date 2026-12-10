@@ -146,13 +146,13 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function chart(m){
     var W=520,H=250,L=44,R=16,T=16,B=30,pts=m.points,n=pts.length;
     var extra=m.proj?Math.min(6,Math.ceil(m.proj.days)):0,slots=Math.max(1,n-1+extra);
-    var hi=Math.max.apply(null,pts.map(function(p){return p.value;}).concat([m.line]))*1.14||1;
+    var hi=Math.max.apply(null,pts.map(function(p){return p.value;}).concat(m.line==null?[]:[m.line]))*1.14||1;
     function px(i){return L+(W-L-R)*(i/slots);}function py(v){return T+(H-T-B)*(1-v/hi);}
     var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':m.title+' by day'});
     [0,0.5,1].forEach(function(f){var v=hi/1.14*f;
       s.appendChild(sv('line',{x1:L,y1:py(v),x2:W-R,y2:py(v),stroke:'var(--grid)'}));
       s.appendChild(sv('text',{x:L-7,y:py(v)+4,'font-size':12,fill:'var(--muted)','text-anchor':'end'},fmt(v)));});
-    s.appendChild(sv('line',{x1:L,y1:py(m.line),x2:W-R,y2:py(m.line),stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'6 5'}));
+    if(m.line!=null)s.appendChild(sv('line',{x1:L,y1:py(m.line),x2:W-R,y2:py(m.line),stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'6 5'}));
     var full=[];pts.forEach(function(p,i){if(p.complete)full.push([i,p.value]);});
     if(full.length>1)s.appendChild(sv('polyline',{fill:'none',stroke:'var(--data)','stroke-width':2.5,'stroke-linejoin':'round',points:full.map(function(f){return px(f[0]).toFixed(1)+','+py(f[1]).toFixed(1);}).join(' ')}));
     full.forEach(function(f){var c=sv('circle',{cx:px(f[0]),cy:py(f[1]),r:4,fill:'var(--data)'});c.appendChild(sv('title',null,dayLabel(pts[f[0]].day)+': '+fmt(f[1])+m.unit));s.appendChild(c);});
@@ -201,6 +201,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       more.appendChild(el('p',{class:'dim'},WORD[x.trend]+'. Last full day '+fmt(x.lastFull)+x.unit+(x.today!=null?', today so far '+fmt(x.today)+x.unit:'')+'. Worst day '+fmt(x.worst)+x.unit+'. Finish line '+x.lineText+'.'));
       more.appendChild(chart(x));
       more.appendChild(el('p',{class:'dim'},x.projection+'. Read from '+x.source+'.'));
+      if(x.companion){more.appendChild(el('h3',null,x.companion.title));more.appendChild(chart(x.companion));more.appendChild(el('p',{class:'dim'},x.companion.note+'.'));}
     });
     d.appendChild(more);
     return d;

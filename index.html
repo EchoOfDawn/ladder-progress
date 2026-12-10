@@ -10,14 +10,14 @@
   --bg:#f3f5f8; --card:#ffffff; --ink:#141b24; --muted:#5a6676; --rule:#dde2e9; --grid:#eceff4;
   --data:#3b5b92; --track:#dfe6f1; --rail:#c3ccd9;
   --closer:#12723a; --closer-bg:#e1f3e7; --flat:#5a6676; --flat-bg:#e9edf2; --further:#b3261e; --further-bg:#fce6e4;
-  --draft:#8a5a00;
+  --draft:#8a5a00; --hold:#b26a00; --hold-bg:#fff3dc;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0f141b; --card:#18202a; --ink:#e9eef4; --muted:#9ba7b6; --rule:#2a3542; --grid:#222c38;
     --data:#8fb0e8; --track:#2a3a52; --rail:#3a4757;
     --closer:#5ed08b; --closer-bg:#143323; --flat:#aab5c2; --flat-bg:#27313d; --further:#ff8d83; --further-bg:#3c1b19;
-    --draft:#e6b85c;
+    --draft:#e6b85c; --hold:#f0b44c; --hold-bg:#3a2c10;
   }
 }
 *{box-sizing:border-box}
@@ -50,6 +50,13 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .t svg{width:100%;height:100%}
 .t.small{width:18px;height:18px}
 
+/* held now */
+.hold{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--hold);background:var(--hold-bg);color:var(--ink);font:inherit;font-weight:650;font-size:14.5px;cursor:pointer;text-align:left}
+.hold svg{flex:none;width:18px;height:18px;color:var(--hold)}
+.hold .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hold .nums{display:flex;gap:4px;flex:none}
+.badge.held{box-shadow:0 0 0 3px var(--hold)}
+.heldbox{border-left:3px solid var(--hold);padding:2px 0 2px 10px;margin:10px 0 4px}
 /* the ladder */
 .ladder{border-left:6px solid var(--rail);border-right:6px solid var(--rail);border-radius:6px;background:var(--card)}
 details.rung{border-bottom:5px solid var(--rail)}
@@ -97,6 +104,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
 <main>
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
+  <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
   <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span>worst day</span><span>finish line <i class="draft">(draft)</i></span></span><span class="k-chip">projected</span></div>
   <div class="grp">Whole pipeline</div>
@@ -186,7 +194,8 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var d=el('details',{class:'rung',name:'rung'});
     var s=el('summary',{'aria-label':(r.n?'Rung '+r.n+', ':'')+r.short+': '+head(r.head)+' '+r.caption+' '+r.headLabel+', '+WORD[r.trend]+', '+Math.round(r.progress*100)+' percent of the way'+(r.chip?', projected '+r.chip:', no projected date')});
     var who=el('div',{class:'who'});
-    if(r.n)who.appendChild(el('span',{class:'badge'},String(r.n)));
+    var hs=(r.n&&data.holds||[]).filter(function(x){return x.rungs.indexOf(r.n)>=0;});
+    if(r.n)who.appendChild(el('span',{class:'badge'+(hs.length?' held':'')},String(r.n)));
     who.appendChild(el('span',{class:'short'},r.short));
     s.appendChild(who);
     var val=el('div',{class:'val'});
@@ -207,6 +216,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     more.appendChild(el('p',null,r.name));
     more.appendChild(el('p',{class:'dim'},'Finish line (draft): '+r.finish+'.'));
     if(r.chip)more.appendChild(el('p',{class:'dim'},'Date shown, '+r.chip+': '+r.chipFor+'.'));
+    hs.forEach(function(x){var b=el('div',{class:'heldbox'});b.appendChild(el('p',null,'Held now by: '+x.short+' (since '+dayLabel(x.since)+').'));b.appendChild(el('p',{class:'dim'},x.detail+' Released when: '+x.releases.charAt(0).toLowerCase()+x.releases.slice(1)+'. Checked '+data.holdsChecked+' PT.'));more.appendChild(b);});
     if(!r.measures.length){
       more.appendChild(el('p',null,r.reading+'.'));
       more.appendChild(el('p',{class:'dim'},r.projection+'. Read from '+r.source+'.'));
@@ -228,6 +238,12 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var gh=document.getElementById('gauges');
     data.gauges.forEach(function(g){gh.appendChild(gauge(g,data.measures[g.measure]));});
     var lh=document.getElementById('ladder');
+    var hh=document.getElementById('holds');
+    function pause(){var s=sv('svg',{viewBox:'0 0 18 18',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','aria-hidden':'true'});s.appendChild(sv('circle',{cx:9,cy:9,r:7.5,'stroke-width':1.8}));s.appendChild(sv('path',{d:'M7 6v6M11 6v6'}));return s;}
+    if(data.holds===null){var u=el('div',{class:'hold'});u.appendChild(pause());u.appendChild(el('span',{class:'lbl'},'Holds: not read'));hh.appendChild(u);}
+    (data.holds||[]).forEach(function(x){var b=el('button',{class:'hold',type:'button','aria-label':'Held now: '+x.short+', holding rungs '+x.rungs.join(', ')+'. Open the first.'});
+      b.appendChild(pause());b.appendChild(el('span',{class:'lbl'},'Held: '+x.short));var ns=el('span',{class:'nums'});x.rungs.forEach(function(n){ns.appendChild(el('span',{class:'badge held'},String(n)));});b.appendChild(ns);
+      b.addEventListener('click',function(){var k='#r'+x.rungs[0];if(location.hash===k)go(true);else location.hash=k;});hh.appendChild(b);});
     var rows=[];
     function add(host,r){var d=rung(r,data);d.id=r.slug;if(r.n)d.setAttribute('data-alt','r'+r.n);rows.push(d);host.appendChild(d);
       d.addEventListener('toggle',function(){if(d.open)rows.forEach(function(o){if(o!==d)o.open=false;});});}

@@ -1,31 +1,53 @@
 {
- "updated": "10 Dec, 11:24 PT",
+ "updated": "10 Dec, 12:48 PT",
  "today": "2026-12-10",
  "holds": [
   {
-   "short": "Merges stranded",
+   "short": "Studio: no pass since 09:17",
    "rungs": [
-    3
+    5
    ],
    "since": "2026-12-10",
-   "detail": "A change passed its full run at 11:18 but cannot merge: a repository check on release-note wording is red, which the full run does not look at. No change has merged since 09:59. The test line itself is moving again: the M5 has taken work since 11:18, and the Studio now starts runs on one disk rule (27 GB free or more) until 13:00.",
-   "releases": "That check passes and the waiting change merges"
+   "auto": true,
+   "detail": "The Studio has not passed a full test run for 3.5 hours (last pass 10 Dec 09:17). While that lasts the other test machine carries every change alone. Read from the test run journal at each rebuild",
+   "releases": "The Studio passes a full run"
+  },
+  {
+   "short": "Passed, not merged",
+   "rungs": [
+    3,
+    6
+   ],
+   "since": "2026-12-10",
+   "detail": "A change that passed its full run at 11:18 was still not merged at 12:47, an hour and a half later: a repository check the full run does not look at is red. One change has merged since 09:59, at 12:25. A fix that runs that check before the long test is waiting in the line.",
+   "releases": "The waiting change merges"
   }
  ],
- "holdsChecked": "2026-12-10 11:25",
+ "holdsChecked": "2026-12-10 12:48",
  "notes": [
   {
    "rungs": [
-    1,
-    6
+    1
    ],
-   "text": "All four machines were updated to the same version between 10:27 and 10:55 on 10 Dec. The Studio needed one refused attempt and hand repair, so today is not a clean update."
+   "text": "All four machines were updated to the same version between 10:27 and 10:55 on 10 Dec. The Studio needed one refused attempt and hand repair, so today is not a clean update. A second update is planned for about 13:15 (M5) and 13:45 (Studio)."
   },
   {
    "rungs": [
     2
    ],
-   "text": "All four machines were updated between 10:27 and 10:55 on 10 Dec; stalls from 10:27 on are the first evidence for the fixes. The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load and being restarted by hand, not server stalls; they are on its chart and do not count toward this rung."
+   "text": "Since the 10:27 update: 1 Studio stall (11:40) and 1 on the M5 (10:46, during its update). The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load and being restarted by hand, not server stalls; they do not count toward this rung."
+  },
+  {
+   "rungs": [
+    4
+   ],
+   "text": "One working session was closed for its age at 12:32 on 10 Dec while it was in use, and was restarted by hand at 12:45."
+  },
+  {
+   "rungs": [
+    5
+   ],
+   "text": "The Studio's runs ended at the 40-minute limit on its unit tests twice on 10 Dec. Its unit tests went from 2 workers to 3 at 11:24 and its end-to-end tests from 1 part to 2; no Studio run has passed on the new settings yet. Studio disk is back to 69 GB free."
   }
  ],
  "gauges": [
@@ -81,7 +103,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 17.4,
+   "head": 16.7,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -156,7 +178,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 17.4,
+   "head": 16.7,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -234,7 +256,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 19,
+   "today": 20,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -288,7 +310,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 19,
+     "value": 20,
      "complete": false
     }
    ]
@@ -310,9 +332,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 17.4,
+   "today": 16.7,
    "progress": 0.709,
-   "head": 17.4,
+   "head": 16.7,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -364,7 +386,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 17.4,
+     "value": 16.7,
      "complete": false
     }
    ],
@@ -513,9 +535,9 @@
    "proj": null,
    "worst": 30.2,
    "lastFull": 29.7,
-   "today": 30.3,
+   "today": 30.2,
    "progress": 0.025,
-   "head": 30.3,
+   "head": 30.2,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -567,7 +589,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 30.3,
+     "value": 30.2,
      "complete": false
     }
    ]
@@ -585,7 +607,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 33,
-   "today": 13,
+   "today": 14,
    "progress": 0.864,
    "head": 33,
    "headLabel": "yesterday",
@@ -639,7 +661,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 13,
+     "value": 14,
      "complete": false
     }
    ]
@@ -788,7 +810,7 @@
    "proj": null,
    "worst": 10,
    "lastFull": 3,
-   "today": 0,
+   "today": 1,
    "progress": 0.7,
    "head": 3,
    "headLabel": "yesterday",
@@ -842,7 +864,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 0,
+     "value": 1,
      "complete": false
     }
    ]

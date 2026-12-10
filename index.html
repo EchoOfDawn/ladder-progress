@@ -34,7 +34,7 @@ h1{font-size:22px;line-height:1.2;margin:0}
 .gauge{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 6px 8px;text-align:center}
 .gauge svg{display:block;width:100%;max-width:104px;height:auto;margin:0 auto}
 .g-label{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px}
-.g-target{font-size:11.5px;color:var(--muted)}
+.g-target{font-size:12.5px;color:var(--muted)}
 
 /* trend marks: colour and arrow direction say the same thing */
 .t{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;flex:none}
@@ -57,15 +57,15 @@ summary:focus-visible{outline:2px solid var(--data);outline-offset:-2px}
 .spark{flex:none;width:72px;height:24px}
 .val{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .big{font-size:24px;font-weight:700;line-height:1;text-align:right}
-.cap{display:block;font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.2;margin-top:2px;text-align:right}
+.cap{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.2;margin-top:2px;text-align:right}
 .barline{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
 .bar{position:relative;flex:1;height:10px;border-radius:5px;background:var(--track)}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--data);min-width:4px}
 .bar b{position:absolute;right:-1px;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
 .chip{flex:none;min-width:58px;text-align:center;font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--flat-bg);color:var(--ink)}
-.chip.none{color:var(--muted);font-weight:500}
-.key{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:6px 8px 0}
-.key span{display:inline-flex;align-items:center;gap:5px}
+.chip.none{color:var(--muted);font-weight:500;background:transparent;border:1px dashed var(--rule)}
+.key{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:6px 16px 0}
+.k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}.k-chip{flex:none;min-width:58px;text-align:center}
 .draft{color:var(--draft);font-weight:650}
 
 /* reveal */
@@ -92,7 +92,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
-  <div class="key"><span>worst day</span><span>bar: how far to the finish line <i class="draft">(draft)</i></span></div>
+  <div class="key"><span class="k-sp"></span><span class="k-bar"><span>worst day</span><span>finish line <i class="draft">(draft)</i></span></span><span class="k-chip">projected</span></div>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
 </main>
 <script>
@@ -105,12 +105,12 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function head(v){if(v==null)return '–';return v>=100?Math.round(v).toString():fmt(v);}
   function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
-  // closer: arrow toward the finish line (right). further: arrow away (left). flat: level bar.
+  // closer: green arrow rising. further: red arrow falling. flat: grey level bar.
   function trendMark(trend,small){
     var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
     var s=sv('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'});
-    if(trend==='closer'){s.appendChild(sv('path',{d:'M2.5 8h11M9 3.5 13.5 8 9 12.5'}));}
-    else if(trend==='further'){s.appendChild(sv('path',{d:'M13.5 8h-11M7 3.5 2.5 8 7 12.5'}));}
+    if(trend==='closer'){s.appendChild(sv('path',{d:'M3.5 12.5 12.5 3.5M6 3.5h6.5V10'}));}
+    else if(trend==='further'){s.appendChild(sv('path',{d:'M3.5 3.5 12.5 12.5M12.5 6v6.5H6'}));}
     else{s.appendChild(sv('path',{d:'M3.5 8h9'}));}
     w.appendChild(s);return w;
   }
@@ -184,7 +184,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     bl.appendChild(spark(m));
     var bar=el('div',{class:'bar'});var fill=el('i');fill.style.width=Math.round(r.progress*100)+'%';bar.appendChild(fill);bar.appendChild(el('b'));
     bl.appendChild(bar);
-    bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'–'));
+    bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'no date'));
     s.appendChild(bl);
     d.appendChild(s);
 
@@ -211,7 +211,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var gh=document.getElementById('gauges');
     data.gauges.forEach(function(g){gh.appendChild(gauge(g,data.measures[g.measure]));});
     var lh=document.getElementById('ladder');
-    data.rungs.forEach(function(r){lh.appendChild(rung(r,data));});
+    data.rungs.forEach(function(r){var d=rung(r,data);d.id='r'+r.n;if(location.hash==='#r'+r.n)d.open=true;lh.appendChild(d);});
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});
 })();

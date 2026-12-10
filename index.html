@@ -138,11 +138,11 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
 
   function gauge(g,m){
     var box=el('a',{class:'gauge',href:'#'+g.row,'aria-label':g.label+': open the history'});
-    var r=40,c=2*Math.PI*r,p=Math.max(0.02,m.progress);
+    var r=40,c=2*Math.PI*r,p=Math.max(0.015,Math.min(1,m.head/g.scale)),ta=(360*Math.min(1,m.line/g.scale))%360;
     var s=sv('svg',{viewBox:'0 0 104 104',role:'img','aria-label':g.label+': '+head(m.head)+m.unit+' '+m.headLabel+', finish line '+g.target+', '+WORD[m.trend]});
     s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--track)','stroke-width':10}));
     s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--data)','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(c*p).toFixed(1)+' '+c.toFixed(1),transform:'rotate(-90 52 52)'}));
-    s.appendChild(sv('line',{x1:52,y1:4,x2:52,y2:20,stroke:'var(--ink)','stroke-width':3,'stroke-linecap':'round'}));
+    s.appendChild(sv('line',{x1:52,y1:3,x2:52,y2:21,stroke:'var(--ink)','stroke-width':3.5,'stroke-linecap':'round',transform:'rotate('+ta.toFixed(1)+' 52 52)'}));
     s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?Math.round(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));
     box.appendChild(s);

@@ -1,27 +1,31 @@
 {
- "updated": "10 Dec, 11:21 PT",
+ "updated": "10 Dec, 11:24 PT",
  "today": "2026-12-10",
  "holds": [
   {
-   "short": "Test line stuck",
+   "short": "Merges stranded",
    "rungs": [
-    3,
-    5
+    3
    ],
    "since": "2026-12-10",
-   "detail": "No full run has finished since 09:57. The Studio run was restarted four times by today's update steps, and the M5 has been passed over for work twice since 10:59 because its load could not be read. The Studio is also at 27 to 29 GB of free disk, and runs have been held off it and released seven times today as it crosses the 28 GB line. Five changes are waiting.",
-   "releases": "A full run finishes and the M5 takes work again"
+   "detail": "A change passed its full run at 11:18 but cannot merge: a repository check on release-note wording is red, which the full run does not look at. No change has merged since 09:59. The test line itself is moving again: the M5 has taken work since 11:18, and the Studio now starts runs on one disk rule (27 GB free or more) until 13:00.",
+   "releases": "That check passes and the waiting change merges"
   }
  ],
- "holdsChecked": "2026-12-10 11:15",
+ "holdsChecked": "2026-12-10 11:25",
  "notes": [
   {
    "rungs": [
     1,
-    2,
     6
    ],
-   "text": "All four machines were updated to the same version between 10:27 and 10:55 on 10 Dec. The Studio needed one refused attempt and hand repair, so today is not a clean update. Stalls and refused messages from 10:27 on are the first evidence for the fixes."
+   "text": "All four machines were updated to the same version between 10:27 and 10:55 on 10 Dec. The Studio needed one refused attempt and hand repair, so today is not a clean update."
+  },
+  {
+   "rungs": [
+    2
+   ],
+   "text": "All four machines were updated between 10:27 and 10:55 on 10 Dec; stalls from 10:27 on are the first evidence for the fixes. The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load and being restarted by hand, not server stalls; they are on its chart and do not count toward this rung."
   }
  ],
  "gauges": [
@@ -77,7 +81,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 13.6,
+   "head": 17.4,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -152,7 +156,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 13.6,
+   "head": 17.4,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -306,9 +310,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 13.6,
+   "today": 17.4,
    "progress": 0.709,
-   "head": 13.6,
+   "head": 17.4,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -360,7 +364,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 13.6,
+     "value": 17.4,
      "complete": false
     }
    ],

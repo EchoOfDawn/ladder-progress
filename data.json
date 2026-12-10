@@ -1,17 +1,7 @@
 {
- "updated": "10 Dec, 12:48 PT",
+ "updated": "10 Dec, 12:49 PT",
  "today": "2026-12-10",
  "holds": [
-  {
-   "short": "Studio: no pass since 09:17",
-   "rungs": [
-    5
-   ],
-   "since": "2026-12-10",
-   "auto": true,
-   "detail": "The Studio has not passed a full test run for 3.5 hours (last pass 10 Dec 09:17). While that lasts the other test machine carries every change alone. Read from the test run journal at each rebuild",
-   "releases": "The Studio passes a full run"
-  },
   {
    "short": "Passed, not merged",
    "rungs": [
@@ -19,11 +9,11 @@
     6
    ],
    "since": "2026-12-10",
-   "detail": "A change that passed its full run at 11:18 was still not merged at 12:47, an hour and a half later: a repository check the full run does not look at is red. One change has merged since 09:59, at 12:25. A fix that runs that check before the long test is waiting in the line.",
+   "detail": "A change that passed its full run at 11:19 was still not merged at 12:50: a repository check the full run does not look at is red, and since the 12:25 merge it also conflicts with the main line, so its pass no longer counts and it needs a fresh run. A fix that runs that check before the long test is waiting in the line.",
    "releases": "The waiting change merges"
   }
  ],
- "holdsChecked": "2026-12-10 12:48",
+ "holdsChecked": "2026-12-10 12:49",
  "notes": [
   {
    "rungs": [
@@ -47,7 +37,7 @@
    "rungs": [
     5
    ],
-   "text": "The Studio's runs ended at the 40-minute limit on its unit tests twice on 10 Dec. Its unit tests went from 2 workers to 3 at 11:24 and its end-to-end tests from 1 part to 2; no Studio run has passed on the new settings yet. Studio disk is back to 69 GB free."
+   "text": "The Studio passed a full run at 12:48, its first since 09:17 and its first on 3 unit-test workers and 2 end-to-end parts. Two earlier runs ended at the 40-minute limit on its unit tests. Studio disk is back to 69 GB free."
   }
  ],
  "gauges": [
@@ -103,7 +93,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 16.7,
+   "head": 16.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -144,7 +134,7 @@
    "caption": "clean",
    "progress": 0.0,
    "chip": null,
-   "reading": "3 clean of 9 install attempts recorded so far; 5 clean in a row are needed",
+   "reading": "4 clean of 11 install attempts recorded so far; 5 clean in a row are needed",
    "projection": "No projection yet: the install record holds one day so far",
    "source": "the install record",
    "slug": "updates"
@@ -178,7 +168,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 16.7,
+   "head": 16.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -332,9 +322,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 16.7,
+   "today": 16.0,
    "progress": 0.709,
-   "head": 16.7,
+   "head": 16.0,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -386,7 +376,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 16.7,
+     "value": 16.0,
      "complete": false
     }
    ],
@@ -444,7 +434,7 @@
      },
      {
       "day": "2026-12-10",
-      "value": 4,
+      "value": 5,
       "complete": false
      }
     ]

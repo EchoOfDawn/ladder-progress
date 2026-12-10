@@ -7,173 +7,213 @@
 <title>Ladder progress</title>
 <style>
 :root{
-  --bg:#f4f6f9; --card:#ffffff; --ink:#18202b; --muted:#5b6675; --rule:#dfe3e9; --grid:#edf0f4;
-  --series:#2563eb; --series-soft:#9bb8f3; --line:#c2610c; --proj:#6b7280;
-  --closer:#17743a; --closer-bg:#e3f4e8; --flat:#5b6675; --flat-bg:#eceff3;
-  --further:#b42318; --further-bg:#fde8e6; --mixed:#8a5a00; --mixed-bg:#fbefd2;
+  --bg:#f3f5f8; --card:#ffffff; --ink:#141b24; --muted:#5a6676; --rule:#dde2e9; --grid:#eceff4;
+  --data:#3b5b92; --track:#dfe6f1; --rail:#c3ccd9;
+  --closer:#12723a; --closer-bg:#e1f3e7; --flat:#5a6676; --flat-bg:#e9edf2; --further:#b3261e; --further-bg:#fce6e4;
+  --draft:#8a5a00;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#10151c; --card:#19212b; --ink:#e8edf3; --muted:#9aa6b5; --rule:#2a3441; --grid:#222c38;
-    --series:#6ea0ff; --series-soft:#3f5f9e; --line:#f0a04b; --proj:#9aa6b5;
-    --closer:#5fd08a; --closer-bg:#143222; --flat:#b3bdc9; --flat-bg:#27313d;
-    --further:#ff8a80; --further-bg:#3b1a18; --mixed:#f2c264; --mixed-bg:#3a2e12;
+    --bg:#0f141b; --card:#18202a; --ink:#e9eef4; --muted:#9ba7b6; --rule:#2a3542; --grid:#222c38;
+    --data:#8fb0e8; --track:#2a3a52; --rail:#3a4757;
+    --closer:#5ed08b; --closer-bg:#143323; --flat:#aab5c2; --flat-bg:#27313d; --further:#ff8d83; --further-bg:#3c1b19;
+    --draft:#e6b85c;
   }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:26px;line-height:1.2;margin:0 0 4px}
-h2{font-size:18px;margin:32px 0 12px}
-.sub{color:var(--muted);font-size:14px;margin:0}
-.note{color:var(--muted);font-size:13px;margin:6px 0 0}
-.glance{display:grid;gap:10px;margin-top:16px}
-.row{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
-.row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.row-name{font-weight:650;font-size:15px}
-.chip{flex:none;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.chip.closer{color:var(--closer);background:var(--closer-bg)}
-.chip.flat{color:var(--flat);background:var(--flat-bg)}
-.chip.further{color:var(--further);background:var(--further-bg)}
-.chip.mixed{color:var(--mixed);background:var(--mixed-bg)}
-.finish{color:var(--muted);font-size:13px;margin:4px 0 8px}
-.m{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0 0;border-top:1px solid var(--grid);margin-top:8px}
-.m-name{font-size:14px}
-.m-val{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
-.m-proj{grid-column:1 / -1;color:var(--muted);font-size:13px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.dot.closer{background:var(--closer)} .dot.flat{background:var(--flat)} .dot.further{background:var(--further)}
-.charts{display:grid;gap:12px;grid-template-columns:1fr}
-.chart{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 12px 6px}
-.chart h3{font-size:15px;margin:0 0 2px}
-.chart .meta{font-size:13px;color:var(--muted);margin:0 0 4px}
-.chart svg{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:0 0 12px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--series)}
-.sw.line{border-top:2px dashed var(--line)} .sw.proj{border-top:2px dotted var(--proj)}
-.sw.today{width:10px;height:10px;border:2px solid var(--series);border-radius:50%;background:var(--card)}
-footer{color:var(--muted);font-size:13px;margin-top:28px}
-@media (min-width:760px){
-  .glance{grid-template-columns:1fr 1fr}
-  .charts{grid-template-columns:1fr 1fr}
-  h1{font-size:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:22px;line-height:1.2;margin:0}
+#updated{color:var(--muted);font-size:13px;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.gauge{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 6px 8px;text-align:center}
+.gauge svg{display:block;width:100%;max-width:104px;height:auto;margin:0 auto}
+.g-label{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px}
+.g-target{font-size:11.5px;color:var(--muted)}
+
+/* trend marks: colour and arrow direction say the same thing */
+.t{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;flex:none}
+.t svg{width:16px;height:16px}
+.t.closer{background:var(--closer-bg);color:var(--closer)}
+.t.flat{background:var(--flat-bg);color:var(--flat)}
+.t.further{background:var(--further-bg);color:var(--further)}
+.t.small{width:18px;height:18px}.t.small svg{width:12px;height:12px}
+
+/* the ladder */
+.ladder{border-left:6px solid var(--rail);border-right:6px solid var(--rail);border-radius:6px;background:var(--card)}
+details.rung{border-bottom:5px solid var(--rail)}
+details.rung:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;padding:9px 10px 10px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--data);outline-offset:-2px}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.badge{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.short{font-weight:650;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{flex:none;width:72px;height:24px}
+.val{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.big{font-size:24px;font-weight:700;line-height:1;text-align:right}
+.cap{display:block;font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.2;margin-top:2px;text-align:right}
+.barline{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
+.bar{position:relative;flex:1;height:10px;border-radius:5px;background:var(--track)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--data);min-width:4px}
+.bar b{position:absolute;right:-1px;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
+.chip{flex:none;min-width:58px;text-align:center;font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--flat-bg);color:var(--ink)}
+.chip.none{color:var(--muted);font-weight:500}
+.key{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:6px 8px 0}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.draft{color:var(--draft);font-weight:650}
+
+/* reveal */
+.more{padding:2px 10px 14px;border-top:1px solid var(--grid)}
+.more h3{font-size:14px;margin:12px 0 2px}
+.more p{margin:4px 0;font-size:14px;color:var(--ink)}
+.more .dim{color:var(--muted);font-size:13px}
+.more svg{display:block;width:100%;height:auto;margin-top:4px}
+details.about{margin-top:16px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+details.about summary{display:block;padding:10px 12px;font-size:14px;font-weight:650}
+details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
+@media (min-width:700px){
+  h1{font-size:26px}
+  .gauge svg{max-width:128px}
+  summary{grid-template-columns:170px 1fr auto;padding:12px 14px}
+  .barline{grid-column:2;grid-row:1}
+  .val{grid-column:3;grid-row:1;min-width:120px}
+  .spark{width:96px}
 }
 </style>
 </head>
 <body>
 <main>
-  <h1>Ladder progress</h1>
-  <p class="sub" id="updated">Loading the latest readings…</p>
-  <p class="note">Finish lines are drafts until the owner confirms them. Trend compares the last 3 full days with the 4 before. A projected date is shown only where the current pace reaches the finish line.</p>
-
-  <h2>At a glance</h2>
-  <div class="glance" id="glance"></div>
-
-  <h2>Each measure over time</h2>
-  <div class="legend">
-    <span><i class="sw"></i>each full day</span>
-    <span><i class="sw today"></i>today so far</span>
-    <span><i class="sw line"></i>finish line</span>
-    <span><i class="sw proj"></i>projection</span>
-  </div>
-  <div class="charts" id="charts"></div>
-
-  <footer>Rebuilt from the work records at every review, about every two hours. Rung 1 has no chart yet because its record began on 10 Dec.</footer>
+  <header><h1>Ladder progress</h1><span id="updated"></span></header>
+  <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
+  <section class="ladder" id="ladder" aria-label="The six rungs"></section>
+  <div class="key"><span>worst day</span><span>bar: how far to the finish line <i class="draft">(draft)</i></span></div>
+  <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
 </main>
 <script>
 (function(){
-  var WORD={closer:'Closer',flat:'Flat',further:'Further away',mixed:'Mixed'};
   var NS='http://www.w3.org/2000/svg';
+  var WORD={closer:'Getting closer',flat:'Flat',further:'Further away'};
   function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
   function sv(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
-  function fmt(v){return (Math.round(v*10)/10).toString();}
-  function dayLabel(d){var p=d.split('-');var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];return (+p[2])+' '+mo;}
-  function latest(m){var today=null,full=null;m.points.forEach(function(p){if(p.complete)full=p;else today=p;});return {today:today,full:full};}
-  function reading(m){var l=latest(m);var parts=[];if(l.today)parts.push(fmt(l.today.value)+m.unit+' today so far');if(l.full)parts.push(fmt(l.full.value)+m.unit+' last full day');return parts.join(', ');}
+  function fmt(v){if(v==null)return '–';return (Math.round(v*10)/10).toString();}
+  function head(v){if(v==null)return '–';return v>=100?Math.round(v).toString():fmt(v);}
+  function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
-  function glance(data){
-    var host=document.getElementById('glance');
-    data.groups.forEach(function(g){
-      var row=el('section',{class:'row'});
-      var head=el('div',{class:'row-head'});
-      head.appendChild(el('div',{class:'row-name'},g.name));
-      head.appendChild(el('span',{class:'chip '+g.trend},WORD[g.trend]));
-      row.appendChild(head);
-      row.appendChild(el('div',{class:'finish'},'Finish line: '+g.finish));
-      if(!g.measures.length){
-        var m0=el('div',{class:'m'});
-        m0.appendChild(el('div',{class:'m-name'},g.reading));
-        m0.appendChild(el('div',{class:'m-val'},''));
-        m0.appendChild(el('div',{class:'m-proj'},g.projection));
-        row.appendChild(m0);
-      }
-      g.measures.forEach(function(id){
-        var m=data.measures[id];var l=latest(m);
-        var box=el('div',{class:'m'});
-        var name=el('div',{class:'m-name'});
-        name.appendChild(el('i',{class:'dot '+m.trend}));
-        name.appendChild(document.createTextNode(m.title+': '+WORD[m.trend].toLowerCase()));
-        box.appendChild(name);
-        box.appendChild(el('div',{class:'m-val'},l.today?fmt(l.today.value)+m.unit:(l.full?fmt(l.full.value)+m.unit:'')));
-        box.appendChild(el('div',{class:'m-proj'},(l.full?'Last full day '+fmt(l.full.value)+m.unit+'. ':'')+m.projection+'.'));
-        row.appendChild(box);
-      });
-      host.appendChild(row);
-    });
+  // closer: arrow toward the finish line (right). further: arrow away (left). flat: level bar.
+  function trendMark(trend,small){
+    var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
+    var s=sv('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'});
+    if(trend==='closer'){s.appendChild(sv('path',{d:'M2.5 8h11M9 3.5 13.5 8 9 12.5'}));}
+    else if(trend==='further'){s.appendChild(sv('path',{d:'M13.5 8h-11M7 3.5 2.5 8 7 12.5'}));}
+    else{s.appendChild(sv('path',{d:'M3.5 8h9'}));}
+    w.appendChild(s);return w;
+  }
+
+  function gauge(g,m){
+    var box=el('div',{class:'gauge'});
+    var r=40,c=2*Math.PI*r,p=Math.max(0.02,m.progress);
+    var s=sv('svg',{viewBox:'0 0 104 104',role:'img','aria-label':g.label+': '+head(m.head)+m.unit+' '+m.headLabel+', finish line '+g.target+', '+WORD[m.trend]});
+    s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--track)','stroke-width':10}));
+    s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--data)','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(c*p).toFixed(1)+' '+c.toFixed(1),transform:'rotate(-90 52 52)'}));
+    s.appendChild(sv('line',{x1:52,y1:4,x2:52,y2:20,stroke:'var(--ink)','stroke-width':3,'stroke-linecap':'round'}));
+    s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},head(m.head)+(m.unit==='%'?'%':'')));
+    s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));
+    box.appendChild(s);
+    var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,true));lab.appendChild(document.createTextNode(g.label));
+    box.appendChild(lab);
+    box.appendChild(el('div',{class:'g-target'},'goal '+g.target));
+    return box;
+  }
+
+  function spark(m){
+    var W=76,H=24,pts=m?m.points:[];
+    var s=sv('svg',{class:'spark',viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    if(pts.length<2){s.appendChild(sv('line',{x1:6,y1:H/2,x2:W-6,y2:H/2,stroke:'var(--track)','stroke-width':2,'stroke-dasharray':'2 4'}));return s;}
+    var hi=Math.max.apply(null,pts.map(function(p){return p.value;}).concat([m.line]))||1;
+    function x(i){return 3+(W-8)*(i/(pts.length-1));}function y(v){return 3+(H-6)*(1-v/hi);}
+    s.appendChild(sv('line',{x1:0,y1:y(m.line),x2:W,y2:y(m.line),stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'2 3',opacity:.55}));
+    s.appendChild(sv('polyline',{fill:'none',stroke:'var(--data)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round',points:pts.map(function(p,i){return x(i).toFixed(1)+','+y(p.value).toFixed(1);}).join(' ')}));
+    var l=pts[pts.length-1];s.appendChild(sv('circle',{cx:x(pts.length-1),cy:y(l.value),r:2.6,fill:'var(--data)'}));
+    return s;
   }
 
   function chart(m){
-    var W=520,H=280,L=46,R=18,T=18,B=34;
-    var pts=m.points,n=pts.length;
-    var card=el('section',{class:'chart'});
-    card.appendChild(el('h3',null,m.title));
-    card.appendChild(el('p',{class:'meta'},WORD[m.trend]+'. Finish line: '+m.lineText+'. '+reading(m)+'.'));
-    if(!n){card.appendChild(el('p',{class:'meta'},'No readings yet.'));return card;}
-    var extra=m.proj?Math.min(6,Math.ceil(m.proj.days)):0;
-    var slots=Math.max(1,n-1+extra);
+    var W=520,H=250,L=44,R=16,T=16,B=30,pts=m.points,n=pts.length;
+    var extra=m.proj?Math.min(6,Math.ceil(m.proj.days)):0,slots=Math.max(1,n-1+extra);
     var hi=Math.max.apply(null,pts.map(function(p){return p.value;}).concat([m.line]))*1.14||1;
-    function px(i){return L+(W-L-R)*(i/slots);}
-    function py(v){return T+(H-T-B)*(1-v/hi);}
-    var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':m.title+', '+reading(m)+', finish line '+m.lineText});
-    [0,0.5,1].forEach(function(f){
-      var v=hi/1.14*f;
+    function px(i){return L+(W-L-R)*(i/slots);}function py(v){return T+(H-T-B)*(1-v/hi);}
+    var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':m.title+' by day'});
+    [0,0.5,1].forEach(function(f){var v=hi/1.14*f;
       s.appendChild(sv('line',{x1:L,y1:py(v),x2:W-R,y2:py(v),stroke:'var(--grid)'}));
-      s.appendChild(sv('text',{x:L-8,y:py(v)+4,'font-size':12,fill:'var(--muted)','text-anchor':'end'},fmt(v)));
-    });
-    s.appendChild(sv('line',{x1:L,y1:py(m.line),x2:W-R,y2:py(m.line),stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'7 5'}));
-    if(m.line>0)s.appendChild(sv('text',{x:L+6,y:py(m.line)-6,'font-size':12,fill:'var(--line)'},'finish line: '+m.lineText));
-    else s.appendChild(sv('text',{x:W-R,y:T+10,'font-size':12,fill:'var(--line)','text-anchor':'end'},'finish line: '+m.lineText+' (the bottom edge)'));
+      s.appendChild(sv('text',{x:L-7,y:py(v)+4,'font-size':12,fill:'var(--muted)','text-anchor':'end'},fmt(v)));});
+    s.appendChild(sv('line',{x1:L,y1:py(m.line),x2:W-R,y2:py(m.line),stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'6 5'}));
     var full=[];pts.forEach(function(p,i){if(p.complete)full.push([i,p.value]);});
-    if(full.length>1)s.appendChild(sv('polyline',{fill:'none',stroke:'var(--series)','stroke-width':2.5,'stroke-linejoin':'round',points:full.map(function(f){return px(f[0]).toFixed(1)+','+py(f[1]).toFixed(1);}).join(' ')}));
-    full.forEach(function(f){var c=sv('circle',{cx:px(f[0]),cy:py(f[1]),r:3.5,fill:'var(--series)'});c.appendChild(sv('title',null,dayLabel(pts[f[0]].day)+': '+fmt(f[1])+m.unit));s.appendChild(c);});
-    if(m.proj&&full.length){
-      var i0=full[full.length-1][0],steps=Math.min(extra,m.proj.days);
-      var v1=m.proj.fromValue+(m.line-m.proj.fromValue)*(steps/m.proj.days);
-      s.appendChild(sv('line',{x1:px(i0),y1:py(m.proj.fromValue),x2:px(i0+steps),y2:py(v1),stroke:'var(--proj)','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'}));
-    }
+    if(full.length>1)s.appendChild(sv('polyline',{fill:'none',stroke:'var(--data)','stroke-width':2.5,'stroke-linejoin':'round',points:full.map(function(f){return px(f[0]).toFixed(1)+','+py(f[1]).toFixed(1);}).join(' ')}));
+    full.forEach(function(f){var c=sv('circle',{cx:px(f[0]),cy:py(f[1]),r:4,fill:'var(--data)'});c.appendChild(sv('title',null,dayLabel(pts[f[0]].day)+': '+fmt(f[1])+m.unit));s.appendChild(c);});
+    if(m.proj&&full.length){var i0=full[full.length-1][0],st=Math.min(extra,m.proj.days),v1=m.proj.fromValue+(m.line-m.proj.fromValue)*(st/m.proj.days);
+      s.appendChild(sv('line',{x1:px(i0),y1:py(m.proj.fromValue),x2:px(i0+st),y2:py(v1),stroke:'var(--muted)','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'}));}
     var last=pts[n-1];
-    if(!last.complete){
-      if(full.length)s.appendChild(sv('line',{x1:px(full[full.length-1][0]),y1:py(full[full.length-1][1]),x2:px(n-1),y2:py(last.value),stroke:'var(--series-soft)','stroke-width':2}));
-      var c=sv('circle',{cx:px(n-1),cy:py(last.value),r:4.5,fill:'var(--card)',stroke:'var(--series)','stroke-width':2});
-      c.appendChild(sv('title',null,'Today so far: '+fmt(last.value)+m.unit));s.appendChild(c);
-      s.appendChild(sv('text',{x:px(n-1)+6,y:py(last.value)+(m.proj?20:-10),'font-size':13,'font-weight':700,fill:'var(--ink)','text-anchor':'end'},fmt(last.value)+m.unit.trim()));
+    if(last&&!last.complete){
+      if(full.length)s.appendChild(sv('line',{x1:px(full[full.length-1][0]),y1:py(full[full.length-1][1]),x2:px(n-1),y2:py(last.value),stroke:'var(--data)','stroke-width':1.5,opacity:.45}));
+      var c=sv('circle',{cx:px(n-1),cy:py(last.value),r:4.5,fill:'var(--card)',stroke:'var(--data)','stroke-width':2});c.appendChild(sv('title',null,'Today so far: '+fmt(last.value)+m.unit));s.appendChild(c);}
+    if(n){s.appendChild(sv('text',{x:L,y:H-8,'font-size':12,fill:'var(--muted)'},dayLabel(pts[0].day)));
+      s.appendChild(sv('text',{x:px(n-1),y:H-8,'font-size':12,fill:'var(--muted)','text-anchor':'middle'},dayLabel(last.day)));}
+    return s;
+  }
+
+  function rung(r,data){
+    var m=r.show?data.measures[r.show]:null;
+    var d=el('details',{class:'rung',name:'rung'});
+    var s=el('summary',{'aria-label':'Rung '+r.n+', '+r.short+': '+head(r.head)+' '+r.caption+' '+r.headLabel+', '+WORD[r.trend]+', '+Math.round(r.progress*100)+' percent of the way'+(r.chip?', projected '+r.chip:', no projected date')});
+    var who=el('div',{class:'who'});
+    who.appendChild(el('span',{class:'badge'},String(r.n)));
+    who.appendChild(el('span',{class:'short'},r.short));
+    s.appendChild(who);
+    var val=el('div',{class:'val'});
+    var big=el('div',{class:'big num'},head(r.head));
+    big.appendChild(el('span',{class:'cap'},r.caption+' · '+r.headLabel));
+    val.appendChild(big);val.appendChild(trendMark(r.trend));
+    s.appendChild(val);
+    var bl=el('div',{class:'barline'});
+    bl.appendChild(spark(m));
+    var bar=el('div',{class:'bar'});var fill=el('i');fill.style.width=Math.round(r.progress*100)+'%';bar.appendChild(fill);bar.appendChild(el('b'));
+    bl.appendChild(bar);
+    bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'–'));
+    s.appendChild(bl);
+    d.appendChild(s);
+
+    var more=el('div',{class:'more'});
+    more.appendChild(el('p',null,r.name));
+    more.appendChild(el('p',{class:'dim'},'Finish line (draft): '+r.finish+'.'));
+    if(!r.measures.length){
+      more.appendChild(el('p',null,r.reading+'.'));
+      more.appendChild(el('p',{class:'dim'},r.projection+'. Read from '+r.source+'.'));
     }
-    s.appendChild(sv('text',{x:L,y:H-10,'font-size':12,fill:'var(--muted)'},dayLabel(pts[0].day)));
-    s.appendChild(sv('text',{x:px(n-1),y:H-10,'font-size':12,fill:'var(--muted)','text-anchor':'middle'},dayLabel(last.day)));
-    card.appendChild(s);
-    return card;
+    r.measures.forEach(function(id){
+      var x=data.measures[id];
+      var h=el('h3');h.appendChild(document.createTextNode(x.title+' '));more.appendChild(h);
+      more.appendChild(el('p',{class:'dim'},WORD[x.trend]+'. Last full day '+fmt(x.lastFull)+x.unit+(x.today!=null?', today so far '+fmt(x.today)+x.unit:'')+'. Worst day '+fmt(x.worst)+x.unit+'. Finish line '+x.lineText+'.'));
+      more.appendChild(chart(x));
+      more.appendChild(el('p',{class:'dim'},x.projection+'. Read from '+x.source+'.'));
+    });
+    d.appendChild(more);
+    return d;
   }
 
   fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
-    document.getElementById('updated').textContent='Last updated '+data.updated+'.';
-    glance(data);
-    var host=document.getElementById('charts');
-    Object.keys(data.measures).forEach(function(id){host.appendChild(chart(data.measures[id]));});
-  }).catch(function(){
-    document.getElementById('updated').textContent='The readings could not be loaded. Reload the page to try again.';
-  });
+    document.getElementById('updated').textContent=data.updated;
+    var gh=document.getElementById('gauges');
+    data.gauges.forEach(function(g){gh.appendChild(gauge(g,data.measures[g.measure]));});
+    var lh=document.getElementById('ladder');
+    data.rungs.forEach(function(r){lh.appendChild(rung(r,data));});
+    document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
+  }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});
 })();
 </script>
 </body>

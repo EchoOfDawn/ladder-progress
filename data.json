@@ -1,65 +1,122 @@
 {
- "updated": "Thu 10 Dec 2026, 09:38 Pacific",
+ "updated": "10 Dec, 09:50 PT",
  "today": "2026-12-10",
- "groups": [
+ "gauges": [
   {
-   "name": "Whole pipeline",
-   "finish": "106 merges in one day, under 10% of full runs failing, a full run under 10 minutes",
-   "trend": "mixed",
-   "measures": [
-    "merges",
-    "failed_pct"
-   ]
+   "label": "Merges a day",
+   "measure": "merges",
+   "target": "106"
   },
   {
+   "label": "Runs failing",
+   "measure": "failed_pct",
+   "target": "<10%"
+  },
+  {
+   "label": "Run minutes",
+   "measure": "run_min_studio",
+   "target": "<10"
+  }
+ ],
+ "rungs": [
+  {
+   "n": 1,
+   "short": "Updates",
    "name": "Rung 1. Machine updates are boring",
    "finish": "5 updates in a row reach all four machines the same day with no hand repair and no hold",
    "trend": "flat",
+   "show": null,
    "measures": [],
-   "reading": "0 clean of 4 installs recorded so far",
-   "projection": "No projection yet: the install record began on 10 Dec"
+   "head": 0,
+   "headLabel": "in a row",
+   "caption": "clean",
+   "progress": 0.0,
+   "chip": null,
+   "reading": "0 clean of 4 installs recorded so far; 5 clean in a row are needed",
+   "projection": "No projection yet: the install record began on 10 Dec",
+   "source": "the install record"
   },
   {
+   "n": 2,
+   "short": "Stalls",
    "name": "Rung 2. Servers stop stalling",
    "finish": "7 days in a row with no stall on either test machine",
-   "trend": "mixed",
+   "trend": "closer",
+   "show": "stalls_studio",
    "measures": [
     "stalls_studio",
     "stalls_m5"
-   ]
+   ],
+   "head": 33,
+   "headLabel": "yesterday",
+   "caption": "stalls",
+   "progress": 0.864,
+   "chip": null
   },
   {
+   "n": 3,
+   "short": "Caught early",
    "name": "Rung 3. Landing requirements known before the long test",
    "finish": "Under 10% of full runs failing, 7 days in a row",
    "trend": "closer",
+   "show": "failed_pct",
    "measures": [
     "failed_pct"
-   ]
+   ],
+   "head": 15.0,
+   "headLabel": "today",
+   "caption": "% failed",
+   "progress": 0.709,
+   "chip": "20 Dec"
   },
   {
+   "n": 4,
+   "short": "Overnight",
    "name": "Rung 4. Sessions and accounts survive the night",
    "finish": "7 nights in a row with no working session ended unless someone asked for it",
    "trend": "closer",
+   "show": "ladder_reaped",
    "measures": [
     "ladder_reaped"
-   ]
+   ],
+   "head": 3,
+   "headLabel": "yesterday",
+   "caption": "ended",
+   "progress": 0.7,
+   "chip": null
   },
   {
+   "n": 5,
+   "short": "Test speed",
    "name": "Rung 5. Tests faster and cleaner",
    "finish": "A full run under 10 minutes on both machines",
    "trend": "flat",
+   "show": "run_min_studio",
    "measures": [
     "run_min_studio",
     "run_min_m5"
-   ]
+   ],
+   "head": 50.9,
+   "headLabel": "today",
+   "caption": "min",
+   "progress": 0.014,
+   "chip": null
   },
   {
+   "n": 6,
+   "short": "Coordination",
    "name": "Rung 6. Coordination errors",
    "finish": "7 days in a row with no message between working sessions refused",
-   "trend": "further",
+   "trend": "flat",
+   "show": "ladder_refused",
    "measures": [
     "ladder_refused"
-   ]
+   ],
+   "head": 9,
+   "headLabel": "yesterday",
+   "caption": "refused",
+   "progress": 0.824,
+   "chip": null
   }
  ],
  "measures": {
@@ -72,7 +129,16 @@
    "lineText": "106 a day",
    "trend": "flat",
    "projection": "Not reaching the line at this pace",
+   "chip": null,
    "proj": null,
+   "worst": 5,
+   "lastFull": 32,
+   "today": 18,
+   "progress": 0.267,
+   "head": 32,
+   "headLabel": "yesterday",
+   "caption": "merges",
+   "source": "the merge record",
    "points": [
     {
      "day": "2026-12-01",
@@ -135,11 +201,20 @@
    "lineText": "under 10%",
    "trend": "closer",
    "projection": "Crosses the line about 13 Dec at this pace, then 7 days in a row to count (straight line through 7 days, a rough guide)",
+   "chip": "20 Dec",
    "proj": {
     "fromDay": "2026-12-09",
     "fromValue": 24.52,
     "days": 3.69
    },
+   "worst": 65.0,
+   "lastFull": 26.0,
+   "today": 15.0,
+   "progress": 0.709,
+   "head": 15.0,
+   "headLabel": "today",
+   "caption": "% failed",
+   "source": "the test run journal",
    "points": [
     {
      "day": "2026-12-01",
@@ -202,7 +277,16 @@
    "lineText": "under 10 min",
    "trend": "flat",
    "projection": "Not reaching the line at this pace",
+   "chip": null,
    "proj": null,
+   "worst": 53.0,
+   "lastFull": 52.4,
+   "today": 50.9,
+   "progress": 0.014,
+   "head": 50.9,
+   "headLabel": "today",
+   "caption": "min",
+   "source": "the test run journal",
    "points": [
     {
      "day": "2026-12-01",
@@ -265,7 +349,16 @@
    "lineText": "under 10 min",
    "trend": "flat",
    "projection": "Not reaching the line at this pace",
+   "chip": null,
    "proj": null,
+   "worst": 30.2,
+   "lastFull": 29.7,
+   "today": 30.2,
+   "progress": 0.025,
+   "head": 30.2,
+   "headLabel": "today",
+   "caption": "min",
+   "source": "the test run journal",
    "points": [
     {
      "day": "2026-12-01",
@@ -328,7 +421,16 @@
    "lineText": "none for 7 days",
    "trend": "closer",
    "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "chip": null,
    "proj": null,
+   "worst": 243,
+   "lastFull": 33,
+   "today": 11,
+   "progress": 0.864,
+   "head": 33,
+   "headLabel": "yesterday",
+   "caption": "stalls",
+   "source": "the stall records",
    "points": [
     {
      "day": "2026-12-01",
@@ -389,9 +491,18 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "further",
+   "trend": "flat",
    "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "chip": null,
    "proj": null,
+   "worst": 60,
+   "lastFull": 1,
+   "today": 0,
+   "progress": 0.983,
+   "head": 1,
+   "headLabel": "yesterday",
+   "caption": "stalls",
+   "source": "the stall records",
    "points": [
     {
      "day": "2026-12-01",
@@ -454,7 +565,16 @@
    "lineText": "none for 7 nights",
    "trend": "closer",
    "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "chip": null,
    "proj": null,
+   "worst": 10,
+   "lastFull": 3,
+   "today": 0,
+   "progress": 0.7,
+   "head": 3,
+   "headLabel": "yesterday",
+   "caption": "ended",
+   "source": "the session closure log",
    "points": [
     {
      "day": "2026-12-01",
@@ -515,9 +635,18 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "further",
+   "trend": "flat",
    "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "chip": null,
    "proj": null,
+   "worst": 51,
+   "lastFull": 9,
+   "today": 1,
+   "progress": 0.824,
+   "head": 9,
+   "headLabel": "yesterday",
+   "caption": "refused",
+   "source": "the message log",
    "points": [
     {
      "day": "2026-12-01",
@@ -571,5 +700,6 @@
     }
    ]
   }
- }
+ },
+ "rule": "Trend compares the middle value of the last 3 full days with the middle value of the 4 before. A change smaller than a tenth of the distance from the worst day to the finish line counts as flat, so one spike day does not flip it. Closer or further is shown only when the latest full day agrees with that 3-day middle; when they disagree it shows flat. The bar shows how far the last full day is from the worst day on record toward the finish line. A date is shown only where a straight line through the last 7 full days reaches the finish line; where the line must hold for 7 days, those days are added."
 }

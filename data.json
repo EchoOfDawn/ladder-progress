@@ -1,20 +1,18 @@
 {
- "updated": "10 Dec, 10:20 PT",
+ "updated": "10 Dec, 10:28 PT",
  "today": "2026-12-10",
- "holds": [
+ "holds": [],
+ "holdsChecked": "2026-12-10 10:28",
+ "notes": [
   {
-   "short": "Studio install",
    "rungs": [
     1,
     2,
     6
    ],
-   "since": "2026-12-10",
-   "detail": "Today's update of the Studio machine was tried at 10:17 and refused by a fault in the install step itself; the previous version was restored in about 6 seconds. It now waits on a repaired install step, with a retry expected about 10:40. The stall fixes and the message fixes that already merged do nothing until it is installed, and the install itself is the next count toward five clean updates.",
-   "releases": "The update is confirmed healthy on the Studio"
+   "text": "The Studio update was installed at 10:27 on 10 Dec after one refused attempt at 10:17; its close checks are still running. The other three machines are still to come, so today does not yet count as a clean update."
   }
  ],
- "holdsChecked": "2026-12-10 10:20",
  "gauges": [
   {
    "label": "Merges a day",

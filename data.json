@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec, 10:10 PT",
+ "updated": "10 Dec, 10:11 PT",
  "today": "2026-12-10",
  "gauges": [
   {
@@ -37,7 +37,8 @@
    "headLabel": "yesterday",
    "caption": "merges",
    "progress": 0.267,
-   "chip": null
+   "chip": null,
+   "chipFor": null
   },
   {
    "n": null,
@@ -54,7 +55,8 @@
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
-   "chip": "13 Dec"
+   "chip": "13 Dec",
+   "chipFor": "the first day under 10 percent"
   },
   {
    "n": null,
@@ -72,7 +74,8 @@
    "headLabel": "today",
    "caption": "min",
    "progress": 0.014,
-   "chip": null
+   "chip": null,
+   "chipFor": null
   }
  ],
  "rungs": [
@@ -110,6 +113,7 @@
    "caption": "stalls",
    "progress": 0.864,
    "chip": null,
+   "chipFor": null,
    "slug": "stalls"
   },
   {
@@ -127,6 +131,7 @@
    "caption": "% failed",
    "progress": 0.709,
    "chip": "20 Dec",
+   "chipFor": "the seventh day in a row under the line",
    "slug": "caught-early"
   },
   {
@@ -134,7 +139,7 @@
    "short": "Overnight",
    "name": "Rung 4. Sessions and accounts survive the night",
    "finish": "7 nights in a row with no working session ended unless someone asked for it",
-   "trend": "closer",
+   "trend": "flat",
    "show": "ladder_reaped",
    "measures": [
     "ladder_reaped"
@@ -144,6 +149,7 @@
    "caption": "ended",
    "progress": 0.7,
    "chip": null,
+   "chipFor": null,
    "slug": "overnight"
   },
   {
@@ -162,6 +168,7 @@
    "caption": "min",
    "progress": 0.014,
    "chip": null,
+   "chipFor": null,
    "slug": "test-speed"
   },
   {
@@ -179,6 +186,7 @@
    "caption": "refused",
    "progress": 0.824,
    "chip": null,
+   "chipFor": null,
    "slug": "coordination"
   }
  ],
@@ -685,7 +693,7 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 nights",
-   "trend": "closer",
+   "trend": "flat",
    "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
    "chip": null,
    "proj": null,
@@ -823,5 +831,5 @@
    ]
   }
  },
- "rule": "Trend compares the middle value of the last 3 full days with the middle value of the 4 before. A change smaller than a tenth of the distance from the worst day to the finish line counts as flat, so one spike day does not flip it. Closer or further is shown only when the latest full day agrees with that 3-day middle; when they disagree it shows flat. The bar shows how far the last full day is from the worst day on record toward the finish line. A date is shown only where a straight line through the last 7 full days reaches the finish line; where the line must hold for 7 days, those days are added."
+ "rule": "Trend compares the middle value of the last 3 full days with the middle value of the 4 before. A change smaller than a tenth of the distance from the worst day to the finish line counts as flat, so one spike day does not flip it. Closer or further is shown only when the latest full day agrees with that 3-day middle; when they disagree it shows flat. A count reads closer or further only when the change is at least 3 and at least 20 percent. The bar shows how far the last full day is from the worst day on record toward the finish line. A date is shown only where a straight line through the last 7 full days reaches the finish line; where the line must hold for 7 days, those days are added."
 }

@@ -46,12 +46,9 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .g-target{font-size:12.5px;color:var(--muted)}
 
 /* trend marks: colour and arrow direction say the same thing */
-.t{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;flex:none}
-.t svg{width:16px;height:16px}
-.t.closer{background:var(--closer-bg);color:var(--closer)}
-.t.flat{background:var(--flat-bg);color:var(--flat)}
-.t.further{background:var(--further-bg);color:var(--further)}
-.t.small{width:18px;height:18px}.t.small svg{width:12px;height:12px}
+.t{display:inline-flex;width:26px;height:26px;flex:none}
+.t svg{width:100%;height:100%}
+.t.small{width:18px;height:18px}
 
 /* the ladder */
 .ladder{border-left:6px solid var(--rail);border-right:6px solid var(--rail);border-radius:6px;background:var(--card)}
@@ -117,12 +114,17 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
   // closer: green arrow rising. further: red arrow falling. flat: grey level bar.
-  function trendMark(trend,small){
+  function trendMark(trend,want,small){
+    // The arrow follows the number: down when it falls, up when it rises. Good or bad is colour plus shape:
+    // a round green badge for getting closer, a red triangle for getting further, a grey dash for flat.
+    var up=(trend==='closer')===(want==='up');
     var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
-    var s=sv('svg',{viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'});
-    if(trend==='closer'){s.appendChild(sv('path',{d:'M3.5 12.5 12.5 3.5M6 3.5h6.5V10'}));}
-    else if(trend==='further'){s.appendChild(sv('path',{d:'M3.5 3.5 12.5 12.5M12.5 6v6.5H6'}));}
-    else{s.appendChild(sv('path',{d:'M3.5 8h9'}));}
+    var s=sv('svg',{viewBox:'0 0 26 26',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+    if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--flat-bg)'}));s.appendChild(sv('path',{d:'M8 13h10',stroke:'var(--flat)','stroke-width':3}));}
+    else if(trend==='closer'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--closer-bg)'}));
+      s.appendChild(sv('path',{d:up?'M13 19V7M8 12l5-5 5 5':'M13 7v12M8 14l5 5 5-5',stroke:'var(--closer)','stroke-width':3}));}
+    else{s.appendChild(sv('path',{d:'M13 1.5 25 24.5H1Z',fill:'var(--further-bg)',stroke:'var(--further)','stroke-width':1.6}));
+      s.appendChild(sv('path',{d:up?'M13 21v-9M9.5 15.5 13 12l3.5 3.5':'M13 11v9M9.5 16.5 13 20l3.5-3.5',stroke:'var(--further)','stroke-width':2.6}));}
     w.appendChild(s);return w;
   }
 
@@ -136,7 +138,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?Math.round(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));
     box.appendChild(s);
-    var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,true));lab.appendChild(document.createTextNode(g.label));
+    var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
     box.appendChild(el('div',{class:'g-target'},'goal '+g.target));
     var ch=sv('svg',{class:'g-more',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ch.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));box.appendChild(ch);
@@ -190,7 +192,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var val=el('div',{class:'val'});
     var big=el('div',{class:'big num'},(m&&m.unit==='%'?String(Math.round(r.head)):head(r.head)));
     big.appendChild(el('span',{class:'cap'},r.caption+' · '+r.headLabel));
-    val.appendChild(big);val.appendChild(trendMark(r.trend));
+    val.appendChild(big);val.appendChild(trendMark(r.trend,m?m.want:'down'));
     s.appendChild(val);
     var bl=el('div',{class:'barline'});
     bl.appendChild(spark(m));
@@ -204,6 +206,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var more=el('div',{class:'more'});
     more.appendChild(el('p',null,r.name));
     more.appendChild(el('p',{class:'dim'},'Finish line (draft): '+r.finish+'.'));
+    if(r.chip)more.appendChild(el('p',{class:'dim'},'Date shown, '+r.chip+': '+r.chipFor+'.'));
     if(!r.measures.length){
       more.appendChild(el('p',null,r.reading+'.'));
       more.appendChild(el('p',{class:'dim'},r.projection+'. Read from '+r.source+'.'));

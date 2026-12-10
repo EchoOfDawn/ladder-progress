@@ -10,14 +10,14 @@
   --bg:#f3f5f8; --card:#ffffff; --ink:#141b24; --muted:#5a6676; --rule:#dde2e9; --grid:#eceff4;
   --data:#3b5b92; --track:#dfe6f1; --rail:#c3ccd9;
   --closer:#12723a; --closer-bg:#e1f3e7; --flat:#5a6676; --flat-bg:#e9edf2; --further:#b3261e; --further-bg:#fce6e4;
-  --draft:#8a5a00; --hold:#b26a00; --hold-bg:#fff3dc;
+  --draft:#8a5a00; --hold:#b26a00; --hold-bg:#fff3dc; --over:#c2410c;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0f141b; --card:#18202a; --ink:#e9eef4; --muted:#9ba7b6; --rule:#2a3542; --grid:#222c38;
     --data:#8fb0e8; --track:#2a3a52; --rail:#3a4757;
     --closer:#5ed08b; --closer-bg:#143323; --flat:#aab5c2; --flat-bg:#27313d; --further:#ff8d83; --further-bg:#3c1b19;
-    --draft:#e6b85c; --hold:#f0b44c; --hold-bg:#3a2c10;
+    --draft:#e6b85c; --hold:#f0b44c; --hold-bg:#3a2c10; --over:#fb923c;
   }
 }
 *{box-sizing:border-box}
@@ -141,7 +141,12 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var r=40,c=2*Math.PI*r,p=Math.max(0.015,Math.min(1,m.head/g.scale)),ta=(360*Math.min(1,m.line/g.scale))%360;
     var s=sv('svg',{viewBox:'0 0 104 104',role:'img','aria-label':g.label+': '+head(m.head)+m.unit+' '+m.headLabel+', finish line '+g.target+', '+WORD[m.trend]});
     s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--track)','stroke-width':10}));
-    s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--data)','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(c*p).toFixed(1)+' '+c.toFixed(1),transform:'rotate(-90 52 52)'}));
+    function arc(from,to,col,op){if(to<=from)return;var a=sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:col,'stroke-width':10,'stroke-dasharray':(c*(to-from)).toFixed(1)+' '+c.toFixed(1),transform:'rotate('+(-90+360*from).toFixed(1)+' 52 52)'});if(op)a.setAttribute('opacity',op);s.appendChild(a);}
+    if(m.want==='down'){var z=Math.min(1,m.line/g.scale);
+      arc(0,z,'var(--closer)',0.32);            // the goal zone: zero to the tick
+      arc(0,Math.min(p,z),'var(--data)');       // the value inside the zone
+      arc(z,p,'var(--over)');                   // the value past the goal: overshoot
+    }else{arc(0,p,'var(--data)');}
     s.appendChild(sv('line',{x1:52,y1:3,x2:52,y2:21,stroke:'var(--ink)','stroke-width':3.5,'stroke-linecap':'round',transform:'rotate('+ta.toFixed(1)+' 52 52)'}));
     s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?Math.round(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));

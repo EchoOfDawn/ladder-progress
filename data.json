@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec, 10:15 PT",
+ "updated": "10 Dec, 10:18 PT",
  "today": "2026-12-10",
  "holds": [
   {
@@ -10,11 +10,11 @@
     6
    ],
    "since": "2026-12-10",
-   "detail": "Today's update of the Studio machine has not been installed yet. It was held for a security fix. The stall fixes and the message fixes that already merged do nothing until it is installed, and the install itself is the next count toward five clean updates.",
-   "releases": "The update is installed on the Studio"
+   "detail": "Today's update of the Studio machine is being switched on and is not yet confirmed healthy. It was held for a security fix until 09:23, and since then has waited only for the running test to finish. The stall fixes and the message fixes that already merged do nothing until it is installed, and the install itself is the next count toward five clean updates.",
+   "releases": "The update is confirmed healthy on the Studio"
   }
  ],
- "holdsChecked": "2026-12-10 10:12",
+ "holdsChecked": "2026-12-10 10:18",
  "gauges": [
   {
    "label": "Merges a day",
@@ -572,7 +572,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 33,
-   "today": 12,
+   "today": 13,
    "progress": 0.864,
    "head": 33,
    "headLabel": "yesterday",
@@ -626,7 +626,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 12,
+     "value": 13,
      "complete": false
     }
    ]
@@ -848,5 +848,5 @@
    ]
   }
  },
- "rule": "Trend compares the middle value of the last 3 full days with the middle value of the 4 before. A change smaller than a tenth of the distance from the worst day to the finish line counts as flat, so one spike day does not flip it. Closer or further is shown only when the latest full day agrees with that 3-day middle; when they disagree it shows flat. A count reads closer or further only when the change is at least 3 and at least 20 percent. Each ring at the top shows the value itself on its own scale (merges out of 106, failing runs out of 100 percent, run minutes out of 60), with the goal as the tick. The bar in each row shows how far the last full day is from the worst day on record toward the finish line. A date is shown only where a straight line through the last 7 full days reaches the finish line; where the line must hold for 7 days, those days are added."
+ "rule": "Trend compares the middle value of the last 3 full days with the middle value of the 4 before. A change smaller than a tenth of the distance from the worst day to the finish line counts as flat, so one spike day does not flip it. Closer or further is shown only when the latest full day agrees with that 3-day middle; when they disagree it shows flat. A count reads closer or further only when the change is at least 3 and at least 20 percent. Each ring at the top shows the value itself on its own scale (merges out of 106, failing runs out of 100 percent, run minutes out of 60), with the goal as the tick. Where lower is better, the stretch from zero to the tick is the goal zone and the arc past it is drawn in a second colour as overshoot. The bar in each row shows how far the last full day is from the worst day on record toward the finish line. A date is shown only where a straight line through the last 7 full days reaches the finish line; where the line must hold for 7 days, those days are added."
 }

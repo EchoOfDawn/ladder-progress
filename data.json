@@ -1,14 +1,14 @@
 {
- "updated": "10 Dec, 12:50 PT",
+ "updated": "10 Dec, 13:15 PT",
  "today": "2026-12-10",
  "holds": [],
- "holdsChecked": "2026-12-10 12:50",
+ "holdsChecked": "2026-12-10 13:15",
  "notes": [
   {
    "rungs": [
     1
    ],
-   "text": "All four machines were updated to the same version between 10:27 and 10:55 on 10 Dec. The Studio needed one refused attempt and hand repair, so today is not a clean update. A second update is planned for about 13:15 (M5) and 13:45 (Studio)."
+   "text": "All four machines took a second update on 10 Dec between 12:47 and 13:06. Three were recorded with no hand repair (Laptop, M5, Studio); the Mini needed a small one after a refused first attempt. The morning update (10:27 to 10:55) needed a refused attempt and hand repair on the Studio."
   },
   {
    "rungs": [
@@ -34,6 +34,12 @@
     6
    ],
    "text": "On 10 Dec a change passed its full run at 11:19 and reached the main line at 12:25, 66 minutes later: a repository check the full run does not look at was red, and it had to be republished. The finish line is one hour. A fix that runs that check before the long test is waiting in the line."
+  },
+  {
+   "rungs": [
+    5
+   ],
+   "text": "The Studio's check of the main line was ended by the 13:06 update restart after 17 minutes and started again. No check of the main line has finished since 09:27 on 10 Dec."
   }
  ],
  "gauges": [
@@ -89,7 +95,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 16.0,
+   "head": 15.4,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -130,7 +136,7 @@
    "caption": "clean",
    "progress": 0.0,
    "chip": null,
-   "reading": "4 clean of 11 install attempts recorded so far; 5 clean in a row are needed",
+   "reading": "6 clean of 13 install attempts recorded so far; 5 clean in a row are needed",
    "projection": "No projection yet: the install record holds one day so far",
    "source": "the install record",
    "slug": "updates"
@@ -164,7 +170,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 16.0,
+   "head": 15.4,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -242,7 +248,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 20,
+   "today": 21,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -296,7 +302,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 20,
+     "value": 21,
      "complete": false
     }
    ]
@@ -318,9 +324,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 16.0,
+   "today": 15.4,
    "progress": 0.709,
-   "head": 16.0,
+   "head": 15.4,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -372,7 +378,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 16.0,
+     "value": 15.4,
      "complete": false
     }
    ],
@@ -521,9 +527,9 @@
    "proj": null,
    "worst": 30.2,
    "lastFull": 29.7,
-   "today": 30.2,
+   "today": 30.3,
    "progress": 0.025,
-   "head": 30.2,
+   "head": 30.3,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -575,7 +581,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 30.2,
+     "value": 30.3,
      "complete": false
     }
    ]

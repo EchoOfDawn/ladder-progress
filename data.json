@@ -1,8 +1,18 @@
 {
- "updated": "10 Dec, 10:29 PT",
+ "updated": "10 Dec, 10:42 PT",
  "today": "2026-12-10",
- "holds": [],
- "holdsChecked": "2026-12-10 10:28",
+ "holds": [
+  {
+   "short": "One test machine",
+   "rungs": [
+    5
+   ],
+   "since": "2026-12-10",
+   "detail": "While the M5 is being updated its version differs from the Studio, so it is out of the test line and every full run goes through the Studio alone. The Studio has 30 GB of disk free, under its 50 GB floor. Work on test speed and the count of merges a day are both limited by this.",
+   "releases": "The M5 is on the same version as the Studio and back in the test line"
+  }
+ ],
+ "holdsChecked": "2026-12-10 10:42",
  "notes": [
   {
    "rungs": [
@@ -10,7 +20,7 @@
     2,
     6
    ],
-   "text": "The Studio update was installed at 10:27 on 10 Dec after one refused attempt at 10:17; its close checks are still running. The other three machines are still to come, so today does not yet count as a clean update."
+   "text": "The Studio update was installed at 10:27 on 10 Dec and closed, after one refused attempt at 10:17 and with hand repair, so it does not count as clean. The M5 update is under way; two machines are still to come."
   }
  ],
  "gauges": [
@@ -107,7 +117,7 @@
    "caption": "clean",
    "progress": 0.0,
    "chip": null,
-   "reading": "0 clean of 5 install attempts recorded so far; 5 clean in a row are needed",
+   "reading": "0 clean of 6 install attempts recorded so far; 5 clean in a row are needed",
    "projection": "No projection yet: the install record holds one day so far",
    "source": "the install record",
    "slug": "updates"

@@ -1,0 +1,575 @@
+{
+ "updated": "Thu 10 Dec 2026, 09:36 Pacific",
+ "today": "2026-12-10",
+ "groups": [
+  {
+   "name": "Whole pipeline",
+   "finish": "106 merges in one day, under 10% of full runs failing, a full run under 10 minutes",
+   "trend": "mixed",
+   "measures": [
+    "merges",
+    "failed_pct"
+   ]
+  },
+  {
+   "name": "Rung 1. Machine updates are boring",
+   "finish": "5 updates in a row reach all four machines the same day with no hand repair and no hold",
+   "trend": "flat",
+   "measures": [],
+   "reading": "0 clean of 4 installs recorded so far",
+   "projection": "No projection yet: the install record began on 10 Dec"
+  },
+  {
+   "name": "Rung 2. Servers stop stalling",
+   "finish": "7 days in a row with no stall on either test machine",
+   "trend": "mixed",
+   "measures": [
+    "stalls_studio",
+    "stalls_m5"
+   ]
+  },
+  {
+   "name": "Rung 3. Landing requirements known before the long test",
+   "finish": "Under 10% of full runs failing, 7 days in a row",
+   "trend": "closer",
+   "measures": [
+    "failed_pct"
+   ]
+  },
+  {
+   "name": "Rung 4. Sessions and accounts survive the night",
+   "finish": "7 nights in a row with no working session ended unless someone asked for it",
+   "trend": "closer",
+   "measures": [
+    "ladder_reaped"
+   ]
+  },
+  {
+   "name": "Rung 5. Tests faster and cleaner",
+   "finish": "A full run under 10 minutes on both machines",
+   "trend": "flat",
+   "measures": [
+    "run_min_studio",
+    "run_min_m5"
+   ]
+  },
+  {
+   "name": "Rung 6. Coordination errors",
+   "finish": "7 days in a row with no message between working sessions refused",
+   "trend": "further",
+   "measures": [
+    "ladder_refused"
+   ]
+  }
+ ],
+ "measures": {
+  "merges": {
+   "id": "merges",
+   "title": "Merges per day",
+   "unit": "",
+   "line": 106,
+   "want": "up",
+   "lineText": "106 a day",
+   "trend": "flat",
+   "projection": "Not reaching the line at this pace",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 27,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 16,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 13,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 12,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 15,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 14,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 5,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 6,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 32,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 18,
+     "complete": false
+    }
+   ]
+  },
+  "failed_pct": {
+   "id": "failed_pct",
+   "title": "Full runs that failed",
+   "unit": "%",
+   "line": 10,
+   "want": "down",
+   "lineText": "under 10%",
+   "trend": "closer",
+   "projection": "Crosses the line about 13 Dec at this pace, then 7 days in a row to count (straight line through 7 days, a rough guide)",
+   "proj": {
+    "fromDay": "2026-12-09",
+    "fromValue": 24.52,
+    "days": 3.69
+   },
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 39.7,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 65.0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 46.9,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 58.7,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 37.8,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 21.2,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 20.0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 43.8,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 26.0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 15.0,
+     "complete": false
+    }
+   ]
+  },
+  "run_min_studio": {
+   "id": "run_min_studio",
+   "title": "Full run time, Studio",
+   "unit": " min",
+   "line": 10,
+   "want": "down",
+   "lineText": "under 10 min",
+   "trend": "flat",
+   "projection": "Not reaching the line at this pace",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 48.3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 50.6,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 49.4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 50.1,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 48.4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 48.9,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 51.4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 53.0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 52.4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 50.9,
+     "complete": false
+    }
+   ]
+  },
+  "run_min_m5": {
+   "id": "run_min_m5",
+   "title": "Full run time, M5",
+   "unit": " min",
+   "line": 10,
+   "want": "down",
+   "lineText": "under 10 min",
+   "trend": "flat",
+   "projection": "Not reaching the line at this pace",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 22.5,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 21.8,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 27.8,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 27.9,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 28.4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 29.3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 28.7,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 30.2,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 29.7,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 30.2,
+     "complete": false
+    }
+   ]
+  },
+  "stalls_studio": {
+   "id": "stalls_studio",
+   "title": "Server stalls per day, Studio",
+   "unit": "",
+   "line": 0,
+   "want": "down",
+   "lineText": "none for 7 days",
+   "trend": "closer",
+   "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 112,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 234,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 243,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 123,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 51,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 62,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 51,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 45,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 33,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 10,
+     "complete": false
+    }
+   ]
+  },
+  "stalls_m5": {
+   "id": "stalls_m5",
+   "title": "Server stalls per day, M5",
+   "unit": "",
+   "line": 0,
+   "want": "down",
+   "lineText": "none for 7 days",
+   "trend": "further",
+   "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 2,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 17,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 1,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 9,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 60,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 1,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 0,
+     "complete": false
+    }
+   ]
+  },
+  "ladder_reaped": {
+   "id": "ladder_reaped",
+   "title": "Working sessions ended unasked, per day",
+   "unit": "",
+   "line": 0,
+   "want": "down",
+   "lineText": "none for 7 nights",
+   "trend": "closer",
+   "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 1,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 2,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 8,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 10,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 2,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 3,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 0,
+     "complete": false
+    }
+   ]
+  },
+  "ladder_refused": {
+   "id": "ladder_refused",
+   "title": "Messages between sessions refused, per day",
+   "unit": "",
+   "line": 0,
+   "want": "down",
+   "lineText": "none for 7 days",
+   "trend": "further",
+   "projection": "No day with none yet, so no date; the earliest possible is 17 Dec",
+   "proj": null,
+   "points": [
+    {
+     "day": "2026-12-01",
+     "value": 4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-02",
+     "value": 5,
+     "complete": true
+    },
+    {
+     "day": "2026-12-03",
+     "value": 6,
+     "complete": true
+    },
+    {
+     "day": "2026-12-04",
+     "value": 6,
+     "complete": true
+    },
+    {
+     "day": "2026-12-05",
+     "value": 14,
+     "complete": true
+    },
+    {
+     "day": "2026-12-06",
+     "value": 33,
+     "complete": true
+    },
+    {
+     "day": "2026-12-07",
+     "value": 51,
+     "complete": true
+    },
+    {
+     "day": "2026-12-08",
+     "value": 21,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 9,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 1,
+     "complete": false
+    }
+   ]
+  }
+ }
+}

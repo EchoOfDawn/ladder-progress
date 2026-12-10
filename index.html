@@ -222,6 +222,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     more.appendChild(el('p',{class:'dim'},'Finish line (draft): '+r.finish+'.'));
     if(r.chip)more.appendChild(el('p',{class:'dim'},'Date shown, '+r.chip+': '+r.chipFor+'.'));
     hs.forEach(function(x){var b=el('div',{class:'heldbox'});b.appendChild(el('p',null,'Held now by: '+x.short+' (since '+dayLabel(x.since)+').'));b.appendChild(el('p',{class:'dim'},x.detail+' Released when: '+x.releases.charAt(0).toLowerCase()+x.releases.slice(1)+'. Checked '+data.holdsChecked+' PT.'));more.appendChild(b);});
+    if(r.n===5&&data.mainLine){var ml=data.mainLine;more.appendChild(el('p',null,'Main line last checked '+ml.lastChecked+' PT: '+ml.lastOutcome+'.'+(ml.lastGreen?' Last passing check '+ml.lastGreen+' PT'+(ml.lastOutcome==='passed'?'':' ('+ml.hoursSinceGreen+' hours ago)')+'.':'')));}
     (r.n&&data.notes||[]).forEach(function(x){if(x.rungs.indexOf(r.n)>=0)more.appendChild(el('p',null,x.text+' (Checked '+data.holdsChecked+' PT.)'));});
     if(!r.measures.length){
       more.appendChild(el('p',null,r.reading+'.'));

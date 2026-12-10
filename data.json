@@ -1,20 +1,38 @@
 {
- "updated": "10 Dec, 13:15 PT",
+ "updated": "10 Dec, 15:16 PT",
  "today": "2026-12-10",
- "holds": [],
- "holdsChecked": "2026-12-10 13:15",
+ "holds": [
+  {
+   "short": "Main line not passing since 14:36",
+   "rungs": [
+    3,
+    5
+   ],
+   "since": "2026-12-10",
+   "auto": true,
+   "detail": "The last 2 checks of the main line did not pass (latest finished 15:12). The last passing check finished 10 Dec 13:51. While the main line is not passing, changes that passed their own run can be kept from merging. Read from the test line record at each rebuild.",
+   "releases": "A check of the main line passes"
+  }
+ ],
+ "holdsChecked": "2026-12-10 15:16",
+ "mainLine": {
+  "lastChecked": "10 Dec 15:12",
+  "lastOutcome": "did not pass",
+  "lastGreen": "10 Dec 13:51",
+  "hoursSinceGreen": 1.4
+ },
  "notes": [
   {
    "rungs": [
     1
    ],
-   "text": "All four machines took a second update on 10 Dec between 12:47 and 13:06. One closed clean by the update record (the Studio, its first); the other three were closed on hand readings because of two gaps in the closing check, since fixed. The morning update (10:27 to 10:55) needed a refused attempt and hand repair on the Studio."
+   "text": "Three updates reached the machines on 10 Dec. The third closed clean by the update record on all four (Mini and Laptop 14:34, M5 15:12, Studio 15:13). The second (12:47 to 13:06) closed clean on the Studio only; the Mini needed a small hand repair and the other two were closed on hand readings. The first (10:27 to 10:55) needed a refused attempt and hand repair on the Studio."
   },
   {
    "rungs": [
     2
    ],
-   "text": "Since the 10:27 update: 1 Studio stall (11:40) and 1 on the M5 (10:46, during its update). The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load and being restarted by hand, not server stalls; they do not count toward this rung."
+   "text": "Since the 10:27 update on 10 Dec: 1 Studio stall (11:40) and 1 on the M5 (10:46, during its update); none on either since 11:40. The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load, not server stalls; they do not count toward this rung."
   },
   {
    "rungs": [
@@ -26,20 +44,14 @@
    "rungs": [
     5
    ],
-   "text": "The Studio passed a full run at 12:48, its first since 09:17 and its first on 3 unit-test workers and 2 end-to-end parts. Two earlier runs ended at the 40-minute limit on its unit tests. Studio disk is back to 69 GB free."
+   "text": "Since 12:48 on 10 Dec the Studio has run only checks of the main line (36 to 45 minutes each) while the M5 carries the changes, one at a time, about 30 minutes each. Unit tests on the Studio use 3 workers since 11:24."
   },
   {
    "rungs": [
     3,
     6
    ],
-   "text": "On 10 Dec a change passed its full run at 11:19 and reached the main line at 12:25, 66 minutes later: a repository check the full run does not look at was red, and it had to be republished. The finish line is one hour. A fix that runs that check before the long test is waiting in the line."
-  },
-  {
-   "rungs": [
-    5
-   ],
-   "text": "The Studio's check of the main line was cut on purpose at the 13:06 update after 17 minutes, because the main line had already moved on, and started again on the new one. No check of the main line has finished since 09:27 on 10 Dec."
+   "text": "On 10 Dec two changes passed their full run and then met a check the full run does not look at: one reached the main line 66 minutes after its pass (the finish line is one hour), and one was refused at 14:58 and its pass was spent. A fix that runs such checks before the long test is waiting in the line."
   }
  ],
  "gauges": [
@@ -95,7 +107,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.4,
+   "head": 13.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -136,8 +148,8 @@
    "caption": "clean",
    "progress": 0.0,
    "chip": null,
-   "reading": "6 clean of 13 install attempts recorded so far; 5 clean in a row are needed",
-   "projection": "No projection yet: the install record holds one day so far",
+   "reading": "10 of 17 install attempts recorded so far needed no hand repair. A clean update is stricter: it also closes on its own check. 5 clean in a row are needed",
+   "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
   },
@@ -170,7 +182,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.4,
+   "head": 13.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -248,7 +260,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 21,
+   "today": 23,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -302,7 +314,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 21,
+     "value": 23,
      "complete": false
     }
    ]
@@ -324,9 +336,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 15.4,
+   "today": 13.8,
    "progress": 0.709,
-   "head": 15.4,
+   "head": 13.8,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -378,7 +390,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 15.4,
+     "value": 13.8,
      "complete": false
     }
    ],
@@ -436,7 +448,7 @@
      },
      {
       "day": "2026-12-10",
-      "value": 5,
+      "value": 8,
       "complete": false
      }
     ]
@@ -527,9 +539,9 @@
    "proj": null,
    "worst": 30.2,
    "lastFull": 29.7,
-   "today": 30.3,
+   "today": 30.2,
    "progress": 0.025,
-   "head": 30.3,
+   "head": 30.2,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -581,7 +593,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 30.3,
+     "value": 30.2,
      "complete": false
     }
    ]

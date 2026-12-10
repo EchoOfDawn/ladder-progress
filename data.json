@@ -1,21 +1,78 @@
 {
- "updated": "10 Dec, 09:54 PT",
+ "updated": "10 Dec, 10:08 PT",
  "today": "2026-12-10",
  "gauges": [
   {
    "label": "Merges a day",
    "measure": "merges",
-   "target": "106"
+   "target": "106",
+   "row": "merges"
   },
   {
    "label": "Runs failing",
    "measure": "failed_pct",
-   "target": "<10%"
+   "target": "<10%",
+   "row": "runs-failing"
   },
   {
    "label": "Run minutes",
    "measure": "run_min_studio",
-   "target": "<10"
+   "target": "<10",
+   "row": "run-time"
+  }
+ ],
+ "pipeline": [
+  {
+   "n": null,
+   "slug": "merges",
+   "short": "Merges",
+   "name": "Whole pipeline: merges a day",
+   "finish": "106 merges in one day",
+   "trend": "flat",
+   "show": "merges",
+   "measures": [
+    "merges"
+   ],
+   "head": 32,
+   "headLabel": "yesterday",
+   "caption": "merges",
+   "progress": 0.267,
+   "chip": null
+  },
+  {
+   "n": null,
+   "slug": "runs-failing",
+   "short": "Runs failing",
+   "name": "Whole pipeline: full runs that fail",
+   "finish": "under 10% of full runs failing",
+   "trend": "closer",
+   "show": "failed_pct",
+   "measures": [
+    "failed_pct"
+   ],
+   "head": 14.3,
+   "headLabel": "today",
+   "caption": "% failed",
+   "progress": 0.709,
+   "chip": "13 Dec"
+  },
+  {
+   "n": null,
+   "slug": "run-time",
+   "short": "Run time",
+   "name": "Whole pipeline: minutes for a full run",
+   "finish": "a full run under 10 minutes",
+   "trend": "flat",
+   "show": "run_min_studio",
+   "measures": [
+    "run_min_studio",
+    "run_min_m5"
+   ],
+   "head": 50.9,
+   "headLabel": "today",
+   "caption": "min",
+   "progress": 0.014,
+   "chip": null
   }
  ],
  "rungs": [
@@ -34,7 +91,8 @@
    "chip": null,
    "reading": "0 clean of 4 installs recorded so far; 5 clean in a row are needed",
    "projection": "No projection yet: the install record began on 10 Dec",
-   "source": "the install record"
+   "source": "the install record",
+   "slug": "updates"
   },
   {
    "n": 2,
@@ -51,7 +109,8 @@
    "headLabel": "yesterday",
    "caption": "stalls",
    "progress": 0.864,
-   "chip": null
+   "chip": null,
+   "slug": "stalls"
   },
   {
    "n": 3,
@@ -63,11 +122,12 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.0,
+   "head": 14.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
-   "chip": "20 Dec"
+   "chip": "20 Dec",
+   "slug": "caught-early"
   },
   {
    "n": 4,
@@ -83,7 +143,8 @@
    "headLabel": "yesterday",
    "caption": "ended",
    "progress": 0.7,
-   "chip": null
+   "chip": null,
+   "slug": "overnight"
   },
   {
    "n": 5,
@@ -100,7 +161,8 @@
    "headLabel": "today",
    "caption": "min",
    "progress": 0.014,
-   "chip": null
+   "chip": null,
+   "slug": "test-speed"
   },
   {
    "n": 6,
@@ -116,7 +178,8 @@
    "headLabel": "yesterday",
    "caption": "refused",
    "progress": 0.824,
-   "chip": null
+   "chip": null,
+   "slug": "coordination"
   }
  ],
  "measures": {
@@ -133,7 +196,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 18,
+   "today": 19,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -187,7 +250,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 18,
+     "value": 19,
      "complete": false
     }
    ]
@@ -209,9 +272,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 15.0,
+   "today": 14.3,
    "progress": 0.709,
-   "head": 15.0,
+   "head": 14.3,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -263,7 +326,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 15.0,
+     "value": 14.3,
      "complete": false
     }
    ],

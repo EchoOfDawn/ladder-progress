@@ -31,7 +31,16 @@ h1{font-size:22px;line-height:1.2;margin:0}
 
 /* gauges */
 .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.gauge{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 6px 8px;text-align:center}
+.gauge{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 6px 4px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gauge:hover,.gauge:focus-visible{border-color:var(--data);outline:none}
+.gauge:active{transform:translateY(1px)}
+.gauge .g-more{display:block;width:16px;height:16px;margin:2px auto 0;color:var(--data)}
+.pipe{border:1px solid var(--rule);border-radius:12px;background:var(--card);margin-top:14px;overflow:hidden}
+.pipe details.rung{border-bottom:1px solid var(--rule)}
+.pipe details.rung:last-child{border-bottom:0}
+.grp{font-size:12.5px;font-weight:650;color:var(--muted);margin:16px 4px -8px;text-transform:uppercase;letter-spacing:.04em}
+.rowchev{flex:none;width:14px;height:14px;color:var(--muted);transition:transform .15s}
+details[open]>summary .rowchev{transform:rotate(180deg)}
 .gauge svg{display:block;width:100%;max-width:104px;height:auto;margin:0 auto}
 .g-label{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px}
 .g-target{font-size:12.5px;color:var(--muted)}
@@ -65,7 +74,7 @@ summary:focus-visible{outline:2px solid var(--data);outline-offset:-2px}
 .chip{flex:none;min-width:58px;text-align:center;font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--flat-bg);color:var(--ink)}
 .chip.none{color:var(--muted);font-weight:500;background:transparent;border:1px dashed var(--rule)}
 .key{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:6px 16px 0}
-.k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}.k-chip{flex:none;min-width:58px;text-align:center}
+.k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}.k-chip{flex:none;min-width:58px;text-align:center;margin-right:24px}
 .draft{color:var(--draft);font-weight:650}
 
 /* reveal */
@@ -92,7 +101,9 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
-  <div class="key"><span class="k-sp"></span><span class="k-bar"><span>worst day</span><span>finish line <i class="draft">(draft)</i></span></span><span class="k-chip">projected</span></div>
+  <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span>worst day</span><span>finish line <i class="draft">(draft)</i></span></span><span class="k-chip">projected</span></div>
+  <div class="grp">Whole pipeline</div>
+  <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
 </main>
 <script>
@@ -116,18 +127,19 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   }
 
   function gauge(g,m){
-    var box=el('div',{class:'gauge'});
+    var box=el('a',{class:'gauge',href:'#'+g.row,'aria-label':g.label+': open the history'});
     var r=40,c=2*Math.PI*r,p=Math.max(0.02,m.progress);
     var s=sv('svg',{viewBox:'0 0 104 104',role:'img','aria-label':g.label+': '+head(m.head)+m.unit+' '+m.headLabel+', finish line '+g.target+', '+WORD[m.trend]});
     s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--track)','stroke-width':10}));
     s.appendChild(sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:'var(--data)','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(c*p).toFixed(1)+' '+c.toFixed(1),transform:'rotate(-90 52 52)'}));
     s.appendChild(sv('line',{x1:52,y1:4,x2:52,y2:20,stroke:'var(--ink)','stroke-width':3,'stroke-linecap':'round'}));
-    s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},head(m.head)+(m.unit==='%'?'%':'')));
+    s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?Math.round(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));
     box.appendChild(s);
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
     box.appendChild(el('div',{class:'g-target'},'goal '+g.target));
+    var ch=sv('svg',{class:'g-more',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ch.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));box.appendChild(ch);
     return box;
   }
 
@@ -163,20 +175,20 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       if(full.length)s.appendChild(sv('line',{x1:px(full[full.length-1][0]),y1:py(full[full.length-1][1]),x2:px(n-1),y2:py(last.value),stroke:'var(--data)','stroke-width':1.5,opacity:.45}));
       var c=sv('circle',{cx:px(n-1),cy:py(last.value),r:4.5,fill:'var(--card)',stroke:'var(--data)','stroke-width':2});c.appendChild(sv('title',null,'Today so far: '+fmt(last.value)+m.unit));s.appendChild(c);}
     if(n){s.appendChild(sv('text',{x:L,y:H-8,'font-size':12,fill:'var(--muted)'},dayLabel(pts[0].day)));
-      s.appendChild(sv('text',{x:px(n-1),y:H-8,'font-size':12,fill:'var(--muted)','text-anchor':'middle'},dayLabel(last.day)));}
+      s.appendChild(sv('text',{x:Math.min(px(n-1)+14,W-2),y:H-8,'font-size':12,fill:'var(--muted)','text-anchor':'end'},dayLabel(last.day)));}
     return s;
   }
 
   function rung(r,data){
     var m=r.show?data.measures[r.show]:null;
     var d=el('details',{class:'rung',name:'rung'});
-    var s=el('summary',{'aria-label':'Rung '+r.n+', '+r.short+': '+head(r.head)+' '+r.caption+' '+r.headLabel+', '+WORD[r.trend]+', '+Math.round(r.progress*100)+' percent of the way'+(r.chip?', projected '+r.chip:', no projected date')});
+    var s=el('summary',{'aria-label':(r.n?'Rung '+r.n+', ':'')+r.short+': '+head(r.head)+' '+r.caption+' '+r.headLabel+', '+WORD[r.trend]+', '+Math.round(r.progress*100)+' percent of the way'+(r.chip?', projected '+r.chip:', no projected date')});
     var who=el('div',{class:'who'});
-    who.appendChild(el('span',{class:'badge'},String(r.n)));
+    if(r.n)who.appendChild(el('span',{class:'badge'},String(r.n)));
     who.appendChild(el('span',{class:'short'},r.short));
     s.appendChild(who);
     var val=el('div',{class:'val'});
-    var big=el('div',{class:'big num'},head(r.head));
+    var big=el('div',{class:'big num'},(m&&m.unit==='%'?String(Math.round(r.head)):head(r.head)));
     big.appendChild(el('span',{class:'cap'},r.caption+' · '+r.headLabel));
     val.appendChild(big);val.appendChild(trendMark(r.trend));
     s.appendChild(val);
@@ -185,6 +197,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var bar=el('div',{class:'bar'});var fill=el('i');fill.style.width=Math.round(r.progress*100)+'%';bar.appendChild(fill);bar.appendChild(el('b'));
     bl.appendChild(bar);
     bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'no date'));
+    var rc=sv('svg',{class:'rowchev',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});rc.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));bl.appendChild(rc);
     s.appendChild(bl);
     d.appendChild(s);
 
@@ -212,7 +225,17 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var gh=document.getElementById('gauges');
     data.gauges.forEach(function(g){gh.appendChild(gauge(g,data.measures[g.measure]));});
     var lh=document.getElementById('ladder');
-    data.rungs.forEach(function(r){var d=rung(r,data);d.id='r'+r.n;if(location.hash==='#r'+r.n)d.open=true;lh.appendChild(d);});
+    var rows=[];
+    function add(host,r){var d=rung(r,data);d.id=r.slug;if(r.n)d.setAttribute('data-alt','r'+r.n);rows.push(d);host.appendChild(d);
+      d.addEventListener('toggle',function(){if(d.open)rows.forEach(function(o){if(o!==d)o.open=false;});});}
+    data.rungs.forEach(function(r){add(lh,r);});
+    var ph=document.getElementById('pipe');
+    data.pipeline.forEach(function(r){add(ph,r);});
+    function go(scroll){var k=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!k)return;
+      rows.forEach(function(d){if(d.id===k||d.getAttribute('data-alt')===k){d.open=true;if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'});}});}
+    window.addEventListener('hashchange',function(){go(true);});
+    Array.prototype.forEach.call(document.querySelectorAll('a.gauge'),function(a){a.addEventListener('click',function(e){e.preventDefault();var k=a.getAttribute('href');if(location.hash===k)go(true);else location.hash=k;});});
+    go(true);
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});
 })();

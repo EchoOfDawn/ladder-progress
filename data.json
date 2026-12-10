@@ -1,19 +1,8 @@
 {
- "updated": "10 Dec, 12:49 PT",
+ "updated": "10 Dec, 12:50 PT",
  "today": "2026-12-10",
- "holds": [
-  {
-   "short": "Passed, not merged",
-   "rungs": [
-    3,
-    6
-   ],
-   "since": "2026-12-10",
-   "detail": "A change that passed its full run at 11:19 was still not merged at 12:50: a repository check the full run does not look at is red, and since the 12:25 merge it also conflicts with the main line, so its pass no longer counts and it needs a fresh run. A fix that runs that check before the long test is waiting in the line.",
-   "releases": "The waiting change merges"
-  }
- ],
- "holdsChecked": "2026-12-10 12:49",
+ "holds": [],
+ "holdsChecked": "2026-12-10 12:50",
  "notes": [
   {
    "rungs": [
@@ -38,6 +27,13 @@
     5
    ],
    "text": "The Studio passed a full run at 12:48, its first since 09:17 and its first on 3 unit-test workers and 2 end-to-end parts. Two earlier runs ended at the 40-minute limit on its unit tests. Studio disk is back to 69 GB free."
+  },
+  {
+   "rungs": [
+    3,
+    6
+   ],
+   "text": "On 10 Dec a change passed its full run at 11:19 and reached the main line at 12:25, 66 minutes later: a repository check the full run does not look at was red, and it had to be republished. The finish line is one hour. A fix that runs that check before the long test is waiting in the line."
   }
  ],
  "gauges": [

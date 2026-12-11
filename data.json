@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 00:51 PT",
+ "updated": "11 Dec, 00:58 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -18,16 +18,16 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The step that lets a merge skip the main line check (33 to 41 minutes) failed on its first live case at 21:11 on 10 Dec. Its repair went to the test line at 22:47 and goes onto the machines, one at a time, as soon as it merges and the main line passes on it (decided 23:17 on 10 Dec; before that it was held to the morning). Until then each change is timed to finish after a full check of the main line. From 21:15 to 23:15 the line landed 2 merges carrying 3 changes; one of them skipped the check by timing.",
-   "releases": "The repaired skip is on the machines and works on a live merge"
+   "detail": "The first repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part is still to come: a change the Studio tests itself never earns the skip, and that fix is in the test queue. Until it is on the machines, each change is timed to finish after a full check of the main line (33 to 41 minutes). From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
+   "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "2026-12-10 23:18 PT",
+ "holdsChecked": "2026-12-11 01:00 PT",
  "mainLine": {
   "lastChecked": "11 Dec 00:03",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 00:03",
-  "hoursSinceGreen": 0.8
+  "hoursSinceGreen": 0.9
  },
  "credits": null,
  "memory": {
@@ -41,7 +41,12 @@
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": null,
+ "helpers": {
+  "at": "00:58",
+  "sessions": 17,
+  "withHelpers": 1,
+  "helpers": 1
+ },
  "runSplit": {
   "day": "10 Dec",
   "runs": 41,
@@ -113,8 +118,8 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 30,
-   "main": 60,
+   "change": 22,
+   "main": 68,
    "free": 30
   },
   {
@@ -129,19 +134,19 @@
    "rungs": [
     1
    ],
-   "text": "Five updates reached the machines on 10 Dec. The fifth (20:01 to 20:29) closed clean on three machines; the Laptop was closed on hand readings because it was updated at the same moment as the Mini. The fourth closed clean on three with the Studio closed by hand, so the run of clean updates is 0. Only the third (14:34 to 15:13) closed clean on all four. Machines are now updated one at a time, Studio last."
+   "text": "The sixth update since 10 Dec (00:04 to 00:32 on 11 Dec) reached all four machines; two closed by the tool and two were closed by hand, so the run of clean updates stays 0. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last, and the tool that closes an update was corrected twice during the night."
   },
   {
    "rungs": [
     2
    ],
-   "text": "Since the 10:27 update on 10 Dec: 4 Studio captures (11:40, and three at ordered restarts or updates, 15:46, 17:43 and 20:29) and 1 on the M5 (10:46, during its update). Nothing unexplained since 11:40. The Laptop's captures are a network drop and an update, not server stalls; they do not count toward this rung."
+   "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart. The M5 was paused for memory pressure four times between 22:57 and 01:00; the cause is one system process on that machine that has grown since late November, and the cure is a restart of the M5 by a person."
   },
   {
    "rungs": [
     4
    ],
-   "text": "One working session was closed for its age at 12:32 on 10 Dec while it was in use, and was restarted by hand at 12:45; it is now on the keep list. Studio disk fell to 58 GB at 17:14 and is back to 70 GB."
+   "text": "One working session (the one that watches disk space) was restarted at 00:15 on 11 Dec and its new start ended after 20 seconds; it was still absent at 01:00. Studio disk is 60 GB, down from 67 GB at 23:15."
   },
   {
    "rungs": [

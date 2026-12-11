@@ -1,16 +1,17 @@
 {
- "updated": "11 Dec, 04:19 PT",
+ "updated": "11 Dec, 04:24 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 04:18",
+ "holdsChecked": "11 Dec, 04:24",
  "mainLine": {
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 04:11",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 0.2
  },
  "credits": {
   "since": "04:18",
+  "firstMerge": "04:15",
   "merges": 1,
   "skipped": 1,
   "notSkipped": 0,
@@ -119,26 +120,28 @@
   }
  ],
  "disk": {
-  "studioGb": 158.8,
+  "studioGb": 157.8,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
   "merges": 5,
   "declined": 5,
-  "noBaseline": 3,
+  "afterMerge": 4,
+  "other": 1,
+  "noBaseline": 0,
   "rows": [
    {
     "at": "00:31",
-    "why": "no passing check on record to compare against"
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
     "at": "01:14",
-    "why": "no passing check on record to compare against"
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
     "at": "01:58",
-    "why": "no passing check on record to compare against"
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
     "at": "02:53",
@@ -221,15 +224,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 2,
-   "main": 82,
+   "change": 7,
+   "main": 77,
    "free": 36
   },
   {
    "machine": "M5",
-   "change": 101,
+   "change": 96,
    "main": 0,
-   "free": 19
+   "free": 24
   }
  ],
  "notes": [
@@ -255,7 +258,7 @@
    "rungs": [
     5
    ],
-   "text": "At 04:18 on 11 Dec a merge skipped the full check of the main line for the first time since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was retried in the check just before, and that change is in work, not yet built or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (7 to 24 minutes today). The M5 paused for memory six times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21 and 23 minutes) and the last cleared about 7 minutes before its run ended."
+   "text": "A merge at 04:15 on 11 Dec was allowed at 04:18 to skip the full check of the main line, the first since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours), and that change is in work, not yet merged or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (3 to 24 minutes today; 3 at the 04:15 merge). The M5 paused for memory seven times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes) and the last cleared about 7 minutes before its run ended."
   },
   {
    "rungs": [

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 05:17 PT",
+ "updated": "11 Dec, 05:35 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -9,15 +9,15 @@
    ],
    "since": "2026-12-11",
    "detail": "Moving a working session to another account can end the session it should save (found and reproduced at 01:11 on 11 Dec, after one session stopped at 00:15 and was missing for 43 minutes). Automatic moves are off on all four machines and moves by hand are held. The fix merged at 04:15 on 11 Dec; it is not yet installed on any machine.",
-   "releases": "The install of the fix on each machine (the next install, after the main line check running since 05:01)"
+   "releases": "The install of the fix on each machine (the next install; the main line check before it passed at 05:33)"
   }
  ],
- "holdsChecked": "11 Dec, 05:12",
+ "holdsChecked": "11 Dec, 05:35",
  "mainLine": {
-  "lastChecked": "11 Dec 04:11",
+  "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
-  "lastGreen": "11 Dec 04:11",
-  "hoursSinceGreen": 1.1
+  "lastGreen": "11 Dec 05:33",
+  "hoursSinceGreen": 0.0
  },
  "credits": {
   "since": "04:18",
@@ -25,13 +25,13 @@
   "merges": 3,
   "skipped": 1,
   "notSkipped": 2,
-  "fullChecks": 6
+  "fullChecks": 7
  },
  "memory": {
-  "count": 8,
-  "minutes": 141,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 9,
+  "minutes": 145,
+  "openMinutes": 4,
+  "openSince": "05:32",
   "machine": "M5",
   "others": [],
   "blocking": false
@@ -41,17 +41,12 @@
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": {
-  "at": "05:04",
-  "sessions": 29,
-  "withHelpers": 0,
-  "helpers": 0
- },
+ "helpers": null,
  "queue": {
-  "at": "05:08 on 11 Dec",
-  "cars": 20,
+  "at": "05:22 on 11 Dec",
+  "cars": 21,
   "ladder": 13,
-  "runs": 8,
+  "runs": 9,
   "refresh": 12,
   "building": 1,
   "parked": 1,
@@ -97,9 +92,9 @@
    },
    {
     "at": "04:59",
-    "minutes": 18,
+    "minutes": 29,
     "over": true,
-    "open": true
+    "open": false
    }
   ],
   "target": 3
@@ -111,9 +106,9 @@
   "allRetried": 9,
   "since": "9 Dec",
   "main": {
-   "today": 6,
+   "today": 7,
    "todayRetried": 4,
-   "all": 30,
+   "all": 31,
    "allRetried": 12,
    "files": 11
   }
@@ -150,7 +145,7 @@
   }
  ],
  "disk": {
-  "studioGb": 155.4,
+  "studioGb": 151.3,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -299,15 +294,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 40,
-   "main": 60,
-   "free": 20
+   "change": 42,
+   "main": 67,
+   "free": 11
   },
   {
    "machine": "M5",
-   "change": 83,
+   "change": 75,
    "main": 0,
-   "free": 37
+   "free": 45
   }
  ],
  "notes": [
@@ -358,8 +353,8 @@
    "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move can end the session it should save. Automatic moves between accounts are switched off on all four machines, and moves by hand are held, until the fix is installed. The fix merged at 04:15 on 11 Dec; the hold lifts machine by machine after the next install (about 05:20).",
    "lines": [
     {
-     "at": "04:15",
-     "text": "The fix merged at 04:15 on 11 Dec. The hold lifts machine by machine after the next install, which follows the main line check running since 05:01."
+     "at": "05:33",
+     "text": "The fix merged at 04:15 on 11 Dec and the main line check after it passed at 05:33. The hold lifts machine by machine after the next install."
     },
     {
      "at": "01:11",
@@ -377,6 +372,10 @@
    ],
    "text": "A merge at 04:15 on 11 Dec was allowed at 04:18 to skip the full check of the main line, the first since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours), and that change is in work, not yet merged or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (3 to 24 minutes today; 3 at the 04:15 merge). The M5 paused for memory seven times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes) and the last cleared about 7 minutes before its run ended.",
    "lines": [
+    {
+     "at": "05:33",
+     "text": "The full check of the main line covering the two changes that merged 45 seconds apart passed, with no test run again. It is ruled that the lasting fix for the one-lane limit is to test a waiting change on top of the one ahead of it; that is being built and is not installed."
+    },
     {
      "at": "04:59",
      "text": "Two changes merged 45 seconds apart (04:58 and 04:59), one from each machine. The first was never checked on its own because the second landed before the main line was next read; the second was refused the skip because it landed on that unchecked version. A full check of the main line started at 05:01 and covers both."
@@ -1003,7 +1002,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 3,
+   "today": 4,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -1062,7 +1061,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 3,
+     "value": 4,
      "complete": false
     }
    ]

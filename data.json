@@ -1,38 +1,26 @@
 {
- "updated": "10 Dec, 15:16 PT",
+ "updated": "10 Dec, 17:17 PT",
  "today": "2026-12-10",
- "holds": [
-  {
-   "short": "Main line not passing since 14:36",
-   "rungs": [
-    3,
-    5
-   ],
-   "since": "2026-12-10",
-   "auto": true,
-   "detail": "The last 2 checks of the main line did not pass (latest finished 15:12). The last passing check finished 10 Dec 13:51. While the main line is not passing, changes that passed their own run can be kept from merging. Read from the test line record at each rebuild.",
-   "releases": "A check of the main line passes"
-  }
- ],
- "holdsChecked": "2026-12-10 15:16",
+ "holds": [],
+ "holdsChecked": "2026-12-10 17:17",
  "mainLine": {
-  "lastChecked": "10 Dec 15:12",
-  "lastOutcome": "did not pass",
-  "lastGreen": "10 Dec 13:51",
-  "hoursSinceGreen": 1.4
+  "lastChecked": "10 Dec 17:05",
+  "lastOutcome": "passed",
+  "lastGreen": "10 Dec 17:05",
+  "hoursSinceGreen": 0.2
  },
  "notes": [
   {
    "rungs": [
     1
    ],
-   "text": "Three updates reached the machines on 10 Dec. The third closed clean by the update record on all four (Mini and Laptop 14:34, M5 15:12, Studio 15:13). The second (12:47 to 13:06) closed clean on the Studio only; the Mini needed a small hand repair and the other two were closed on hand readings. The first (10:27 to 10:55) needed a refused attempt and hand repair on the Studio."
+   "text": "Three updates reached the machines on 10 Dec. The third closed clean by the update record on all four (Mini and Laptop 14:34, M5 15:12, Studio 15:13). The second (12:47 to 13:06) closed clean on the Studio only; the Mini needed a small hand repair and the other two were closed on hand readings. The first (10:27 to 10:55) needed a refused attempt and hand repair on the Studio, and the other three were closed on hand readings."
   },
   {
    "rungs": [
     2
    ],
-   "text": "Since the 10:27 update on 10 Dec: 1 Studio stall (11:40) and 1 on the M5 (10:46, during its update); none on either since 11:40. The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load, not server stalls; they do not count toward this rung."
+   "text": "Since the 10:27 update on 10 Dec: 2 Studio captures (11:40, and 15:46 at an ordered restart) and 1 on the M5 (10:46, during its update). The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load, not server stalls; they do not count toward this rung."
   },
   {
    "rungs": [
@@ -44,14 +32,14 @@
    "rungs": [
     5
    ],
-   "text": "Since 12:48 on 10 Dec the Studio has run only checks of the main line (36 to 45 minutes each) while the M5 carries the changes, one at a time, about 30 minutes each. Unit tests on the Studio use 3 workers since 11:24."
+   "text": "Since 12:48 on 10 Dec the Studio has run only checks of the main line (33 to 45 minutes each) while the M5 carries the changes, one at a time, about 30 minutes each. The main line was not passing from 14:36 to 16:25 and nothing merged from 14:07 to 16:09."
   },
   {
    "rungs": [
     3,
     6
    ],
-   "text": "On 10 Dec two changes passed their full run and then met a check the full run does not look at: one reached the main line 66 minutes after its pass (the finish line is one hour), and one was refused at 14:58 and its pass was spent. A fix that runs such checks before the long test is waiting in the line."
+   "text": "On 10 Dec two changes passed their full run and then met a check the full run does not look at: one reached the main line 66 minutes after its pass (the finish line is one hour), and one was refused at 14:58 and its pass was spent. That check has run before every publish since 15:01; both changes merged since then went straight through."
   }
  ],
  "gauges": [
@@ -107,7 +95,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 13.8,
+   "head": 12.9,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -143,12 +131,12 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 0,
+   "head": 1,
    "headLabel": "in a row",
    "caption": "clean",
-   "progress": 0.0,
+   "progress": 0.2,
    "chip": null,
-   "reading": "10 of 17 install attempts recorded so far needed no hand repair. A clean update is stricter: it also closes on its own check. 5 clean in a row are needed",
+   "reading": "The last 1 update in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 5 of 17 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -182,7 +170,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 13.8,
+   "head": 12.9,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -260,7 +248,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 23,
+   "today": 25,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -314,7 +302,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 23,
+     "value": 25,
      "complete": false
     }
    ]
@@ -336,9 +324,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 13.8,
+   "today": 12.9,
    "progress": 0.709,
-   "head": 13.8,
+   "head": 12.9,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -390,7 +378,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 13.8,
+     "value": 12.9,
      "complete": false
     }
    ],
@@ -448,7 +436,7 @@
      },
      {
       "day": "2026-12-10",
-      "value": 8,
+      "value": 10,
       "complete": false
      }
     ]
@@ -539,9 +527,9 @@
    "proj": null,
    "worst": 30.2,
    "lastFull": 29.7,
-   "today": 30.2,
+   "today": 30.3,
    "progress": 0.025,
-   "head": 30.2,
+   "head": 30.3,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -593,7 +581,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 30.2,
+     "value": 30.3,
      "complete": false
     }
    ]
@@ -611,7 +599,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 33,
-   "today": 14,
+   "today": 15,
    "progress": 0.864,
    "head": 33,
    "headLabel": "yesterday",
@@ -665,7 +653,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 14,
+     "value": 15,
      "complete": false
     }
    ]

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 00:33 PT",
+ "updated": "11 Dec, 00:39 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -17,7 +17,7 @@
   "lastChecked": "11 Dec 00:03",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 00:03",
-  "hoursSinceGreen": 0.5
+  "hoursSinceGreen": 0.6
  },
  "credits": null,
  "memory": {
@@ -37,18 +37,80 @@
   "withHelpers": 4,
   "helpers": 6
  },
+ "pace": [
+  {
+   "label": "02",
+   "merges": 2,
+   "partial": false
+  },
+  {
+   "label": "04",
+   "merges": 4,
+   "partial": false
+  },
+  {
+   "label": "06",
+   "merges": 4,
+   "partial": false
+  },
+  {
+   "label": "08",
+   "merges": 4,
+   "partial": false
+  },
+  {
+   "label": "10",
+   "merges": 0,
+   "partial": false
+  },
+  {
+   "label": "12",
+   "merges": 3,
+   "partial": false
+  },
+  {
+   "label": "14",
+   "merges": 1,
+   "partial": false
+  },
+  {
+   "label": "16",
+   "merges": 3,
+   "partial": false
+  },
+  {
+   "label": "18",
+   "merges": 2,
+   "partial": false
+  },
+  {
+   "label": "20",
+   "merges": 3,
+   "partial": false
+  },
+  {
+   "label": "22",
+   "merges": 2,
+   "partial": false
+  },
+  {
+   "label": "00",
+   "merges": 1,
+   "partial": true
+  }
+ ],
  "busy": [
   {
    "machine": "Studio",
    "change": 34,
-   "main": 42,
-   "free": 44
+   "main": 49,
+   "free": 37
   },
   {
    "machine": "M5",
-   "change": 59,
+   "change": 57,
    "main": 0,
-   "free": 61
+   "free": 63
   }
  ],
  "notes": [
@@ -151,15 +213,15 @@
    "name": "Whole pipeline: minutes for a full run",
    "finish": "a full run under 10 minutes",
    "trend": "flat",
-   "show": "run_min_m5",
+   "show": "run_min_studio",
    "measures": [
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 30.6,
+   "head": 50.2,
    "headLabel": "yesterday",
    "caption": "min",
-   "progress": 0.0,
+   "progress": 0.065,
    "chip": null,
    "chipFor": null
   }
@@ -244,15 +306,15 @@
    "name": "Rung 5. Tests faster and cleaner",
    "finish": "A full run under 10 minutes on both machines",
    "trend": "flat",
-   "show": "run_min_m5",
+   "show": "run_min_studio",
    "measures": [
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 30.6,
+   "head": 50.2,
    "headLabel": "yesterday",
    "caption": "min",
-   "progress": 0.0,
+   "progress": 0.065,
    "chip": null,
    "chipFor": null,
    "slug": "test-speed"

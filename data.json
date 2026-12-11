@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 00:58 PT",
+ "updated": "11 Dec, 01:02 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -18,21 +18,22 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The first repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part is still to come: a change the Studio tests itself never earns the skip, and that fix is in the test queue. Until it is on the machines, each change is timed to finish after a full check of the main line (33 to 41 minutes). From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
+   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part is still to come: a change the Studio tests itself never earns the skip, and that fix is in the test queue. Until it is on the machines, each change is timed to finish after a full check of the main line. From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "2026-12-11 01:00 PT",
+ "holdsChecked": "2026-12-11 01:04 PT",
  "mainLine": {
   "lastChecked": "11 Dec 00:03",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 00:03",
-  "hoursSinceGreen": 0.9
+  "hoursSinceGreen": 1.0
  },
  "credits": null,
  "memory": {
   "count": 3,
-  "minutes": 14,
+  "minutes": 30,
+  "openMinutes": 16,
   "openSince": "00:46",
   "machine": "M5"
  },
@@ -118,8 +119,8 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 22,
-   "main": 68,
+   "change": 19,
+   "main": 71,
    "free": 30
   },
   {
@@ -134,19 +135,19 @@
    "rungs": [
     1
    ],
-   "text": "The sixth update since 10 Dec (00:04 to 00:32 on 11 Dec) reached all four machines; two closed by the tool and two were closed by hand, so the run of clean updates stays 0. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last, and the tool that closes an update was corrected twice during the night."
+   "text": "The sixth update since 10 Dec (00:04 to 00:32 on 11 Dec) reached all four machines; one closed by the tool, one closed by the tool only after a rerun by hand, and two were closed by hand, so the run of clean updates stays 0. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last, and the tool that closes an update was corrected twice after midnight."
   },
   {
    "rungs": [
     2
    ],
-   "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart. The M5 was paused for memory pressure four times between 22:57 and 01:00; the cause is one system process on that machine that has grown since late November, and the cure is a restart of the M5 by a person."
+   "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart. The M5 was paused for memory pressure four times between 22:57 and 01:00 and was still paused at 01:00; the largest memory holder on that machine is one system process, a fault first seen in late November whose cause is not proven, and the fix in hand is a restart of the M5 by a person."
   },
   {
    "rungs": [
     4
    ],
-   "text": "One working session (the one that watches disk space) was restarted at 00:15 on 11 Dec and its new start ended after 20 seconds; it was still absent at 01:00. Studio disk is 60 GB, down from 67 GB at 23:15."
+   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after a restart, and was missing for 43 minutes before it was started again at 00:58. Studio disk was about 60 GB at 01:00, falling about 4 GB an hour."
   },
   {
    "rungs": [

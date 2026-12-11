@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 05:35 PT",
+ "updated": "11 Dec, 05:36 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -145,7 +145,7 @@
   }
  ],
  "disk": {
-  "studioGb": 151.3,
+  "studioGb": 151.0,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -158,7 +158,7 @@
   "rows": [
    {
     "at": "00:31",
-    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against; the line had also restarted seconds before"
    },
    {
     "at": "01:14",
@@ -170,7 +170,7 @@
    },
    {
     "at": "02:53",
-    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
    },
    {
     "at": "03:36",
@@ -294,15 +294,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 42,
+   "change": 43,
    "main": 67,
-   "free": 11
+   "free": 10
   },
   {
    "machine": "M5",
-   "change": 75,
+   "change": 76,
    "main": 0,
-   "free": 45
+   "free": 44
   }
  ],
  "notes": [

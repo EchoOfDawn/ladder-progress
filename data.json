@@ -1,17 +1,7 @@
 {
- "updated": "11 Dec, 00:13 PT",
+ "updated": "11 Dec, 00:33 PT",
  "today": "2026-12-11",
  "holds": [
-  {
-   "short": "Line paused for memory since 00:04",
-   "rungs": [
-    5
-   ],
-   "since": "2026-12-11",
-   "auto": true,
-   "detail": "A test machine reported memory pressure at 00:04 and the test line stopped handing it work. Read from the test line record at each rebuild.",
-   "releases": "The machine reports normal memory"
-  },
   {
    "short": "Merges wait on main check",
    "rungs": [
@@ -27,31 +17,38 @@
   "lastChecked": "11 Dec 00:03",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 00:03",
-  "hoursSinceGreen": 0.2
+  "hoursSinceGreen": 0.5
  },
  "credits": null,
  "memory": {
   "count": 2,
-  "minutes": 2,
-  "openSince": "00:04"
+  "minutes": 14,
+  "openSince": null,
+  "machine": "M5"
  },
  "reruns": {
-  "passed": 0,
+  "passed": 1,
   "twice": 0,
   "extraRuns": 0
+ },
+ "helpers": {
+  "at": "00:14",
+  "sessions": 18,
+  "withHelpers": 4,
+  "helpers": 6
  },
  "busy": [
   {
    "machine": "Studio",
    "change": 34,
-   "main": 53,
-   "free": 33
+   "main": 42,
+   "free": 44
   },
   {
    "machine": "M5",
-   "change": 64,
+   "change": 59,
    "main": 0,
-   "free": 56
+   "free": 61
   }
  ],
  "notes": [
@@ -297,7 +294,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 0,
+   "today": 1,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -356,7 +353,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0,
+     "value": 1,
      "complete": false
     }
    ]
@@ -654,7 +651,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 0,
+   "today": 1,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -713,7 +710,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0,
+     "value": 1,
      "complete": false
     }
    ]
@@ -853,7 +850,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 2,
+      "value": 3,
       "complete": false
      }
     ]
@@ -872,7 +869,7 @@
    "proj": null,
    "worst": 10,
    "lastFull": 1,
-   "today": 0,
+   "today": 1,
    "progress": 0.9,
    "head": 1,
    "headLabel": "yesterday",
@@ -931,7 +928,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0,
+     "value": 1,
      "complete": false
     }
    ]
@@ -949,7 +946,7 @@
    "proj": null,
    "worst": 51,
    "lastFull": 4,
-   "today": 0,
+   "today": 2,
    "progress": 0.922,
    "head": 4,
    "headLabel": "yesterday",
@@ -1008,7 +1005,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0,
+     "value": 2,
      "complete": false
     }
    ]

@@ -1,38 +1,52 @@
 {
- "updated": "10 Dec, 17:17 PT",
+ "updated": "10 Dec, 19:16 PT",
  "today": "2026-12-10",
  "holds": [],
- "holdsChecked": "2026-12-10 17:17",
+ "holdsChecked": "2026-12-10 19:14",
  "mainLine": {
-  "lastChecked": "10 Dec 17:05",
+  "lastChecked": "10 Dec 18:26",
   "lastOutcome": "passed",
-  "lastGreen": "10 Dec 17:05",
-  "hoursSinceGreen": 0.2
+  "lastGreen": "10 Dec 18:26",
+  "hoursSinceGreen": 0.8
  },
+ "busy": [
+  {
+   "machine": "Studio",
+   "change": 18,
+   "main": 70,
+   "free": 32
+  },
+  {
+   "machine": "M5",
+   "change": 55,
+   "main": 0,
+   "free": 65
+  }
+ ],
  "notes": [
   {
    "rungs": [
     1
    ],
-   "text": "Three updates reached the machines on 10 Dec. The third closed clean by the update record on all four (Mini and Laptop 14:34, M5 15:12, Studio 15:13). The second (12:47 to 13:06) closed clean on the Studio only; the Mini needed a small hand repair and the other two were closed on hand readings. The first (10:27 to 10:55) needed a refused attempt and hand repair on the Studio, and the other three were closed on hand readings."
+   "text": "Four updates reached the machines on 10 Dec. The fourth (17:42 to 17:44) closed clean on three machines; the Studio was closed on hand readings, so the run of clean updates is back to 0. The third (14:34 to 15:13) closed clean on all four. The second closed clean on the Studio only, and the first needed a refused attempt and hand repair on the Studio."
   },
   {
    "rungs": [
     2
    ],
-   "text": "Since the 10:27 update on 10 Dec: 2 Studio captures (11:40, and 15:46 at an ordered restart) and 1 on the M5 (10:46, during its update). The Laptop's 11 captures between 10:59 and 11:13 were the machine dropping off the network under load, not server stalls; they do not count toward this rung."
+   "text": "Since the 10:27 update on 10 Dec: 3 Studio captures (11:40, and two at ordered restarts, 15:46 and 17:43) and 1 on the M5 (10:46, during its update). Nothing unexplained since 11:40. The Laptop's captures are a network drop and an update, not server stalls; they do not count toward this rung."
   },
   {
    "rungs": [
     4
    ],
-   "text": "One working session was closed for its age at 12:32 on 10 Dec while it was in use, and was restarted by hand at 12:45."
+   "text": "One working session was closed for its age at 12:32 on 10 Dec while it was in use, and was restarted by hand at 12:45; it is now on the keep list. Studio disk fell to 58 GB at 17:14 and is back to 70 GB."
   },
   {
    "rungs": [
     5
    ],
-   "text": "Since 12:48 on 10 Dec the Studio has run only checks of the main line (33 to 45 minutes each) while the M5 carries the changes, one at a time, about 30 minutes each. The main line was not passing from 14:36 to 16:25 and nothing merged from 14:07 to 16:09."
+   "text": "From 12:48 to 18:58 on 10 Dec the Studio ran no change, only checks of the main line (33 to 45 minutes each), because each merge missed the short way of checking the main line. That was fixed at 18:31; since 18:58 both machines carry changes."
   },
   {
    "rungs": [
@@ -95,7 +109,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.9,
+   "head": 12.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -131,12 +145,12 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 1,
+   "head": 0,
    "headLabel": "in a row",
    "caption": "clean",
-   "progress": 0.2,
+   "progress": 0.0,
    "chip": null,
-   "reading": "The last 1 update in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 5 of 17 single-machine installs on record closed clean",
+   "reading": "The last 0 updates in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 8 of 21 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -170,7 +184,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.9,
+   "head": 12.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -248,7 +262,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 25,
+   "today": 27,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -302,7 +316,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 25,
+     "value": 27,
      "complete": false
     }
    ]
@@ -324,9 +338,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 12.9,
+   "today": 12.1,
    "progress": 0.709,
-   "head": 12.9,
+   "head": 12.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -378,7 +392,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 12.9,
+     "value": 12.1,
      "complete": false
     }
    ],
@@ -527,9 +541,9 @@
    "proj": null,
    "worst": 30.2,
    "lastFull": 29.7,
-   "today": 30.3,
+   "today": 30.5,
    "progress": 0.025,
-   "head": 30.3,
+   "head": 30.5,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -581,7 +595,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 30.3,
+     "value": 30.5,
      "complete": false
     }
    ]
@@ -599,7 +613,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 33,
-   "today": 15,
+   "today": 16,
    "progress": 0.864,
    "head": 33,
    "headLabel": "yesterday",
@@ -653,7 +667,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 15,
+     "value": 16,
      "complete": false
     }
    ]
@@ -783,7 +797,7 @@
      },
      {
       "day": "2026-12-10",
-      "value": 14,
+      "value": 15,
       "complete": false
      }
     ]
@@ -874,7 +888,7 @@
    "proj": null,
    "worst": 51,
    "lastFull": 9,
-   "today": 3,
+   "today": 4,
    "progress": 0.824,
    "head": 9,
    "headLabel": "yesterday",
@@ -928,7 +942,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 3,
+     "value": 4,
      "complete": false
     }
    ]

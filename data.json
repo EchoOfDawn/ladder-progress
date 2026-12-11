@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 02:39 PT",
+ "updated": "11 Dec, 02:53 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -17,14 +17,14 @@
   "lastChecked": "11 Dec 02:32",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 02:32",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 0.3
  },
  "credits": null,
  "memory": {
   "count": 5,
-  "minutes": 70,
-  "openMinutes": 17,
-  "openSince": "02:23",
+  "minutes": 74,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [],
   "blocking": false
@@ -69,10 +69,10 @@
   "since": "02:32",
   "done": [
    "Mini",
-   "Laptop"
+   "Laptop",
+   "M5"
   ],
   "left": [
-   "M5",
    "Studio"
   ],
   "cleanSoFar": true
@@ -104,7 +104,7 @@
   }
  ],
  "disk": {
-  "studioGb": 103.3,
+  "studioGb": 146.8,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -129,8 +129,8 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 2,
-  "failed": 0,
+  "runs": 3,
+  "failed": 1,
   "errored": 0
  },
  "pace": [
@@ -199,14 +199,14 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 98,
-   "free": 22
+   "main": 85,
+   "free": 35
   },
   {
    "machine": "M5",
-   "change": 86,
+   "change": 85,
    "main": 0,
-   "free": 34
+   "free": 35
   }
  ],
  "notes": [
@@ -295,7 +295,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 0.0,
+   "head": 33.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -370,7 +370,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 0.0,
+   "head": 33.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -529,9 +529,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 0.0,
+   "today": 33.3,
    "progress": 0.96,
-   "head": 0.0,
+   "head": 33.3,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -588,7 +588,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0.0,
+     "value": 33.3,
      "complete": false
     }
    ],

@@ -1,13 +1,13 @@
 {
- "updated": "11 Dec, 09:11 PT",
+ "updated": "11 Dec, 09:17 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 09:08",
+ "holdsChecked": "11 Dec, 09:17",
  "mainLine": {
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 0.2
+  "hoursSinceGreen": 0.3
  },
  "credits": {
   "since": "04:18",
@@ -18,16 +18,16 @@
   "fullChecks": 8
  },
  "memory": {
-  "count": 12,
-  "minutes": 228,
-  "openMinutes": null,
-  "openSince": null,
-  "machine": "M5",
+  "count": 7,
+  "minutes": 12,
+  "openMinutes": 2,
+  "openSince": "09:16",
+  "machine": "Studio",
   "others": [
    {
-    "machine": "Studio",
-    "count": 6,
-    "minutes": 10
+    "machine": "M5",
+    "count": 12,
+    "minutes": 228
    }
   ],
   "blocking": false
@@ -154,7 +154,7 @@
   }
  ],
  "disk": {
-  "studioGb": 144.5,
+  "studioGb": 143.5,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -335,9 +335,9 @@
   },
   {
    "machine": "M5",
-   "change": 98,
+   "change": 94,
    "main": 0,
-   "free": 22
+   "free": 26
   }
  ],
  "notes": [
@@ -439,6 +439,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "09:16",
+     "text": "The M5 can take test runs again since 09:15. It was let back in after a health check, without a restart; it took no new runs from 08:38 to 09:15. Two machines are available for testing again."
+    },
     {
      "at": "09:06",
      "text": "Twelve merges today by 08:58; the group of six landed then, after its second run. Since 08:38 the M5 takes no new test runs: it is waiting for a restart at the machine to clear its memory pauses, so the Studio is the only machine testing and changes are tested one at a time, about 35 minutes each. Four changes or groups are waiting behind the one in test. A fifth merge today needed no separate main line check at 09:04, because its own test run had already covered the same code."

@@ -1,26 +1,43 @@
 {
- "updated": "10 Dec, 19:16 PT",
+ "updated": "10 Dec, 21:16 PT",
  "today": "2026-12-10",
- "holds": [],
- "holdsChecked": "2026-12-10 19:14",
+ "holds": [
+  {
+   "short": "Merges wait on main check",
+   "rungs": [
+    5
+   ],
+   "since": "2026-12-10",
+   "detail": "The step that lets a merge skip the 40-minute main line check failed on its first live case at 21:11 on 10 Dec. Until it is fixed, each change is timed to finish after a full check of the main line, so the line lands at most about three merges in two hours.",
+   "releases": "The skip works on a live merge after its fix"
+  }
+ ],
+ "holdsChecked": "2026-12-10 21:17 PT",
  "mainLine": {
-  "lastChecked": "10 Dec 18:26",
+  "lastChecked": "10 Dec 21:11",
   "lastOutcome": "passed",
-  "lastGreen": "10 Dec 18:26",
-  "hoursSinceGreen": 0.8
+  "lastGreen": "10 Dec 21:11",
+  "hoursSinceGreen": 0.1
+ },
+ "credits": {
+  "since": "04:00",
+  "merges": 24,
+  "skipped": 3,
+  "notSkipped": 21,
+  "fullChecks": 16
  },
  "busy": [
   {
    "machine": "Studio",
-   "change": 18,
-   "main": 70,
-   "free": 32
+   "change": 64,
+   "main": 55,
+   "free": 1
   },
   {
    "machine": "M5",
-   "change": 55,
+   "change": 88,
    "main": 0,
-   "free": 65
+   "free": 32
   }
  ],
  "notes": [
@@ -28,13 +45,13 @@
    "rungs": [
     1
    ],
-   "text": "Four updates reached the machines on 10 Dec. The fourth (17:42 to 17:44) closed clean on three machines; the Studio was closed on hand readings, so the run of clean updates is back to 0. The third (14:34 to 15:13) closed clean on all four. The second closed clean on the Studio only, and the first needed a refused attempt and hand repair on the Studio."
+   "text": "Five updates reached the machines on 10 Dec. The fifth (20:01 to 20:29) closed clean on three machines; the Laptop was closed on hand readings because it was updated at the same moment as the Mini. The fourth closed clean on three with the Studio closed by hand, so the run of clean updates is 0. Only the third (14:34 to 15:13) closed clean on all four. Machines are now updated one at a time, Studio last."
   },
   {
    "rungs": [
     2
    ],
-   "text": "Since the 10:27 update on 10 Dec: 3 Studio captures (11:40, and two at ordered restarts, 15:46 and 17:43) and 1 on the M5 (10:46, during its update). Nothing unexplained since 11:40. The Laptop's captures are a network drop and an update, not server stalls; they do not count toward this rung."
+   "text": "Since the 10:27 update on 10 Dec: 4 Studio captures (11:40, and three at ordered restarts or updates, 15:46, 17:43 and 20:29) and 1 on the M5 (10:46, during its update). Nothing unexplained since 11:40. The Laptop's captures are a network drop and an update, not server stalls; they do not count toward this rung."
   },
   {
    "rungs": [
@@ -46,14 +63,14 @@
    "rungs": [
     5
    ],
-   "text": "From 12:48 to 18:58 on 10 Dec the Studio ran no change, only checks of the main line (33 to 45 minutes each), because each merge missed the short way of checking the main line. That was fixed at 18:31; since 18:58 both machines carry changes."
+   "text": "From 12:48 to 18:58 on 10 Dec the Studio ran no change, only checks of the main line. Since 18:28 the line landed 4 merges carrying 6 changes in 2.8 hours. Two of those merges skipped the main line check; two did not. Two of the four merges also ran their full test twice (about 75 extra machine minutes) because the main line moved under them or a hold was on when they passed."
   },
   {
    "rungs": [
     3,
     6
    ],
-   "text": "On 10 Dec two changes passed their full run and then met a check the full run does not look at: one reached the main line 66 minutes after its pass (the finish line is one hour), and one was refused at 14:58 and its pass was spent. That check has run before every publish since 15:01; both changes merged since then went straight through."
+   "text": "On 10 Dec two changes passed their full run and then met a check the full run does not look at: one reached the main line 66 minutes after its pass (the finish line is one hour), and one was refused at 14:58 and its pass was spent. That check has run before every publish since 15:01; all 7 merges since then went straight through."
   }
  ],
  "gauges": [
@@ -109,7 +126,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.1,
+   "head": 10.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -128,7 +145,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 50.9,
+   "head": 50.6,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.014,
@@ -150,7 +167,7 @@
    "caption": "clean",
    "progress": 0.0,
    "chip": null,
-   "reading": "The last 0 updates in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 8 of 21 single-machine installs on record closed clean",
+   "reading": "The last 0 updates in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 11 of 25 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -184,7 +201,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.1,
+   "head": 10.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.709,
@@ -221,7 +238,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 50.9,
+   "head": 50.6,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.014,
@@ -262,7 +279,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 32,
-   "today": 27,
+   "today": 30,
    "progress": 0.267,
    "head": 32,
    "headLabel": "yesterday",
@@ -316,7 +333,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 27,
+     "value": 30,
      "complete": false
     }
    ]
@@ -338,9 +355,9 @@
    },
    "worst": 65.0,
    "lastFull": 26.0,
-   "today": 12.1,
+   "today": 10.8,
    "progress": 0.709,
-   "head": 12.1,
+   "head": 10.8,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -392,7 +409,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 12.1,
+     "value": 10.8,
      "complete": false
     }
    ],
@@ -469,9 +486,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 52.4,
-   "today": 50.9,
+   "today": 50.6,
    "progress": 0.014,
-   "head": 50.9,
+   "head": 50.6,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -523,7 +540,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 50.9,
+     "value": 50.6,
      "complete": false
     }
    ]
@@ -613,7 +630,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 33,
-   "today": 16,
+   "today": 17,
    "progress": 0.864,
    "head": 33,
    "headLabel": "yesterday",
@@ -667,7 +684,7 @@
     },
     {
      "day": "2026-12-10",
-     "value": 16,
+     "value": 17,
      "complete": false
     }
    ]

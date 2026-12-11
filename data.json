@@ -1,13 +1,13 @@
 {
- "updated": "11 Dec, 09:05 PT",
+ "updated": "11 Dec, 09:08 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 08:37",
+ "holdsChecked": "11 Dec, 09:08",
  "mainLine": {
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 0.2
  },
  "credits": {
   "since": "04:18",
@@ -154,7 +154,7 @@
   }
  ],
  "disk": {
-  "studioGb": 145.1,
+  "studioGb": 144.4,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -192,13 +192,15 @@
   ]
  },
  "builds": {
-  "since": "on the night of 11 Dec",
-  "at": "11 Dec 05:53",
+  "since": "so far on 11 Dec",
+  "at": "11 Dec 08:47",
   "rows": [
    false,
    false,
    true,
-   false
+   false,
+   true,
+   true
   ]
  },
  "overlap": {
@@ -345,6 +347,10 @@
    ],
    "lines": [
     {
+     "at": "09:06",
+     "text": "The two signed builds made since the publish retry was added at 07:25 both published with no help (the retry fired twice on the first and passed). That makes 3 of the 6 builds made so far on 11 Dec unaided. The update count stays at 1 of 5."
+    },
+    {
      "at": "07:25",
      "text": "The retry for the publish step merged at 07:25. It changes how builds are made, so it applies from the next build with no install needed. Whether the next build finishes with no help is the test."
     },
@@ -433,6 +439,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "09:06",
+     "text": "Twelve merges today by 08:58; the group of six landed then, after its second run. Since 08:38 the M5 takes no new test runs: it is waiting for a restart at the machine to clear its memory pauses, so the Studio is the only machine testing and changes are tested one at a time, about 35 minutes each. Four changes or groups are waiting behind the one in test. A fifth merge today needed no separate main line check at 09:04, because its own test run had already covered the same code."
+    },
     {
      "at": "08:24",
      "text": "The eleventh merge today landed at 08:22: the change sent back at 07:42 passed its fresh run. A group of six changes then passed on the M5 at 08:23, 59 seconds after that merge, and was sent back as well; its fresh run started on the M5 at once and is expected to end about 08:57. That makes two send-backs today: the first cost a second run of about 39 minutes, and this one is expected to cost about 33. A full check of the main line started on the Studio at 08:22."

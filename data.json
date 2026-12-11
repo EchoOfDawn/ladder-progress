@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 09:59 PT",
+ "updated": "11 Dec, 10:15 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
@@ -7,7 +7,7 @@
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 1.0
+  "hoursSinceGreen": 1.3
  },
  "credits": {
   "since": "04:18",
@@ -22,22 +22,22 @@
   }
  },
  "memory": {
-  "count": 16,
-  "minutes": 253,
-  "openMinutes": 6,
-  "openSince": "09:53",
+  "count": 18,
+  "minutes": 263,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
     "count": 11,
-    "minutes": 27
+    "minutes": 39
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 14,
+  "passed": 15,
   "twice": 2,
   "extraRuns": 3
  },
@@ -109,9 +109,9 @@
   "target": 3
  },
  "retried": {
-  "today": 17,
+  "today": 18,
   "todayRetried": 3,
-  "all": 90,
+  "all": 91,
   "allRetried": 10,
   "since": "9 Dec",
   "main": {
@@ -158,7 +158,7 @@
   }
  ],
  "disk": {
-  "studioGb": 145.4,
+  "studioGb": 148.3,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -266,18 +266,29 @@
   ],
   "ever": 4
  },
+ "m5delays": {
+  "delayed": 0,
+  "short": [
+   {
+    "at": "05:26",
+    "min": 2.4
+   },
+   {
+    "at": "06:06",
+    "min": 4.5
+   }
+  ],
+  "skips": 41,
+  "busySkips": 39,
+  "open": null
+ },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 17,
+  "runs": 18,
   "failed": 1,
   "errored": 0
  },
  "pace": [
-  {
-   "label": "10",
-   "merges": 0,
-   "partial": false
-  },
   {
    "label": "12",
    "merges": 3,
@@ -331,15 +342,20 @@
   {
    "label": "08",
    "merges": 3,
+   "partial": false
+  },
+  {
+   "label": "10",
+   "merges": 0,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 84,
+   "change": 81,
    "main": 35,
-   "free": 1
+   "free": 4
   },
   {
    "machine": "M5",
@@ -447,6 +463,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "10:15",
+     "text": "While the M5 was kept out of the line for a restart that did not happen, it held no run from 08:57 to 09:15, about 18 minutes, and two changes waited behind the Studio in that time. No memory skip caused that wait; the M5 was let back in at 09:15."
+    },
     {
      "at": "09:16",
      "text": "The M5 can take test runs again since 09:15. It was let back in after a health check, without a restart; it took no new runs from 08:38 to 09:15. Two machines are available for testing again."
@@ -575,7 +595,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 5.9,
+   "head": 5.6,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -594,7 +614,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 38.5,
+   "head": 37.8,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -650,7 +670,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 5.9,
+   "head": 5.6,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -687,7 +707,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 38.5,
+   "head": 37.8,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -809,9 +829,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 5.9,
+   "today": 5.6,
    "progress": 0.96,
-   "head": 5.9,
+   "head": 5.6,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -868,7 +888,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 5.9,
+     "value": 5.6,
      "complete": false
     }
    ],
@@ -950,9 +970,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 38.5,
+   "today": 37.8,
    "progress": 0.065,
-   "head": 38.5,
+   "head": 37.8,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1009,7 +1029,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 38.5,
+     "value": 37.8,
      "complete": false
     }
    ]
@@ -1104,7 +1124,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 7,
+   "today": 10,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -1163,7 +1183,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 7,
+     "value": 10,
      "complete": false
     }
    ]
@@ -1303,7 +1323,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 5,
+      "value": 6,
       "complete": false
      }
     ]

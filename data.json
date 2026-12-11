@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 10:35 PT",
+ "updated": "11 Dec, 11:16 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
@@ -7,39 +7,39 @@
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 1.6
+  "hoursSinceGreen": 2.3
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 10,
-  "skipped": 7,
+  "merges": 11,
+  "skipped": 8,
   "notSkipped": 3,
   "fullChecks": 8,
   "periodic": {
-   "today": 1,
-   "last": "08:09"
+   "today": 3,
+   "last": "11:06"
   }
  },
  "memory": {
-  "count": 19,
-  "minutes": 268,
-  "openMinutes": 5,
-  "openSince": "10:29",
-  "machine": "M5",
+  "count": 16,
+  "minutes": 49,
+  "openMinutes": 0,
+  "openSince": "11:16",
+  "machine": "Studio",
   "others": [
    {
-    "machine": "Studio",
-    "count": 11,
-    "minutes": 39
+    "machine": "M5",
+    "count": 19,
+    "minutes": 282
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 15,
-  "twice": 3,
-  "extraRuns": 4
+  "passed": 16,
+  "twice": 4,
+  "extraRuns": 5
  },
  "helpers": {
   "unknown": true,
@@ -57,12 +57,6 @@
  },
  "gaps": {
   "rows": [
-   {
-    "at": "04:59",
-    "minutes": 29,
-    "over": true,
-    "open": false
-   },
    {
     "at": "06:10",
     "minutes": 0,
@@ -104,14 +98,20 @@
     "minutes": 2,
     "over": false,
     "open": false
+   },
+   {
+    "at": "11:00",
+    "minutes": 16,
+    "over": true,
+    "open": true
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 19,
+  "today": 16,
   "todayRetried": 3,
-  "all": 92,
+  "all": 89,
   "allRetried": 10,
   "since": "9 Dec",
   "main": {
@@ -158,12 +158,12 @@
   }
  ],
  "disk": {
-  "studioGb": 144.2,
+  "studioGb": 142.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 14,
+  "merges": 15,
   "declined": 6,
   "afterMerge": 5,
   "other": 1,
@@ -239,7 +239,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 14,
+    "merges": 15,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -274,7 +274,7 @@
    {
     "at": "10:24",
     "kind": "chosen",
-    "extraMin": null
+    "extraMin": 32
    }
   ],
   "ever": 8
@@ -289,15 +289,23 @@
    {
     "at": "06:06",
     "min": 4.5
+   },
+   {
+    "at": "10:56",
+    "min": 4.5
+   },
+   {
+    "at": "11:04",
+    "min": 2.6
    }
   ],
-  "skips": 42,
-  "busySkips": 40,
-  "open": null
+  "skips": 47,
+  "busySkips": 41,
+  "open": "11:12"
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 20,
+  "runs": 17,
   "failed": 1,
   "errored": 1
  },
@@ -359,22 +367,22 @@
   },
   {
    "label": "10",
-   "merges": 1,
+   "merges": 2,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 86,
-   "main": 23,
-   "free": 11
+   "change": 91,
+   "main": 14,
+   "free": 15
   },
   {
    "machine": "M5",
-   "change": 99,
+   "change": 97,
    "main": 0,
-   "free": 21
+   "free": 23
   }
  ],
  "notes": [
@@ -434,6 +442,10 @@
     2
    ],
    "lines": [
+    {
+     "at": "11:14",
+     "text": "The Studio's server stopped answering health checks around 10:58 and again from 11:01. It restarted at about 11:05 and was still not answering at 11:14. The test line kept running, but the restart cancelled one main line check, which started over. Cause not yet known."
+    },
     {
      "at": "today",
      "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart."
@@ -608,7 +620,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 10.0,
+   "head": 11.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -683,7 +695,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 10.0,
+   "head": 11.8,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -765,7 +777,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 14,
+   "today": 15,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -824,7 +836,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 14,
+     "value": 15,
      "complete": false
     }
    ]
@@ -842,9 +854,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 10.0,
+   "today": 11.8,
    "progress": 0.96,
-   "head": 10.0,
+   "head": 11.8,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -901,7 +913,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 10.0,
+     "value": 11.8,
      "complete": false
     }
    ],
@@ -1060,9 +1072,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 32.4,
+   "today": 32.3,
    "progress": 0.0,
-   "head": 32.4,
+   "head": 32.3,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1119,7 +1131,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 32.4,
+     "value": 32.3,
      "complete": false
     }
    ]
@@ -1137,7 +1149,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 10,
+   "today": 30,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -1196,7 +1208,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 10,
+     "value": 30,
      "complete": false
     }
    ]

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 09:41 PT",
+ "updated": "11 Dec, 09:59 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
@@ -7,14 +7,14 @@
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 0.7
+  "hoursSinceGreen": 1.0
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
   "merges": 9,
-  "skipped": 5,
-  "notSkipped": 4,
+  "skipped": 6,
+  "notSkipped": 3,
   "fullChecks": 8,
   "periodic": {
    "today": 1,
@@ -22,22 +22,22 @@
   }
  },
  "memory": {
-  "count": 15,
-  "minutes": 247,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 16,
+  "minutes": 253,
+  "openMinutes": 6,
+  "openSince": "09:53",
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
-    "count": 10,
-    "minutes": 16
+    "count": 11,
+    "minutes": 27
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 13,
+  "passed": 14,
   "twice": 2,
   "extraRuns": 3
  },
@@ -109,9 +109,9 @@
   "target": 3
  },
  "retried": {
-  "today": 16,
+  "today": 17,
   "todayRetried": 3,
-  "all": 89,
+  "all": 90,
   "allRetried": 10,
   "since": "9 Dec",
   "main": {
@@ -158,7 +158,7 @@
   }
  ],
  "disk": {
-  "studioGb": 147.2,
+  "studioGb": 145.4,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -249,7 +249,7 @@
   "goal": 106
  },
  "sendbacks": {
-  "today": 2,
+  "today": 3,
   "rows": [
    {
     "at": "07:42",
@@ -258,13 +258,17 @@
    {
     "at": "08:23",
     "extraMin": 34
+   },
+   {
+    "at": "09:48",
+    "extraMin": null
    }
   ],
-  "ever": 3
+  "ever": 4
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 16,
+  "runs": 17,
   "failed": 1,
   "errored": 0
  },
@@ -333,15 +337,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 82,
+   "change": 84,
    "main": 35,
-   "free": 3
+   "free": 1
   },
   {
    "machine": "M5",
-   "change": 94,
+   "change": 101,
    "main": 0,
-   "free": 26
+   "free": 19
   }
  ],
  "notes": [
@@ -571,7 +575,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 6.2,
+   "head": 5.9,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -646,7 +650,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 6.2,
+   "head": 5.9,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -805,9 +809,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 6.2,
+   "today": 5.9,
    "progress": 0.96,
-   "head": 6.2,
+   "head": 5.9,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -864,7 +868,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 6.2,
+     "value": 5.9,
      "complete": false
     }
    ],
@@ -1023,9 +1027,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 32.6,
+   "today": 32.4,
    "progress": 0.0,
-   "head": 32.6,
+   "head": 32.4,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1082,7 +1086,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 32.6,
+     "value": 32.4,
      "complete": false
     }
    ]

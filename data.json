@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 03:41 PT",
+ "updated": "11 Dec, 03:45 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,7 +12,7 @@
    "releases": "The first merge that skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 03:41",
+ "holdsChecked": "11 Dec, 03:45",
  "mainLine": {
   "lastChecked": "11 Dec 03:26",
   "lastOutcome": "passed",
@@ -21,10 +21,10 @@
  },
  "credits": null,
  "memory": {
-  "count": 6,
-  "minutes": 97,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 7,
+  "minutes": 99,
+  "openMinutes": 1,
+  "openSince": "03:44",
   "machine": "M5",
   "others": [],
   "blocking": false
@@ -71,6 +71,13 @@
   ],
   "target": 3
  },
+ "retried": {
+  "today": 4,
+  "todayRetried": 1,
+  "all": 77,
+  "allRetried": 8,
+  "since": "9 Dec"
+ },
  "updateNow": null,
  "updates": [
   {
@@ -103,7 +110,7 @@
   }
  ],
  "disk": {
-  "studioGb": 160.1,
+  "studioGb": 159.3,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -239,7 +246,7 @@
    "rungs": [
     5
    ],
-   "text": "On 10 Dec the line landed 33 merges; in the last 24 hours no two-hour window landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes), two waits set the pace: each merge waits for a full check of the main line unless it earns a skip, and the wait from a merge to the next change entering test (9 to 24 minutes today). The M5 paused for memory five times on 11 Dec. Each pause began 4 to 6 minutes into a run already on the M5; the four that have ended cleared at least 7 minutes before their run ended, and no change was waiting for the M5 during any of them, so none has held a change back so far. The pauses are getting longer (11 to 21 minutes). From 23:15 on 10 Dec to 01:00 on 11 Dec the line landed 2 merges."
+   "text": "On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (7 to 24 minutes today). The M5 paused for memory six times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21 and 23 minutes) and the last cleared about 7 minutes before its run ended."
   },
   {
    "rungs": [

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 09:31 PT",
+ "updated": "11 Dec, 09:41 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
@@ -7,14 +7,14 @@
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 0.6
+  "hoursSinceGreen": 0.7
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 8,
+  "merges": 9,
   "skipped": 5,
-  "notSkipped": 3,
+  "notSkipped": 4,
   "fullChecks": 8,
   "periodic": {
    "today": 1,
@@ -22,22 +22,22 @@
   }
  },
  "memory": {
-  "count": 14,
-  "minutes": 239,
-  "openMinutes": 0,
-  "openSince": "09:31",
+  "count": 15,
+  "minutes": 247,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
-    "count": 9,
-    "minutes": 14
+    "count": 10,
+    "minutes": 16
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 12,
+  "passed": 13,
   "twice": 2,
   "extraRuns": 3
  },
@@ -46,9 +46,9 @@
   "said": "By their own latest reports on 11 Dec, all five builders reported no helper at work (latest reports sent between 07:11 and 08:51). Earlier in the morning one builder reported four helpers at 07:25, finished by 07:28, and another reported one helper at 08:20 and again at 08:41. Not checked against the machines."
  },
  "queue": {
-  "at": "09:00 on 11 Dec",
+  "at": "09:41 on 11 Dec",
   "cars": 9,
-  "ladder": 2,
+  "ladder": 3,
   "runs": 4,
   "refresh": 1,
   "building": 0,
@@ -57,12 +57,6 @@
  },
  "gaps": {
   "rows": [
-   {
-    "at": "04:15",
-    "minutes": 3,
-    "over": false,
-    "open": false
-   },
    {
     "at": "04:58",
     "minutes": 0,
@@ -104,14 +98,20 @@
     "minutes": 0,
     "over": false,
     "open": false
+   },
+   {
+    "at": "09:40",
+    "minutes": 0,
+    "over": false,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 15,
+  "today": 16,
   "todayRetried": 3,
-  "all": 88,
+  "all": 89,
   "allRetried": 10,
   "since": "9 Dec",
   "main": {
@@ -158,12 +158,12 @@
   }
  ],
  "disk": {
-  "studioGb": 143.9,
+  "studioGb": 147.2,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 12,
+  "merges": 13,
   "declined": 6,
   "afterMerge": 5,
   "other": 1,
@@ -239,7 +239,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 12,
+    "merges": 13,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -264,7 +264,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 15,
+  "runs": 16,
   "failed": 1,
   "errored": 0
  },
@@ -326,16 +326,16 @@
   },
   {
    "label": "08",
-   "merges": 2,
+   "merges": 3,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 73,
+   "change": 82,
    "main": 35,
-   "free": 12
+   "free": 3
   },
   {
    "machine": "M5",
@@ -571,7 +571,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 6.7,
+   "head": 6.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -590,7 +590,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 37.8,
+   "head": 38.5,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -646,7 +646,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 6.7,
+   "head": 6.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -683,7 +683,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 37.8,
+   "head": 38.5,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -728,7 +728,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 12,
+   "today": 13,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -787,7 +787,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 12,
+     "value": 13,
      "complete": false
     }
    ]
@@ -805,9 +805,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 6.7,
+   "today": 6.2,
    "progress": 0.96,
-   "head": 6.7,
+   "head": 6.2,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -864,7 +864,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 6.7,
+     "value": 6.2,
      "complete": false
     }
    ],
@@ -946,9 +946,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 37.8,
+   "today": 38.5,
    "progress": 0.065,
-   "head": 37.8,
+   "head": 38.5,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1005,7 +1005,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 37.8,
+     "value": 38.5,
      "complete": false
     }
    ]

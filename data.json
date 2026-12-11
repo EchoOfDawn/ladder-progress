@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec, 23:16 PT",
+ "updated": "10 Dec, 23:17 PT",
  "today": "2026-12-10",
  "holds": [
   {
@@ -8,16 +8,16 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The step that lets a merge skip the main line check (33 to 41 minutes) failed on its first live case at 21:11 on 10 Dec. Its repair went to the test line at 22:47 and is planned for the machines in the morning of 11 Dec, once it merges and its review line is recorded. Until then each change is timed to finish after a full check of the main line. From 21:15 to 23:15 the line landed 2 merges carrying 3 changes; one of them skipped the check by timing.",
+   "detail": "The step that lets a merge skip the main line check (33 to 41 minutes) failed on its first live case at 21:11 on 10 Dec. Its repair went to the test line at 22:47 and goes onto the machines, one at a time, as soon as it merges and the main line passes on it (decided 23:17 on 10 Dec; before that it was held to the morning). Until then each change is timed to finish after a full check of the main line. From 21:15 to 23:15 the line landed 2 merges carrying 3 changes; one of them skipped the check by timing.",
    "releases": "The repaired skip is on the machines and works on a live merge"
   }
  ],
- "holdsChecked": "2026-12-10 23:17 PT",
+ "holdsChecked": "2026-12-10 23:18 PT",
  "mainLine": {
   "lastChecked": "10 Dec 22:25",
   "lastOutcome": "passed",
   "lastGreen": "10 Dec 22:25",
-  "hoursSinceGreen": 0.8
+  "hoursSinceGreen": 0.9
  },
  "credits": {
   "since": "04:00",
@@ -34,15 +34,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 29,
-   "main": 69,
+   "change": 30,
+   "main": 68,
    "free": 22
   },
   {
    "machine": "M5",
-   "change": 77,
+   "change": 76,
    "main": 0,
-   "free": 43
+   "free": 44
   }
  ],
  "notes": [

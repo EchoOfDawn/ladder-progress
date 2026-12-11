@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 03:40 PT",
+ "updated": "11 Dec, 03:41 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,16 +8,16 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 4 merges (00:28, 01:11, 01:55, 03:33) was refused the skip of that check. The repair went onto all four machines by 02:54. The first merge after it, at 03:33, was still refused, for a different reason: its test run had one test that failed once and passed when run again alone, and the skip is refused for any run that needed a retry. The line's own message said the signed result did not match what landed, which is misleading, because the tested files and the landed files are the same. So this merge did not show whether the repair works; the next merge whose run needs no retry will. About 1 passing run in 10 needs a retry. The Studio's restart for the install also started one full check at 02:53; that one is expected, because the install changed the checker itself.",
+   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 4 merges (00:28, 01:11, 01:55, 03:33) was refused the skip of that check. The repair went onto all four machines by 02:54. The first merge after it, at 03:33, was still refused, for a different reason: its test run had one test that failed once and passed when run again alone, and the skip is refused for any run that needed a retry. The line's own message said the signed result did not match what landed, which is misleading, because the tested files and the landed files are the same. So this merge did not show whether the repair works; the next merge whose run needs no retry will. About 1 passing run in 10 needs a retry, and whether such a run should still earn the skip is under review. The Studio's restart for the install also started one full check at 02:53; that one is expected, because the install changed the checker itself.",
    "releases": "The first merge that skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 03:39",
+ "holdsChecked": "11 Dec, 03:41",
  "mainLine": {
   "lastChecked": "11 Dec 03:26",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 03:26",
-  "hoursSinceGreen": 0.2
+  "hoursSinceGreen": 0.3
  },
  "credits": null,
  "memory": {
@@ -34,12 +34,7 @@
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": {
-  "at": "03:10",
-  "sessions": 29,
-  "withHelpers": 1,
-  "helpers": 1
- },
+ "helpers": null,
  "queue": {
   "at": "00:38 on 11 Dec",
   "cars": 22,
@@ -108,7 +103,7 @@
   }
  ],
  "disk": {
-  "studioGb": 160.5,
+  "studioGb": 160.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },

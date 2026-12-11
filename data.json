@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 06:03 PT",
+ "updated": "11 Dec, 06:07 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,16 +8,16 @@
     4
    ],
    "since": "2026-12-11",
-   "detail": "Moving a working session to another account can end the session it should save (found and reproduced at 01:11 on 11 Dec, after one session stopped at 00:15 and was missing for 43 minutes). Automatic moves are off on all four machines and moves by hand are held. The fix merged at 04:15 on 11 Dec; it is not yet installed on any machine.",
-   "releases": "The install of the fix on each machine (the next install; the main line check before it passed at 05:33)"
+   "detail": "Moving a working session to another account can end the session it should save (found and reproduced at 01:11 on 11 Dec, after one session stopped at 00:15 and was missing for 43 minutes). Automatic moves are off on all four machines and moves by hand are held. The fix merged at 04:15 on 11 Dec; by 06:03 it was installed on three of the four machines (Mini, Laptop, M5); Studio is left. The switch stays off on each machine until its lift is confirmed.",
+   "releases": "The lift on each machine after its install (three of four installed by 06:03)"
   }
  ],
- "holdsChecked": "11 Dec, 06:03",
+ "holdsChecked": "11 Dec, 06:07",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 05:33",
-  "hoursSinceGreen": 0.5
+  "hoursSinceGreen": 0.6
  },
  "credits": {
   "since": "04:18",
@@ -33,7 +33,13 @@
   "openMinutes": null,
   "openSince": null,
   "machine": "M5",
-  "others": [],
+  "others": [
+   {
+    "machine": "Studio",
+    "count": 1,
+    "minutes": 2
+   }
+  ],
   "blocking": false
  },
  "reruns": {
@@ -156,7 +162,7 @@
   }
  ],
  "disk": {
-  "studioGb": 151.6,
+  "studioGb": 151.9,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -194,7 +200,7 @@
   ]
  },
  "builds": {
-  "since": "02:00 on 11 Dec",
+  "since": "on the night of 11 Dec",
   "at": "11 Dec 05:53",
   "rows": [
    false,
@@ -315,15 +321,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 70,
-   "main": 41,
+   "change": 74,
+   "main": 37,
    "free": 9
   },
   {
    "machine": "M5",
-   "change": 77,
+   "change": 73,
    "main": 0,
-   "free": 43
+   "free": 47
   }
  ],
  "notes": [
@@ -333,16 +339,16 @@
    ],
    "lines": [
     {
-     "at": "05:58",
-     "text": "A fresh update attempt is under way on the build that published by itself: the first machine (Mini) finished in one pass at 05:58. An attempt at 05:45 was refused by the update tool before anything was stopped (a fault in the tool, fixed at 05:52); it is not counted either way."
+     "at": "06:03",
+     "text": "A fresh update attempt is under way on the build that finished by itself: three machines (Mini, Laptop, M5) finished in one pass by 06:03; Studio is left. An attempt at 05:45 was refused by the update tool before anything was stopped (a fault in the tool, fixed at 05:52); it is not counted either way."
     },
     {
      "at": "builds",
-     "text": "Of the four signed builds tonight, one published with no help. The other three failed at three different outside steps (a download timeout, the publish log, a registry read). The publish step is now the limit on this rung; a retry for it is being built."
+     "text": "Of the four signed builds tonight, one finished with no help. The other three hit three different outside faults (a download timeout, the publish log, a registry read); one of them passed only after a restart by hand. The publish step is now the limit on this rung; a retry for it is being built."
     },
     {
      "at": "05:25",
-     "text": "The build of the newest main line failed at its publish step at 05:22 (an error at an outside signing service) and was not started again. The build before it, which already holds the account-move fix, published by itself and is the one going to the machines."
+     "text": "The build of the newest main line failed at its publish step at 05:22 (an error at the outside publish log) and was not started again. The build before it, which already holds the account-move fix, published by itself and is the one going to the machines."
     },
     {
      "at": "02:53",
@@ -350,7 +356,7 @@
     },
     {
      "at": "count",
-     "text": "It does not count: the build behind it failed once on a download timeout and was started again by hand, so the count stays at 0 of 5 until the build retries its own downloads."
+     "text": "It does not count: the build behind it failed once on a download timeout and was started again by hand, so that update did not count. The build now retries its own downloads."
     },
     {
      "at": "before",

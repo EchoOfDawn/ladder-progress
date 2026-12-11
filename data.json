@@ -1,29 +1,29 @@
 {
- "updated": "11 Dec, 06:07 PT",
+ "updated": "11 Dec, 06:14 PT",
  "today": "2026-12-11",
  "holds": [
   {
-   "short": "Account moves switched off",
+   "short": "Account moves off on the Studio only",
    "rungs": [
     4
    ],
    "since": "2026-12-11",
-   "detail": "Moving a working session to another account can end the session it should save (found and reproduced at 01:11 on 11 Dec, after one session stopped at 00:15 and was missing for 43 minutes). Automatic moves are off on all four machines and moves by hand are held. The fix merged at 04:15 on 11 Dec; by 06:03 it was installed on three of the four machines (Mini, Laptop, M5); Studio is left. The switch stays off on each machine until its lift is confirmed.",
-   "releases": "The lift on each machine after its install (three of four installed by 06:03)"
+   "detail": "Account moves were switched off on all four machines on 11 Dec because a move could end the session it moved. The fix is installed and the switch is back on for the Mini (06:03), Laptop (06:04) and M5 (06:06). The Studio stays off until its own install. The first real move on each machine is checked a minute later; if a session ends, the switch goes back off.",
+   "releases": "The Studio's install (due about 06:45, after the change now in test on it)"
   }
  ],
- "holdsChecked": "11 Dec, 06:07",
+ "holdsChecked": "11 Dec, 06:14",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 05:33",
-  "hoursSinceGreen": 0.6
+  "hoursSinceGreen": 0.7
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 3,
-  "skipped": 1,
+  "merges": 4,
+  "skipped": 2,
   "notSkipped": 2,
   "fullChecks": 7
  },
@@ -43,19 +43,19 @@
   "blocking": false
  },
  "reruns": {
-  "passed": 8,
+  "passed": 9,
   "twice": 0,
   "extraRuns": 0
  },
  "helpers": null,
  "queue": {
-  "at": "05:50 on 11 Dec",
-  "cars": 21,
-  "ladder": 13,
+  "at": "06:11 on 11 Dec",
+  "cars": 20,
+  "ladder": 12,
   "runs": 8,
   "refresh": 11,
   "building": 0,
-  "parked": 1,
+  "parked": 2,
   "emptyAbout": null
  },
  "gaps": {
@@ -101,14 +101,20 @@
     "minutes": 29,
     "over": true,
     "open": false
+   },
+   {
+    "at": "06:10",
+    "minutes": 0,
+    "over": false,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 8,
+  "today": 9,
   "todayRetried": 2,
-  "all": 81,
+  "all": 82,
   "allRetried": 9,
   "since": "9 Dec",
   "main": {
@@ -162,12 +168,12 @@
   }
  ],
  "disk": {
-  "studioGb": 151.9,
+  "studioGb": 151.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 7,
+  "merges": 8,
   "declined": 6,
   "afterMerge": 5,
   "other": 1,
@@ -241,7 +247,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 7,
+    "merges": 8,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -252,7 +258,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 8,
+  "runs": 9,
   "failed": 1,
   "errored": 0
  },
@@ -314,22 +320,22 @@
   },
   {
    "label": "06",
-   "merges": 0,
+   "merges": 1,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 74,
-   "main": 37,
-   "free": 9
+   "change": 81,
+   "main": 32,
+   "free": 7
   },
   {
    "machine": "M5",
-   "change": 73,
+   "change": 66,
    "main": 0,
-   "free": 47
+   "free": 54
   }
  ],
  "notes": [
@@ -338,6 +344,10 @@
     1
    ],
    "lines": [
+    {
+     "at": "06:11",
+     "text": "The Studio's install slipped from about 06:15 to about 06:45: a change was placed on the Studio at 06:10, the minute the install was due, while the M5 stood free. The run is not cut. Three of four machines are done in one pass."
+    },
     {
      "at": "06:03",
      "text": "A fresh update attempt is under way on the build that finished by itself: three machines (Mini, Laptop, M5) finished in one pass by 06:03; Studio is left. An attempt at 05:45 was refused by the update tool before anything was stopped (a fault in the tool, fixed at 05:52); it is not counted either way."
@@ -389,6 +399,10 @@
    ],
    "lines": [
     {
+     "at": "06:07",
+     "text": "Account moves are back on for the Mini, Laptop and M5 after the install; the Studio follows its own install. Each machine's first real move is checked a minute later."
+    },
+    {
      "at": "05:33",
      "text": "The fix merged at 04:15 on 11 Dec and the main line check after it passed at 05:33. The hold lifts machine by machine after the next install."
     },
@@ -407,6 +421,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "06:13",
+     "text": "A change merged at 06:10 after a 36-minute run on the Studio and earned the skip of the main line check (the second skip today). The next change started on the Studio 14 seconds later; the M5 stood free for about 25 minutes, the price of one landing per run until stacked testing is in."
+    },
     {
      "at": "05:33",
      "text": "The full check of the main line covering the two changes that merged 45 seconds apart passed, with no test run again. Ruled at 05:30, with a reviewer agreeing to the rules but not yet the build: the lasting fix for the one-lane limit is to test a waiting change on top of the one ahead of it. It has been in work since 05:29 and is not merged or installed."
@@ -507,7 +525,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.5,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -526,7 +544,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 40.2,
+   "head": 38.1,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -582,7 +600,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.5,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -619,7 +637,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 40.2,
+   "head": 38.1,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -664,7 +682,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 7,
+   "today": 8,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -723,7 +741,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 7,
+     "value": 8,
      "complete": false
     }
    ]
@@ -741,9 +759,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 12.5,
+   "today": 11.1,
    "progress": 0.96,
-   "head": 12.5,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -800,7 +818,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 12.5,
+     "value": 11.1,
      "complete": false
     }
    ],
@@ -882,9 +900,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 40.2,
+   "today": 38.1,
    "progress": 0.065,
-   "head": 40.2,
+   "head": 38.1,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -941,7 +959,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 40.2,
+     "value": 38.1,
      "complete": false
     }
    ]

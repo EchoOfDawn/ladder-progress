@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 04:34 PT",
+ "updated": "11 Dec, 05:05 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,43 +12,42 @@
    "releases": "The install of the fix on each machine (next install, about 05:20)"
   }
  ],
- "holdsChecked": "11 Dec, 04:26",
+ "holdsChecked": "11 Dec, 05:05",
  "mainLine": {
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 04:11",
-  "hoursSinceGreen": 0.4
+  "hoursSinceGreen": 0.9
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 1,
+  "merges": 3,
   "skipped": 1,
-  "notSkipped": 0,
+  "notSkipped": 2,
   "fullChecks": 6
  },
  "memory": {
   "count": 8,
-  "minutes": 124,
-  "openMinutes": 4,
-  "openSince": "04:30",
+  "minutes": 141,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [],
   "blocking": false
  },
  "reruns": {
-  "passed": 5,
+  "passed": 7,
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": null,
- "queue": {
-  "at": "00:38 on 11 Dec",
-  "cars": 22,
-  "ladder": 17,
-  "runs": 8,
-  "emptyAbout": "06:30"
+ "helpers": {
+  "at": "05:04",
+  "sessions": 29,
+  "withHelpers": 0,
+  "helpers": 0
  },
+ "queue": null,
  "gaps": {
   "rows": [
    {
@@ -80,15 +79,27 @@
     "minutes": 3,
     "over": false,
     "open": false
+   },
+   {
+    "at": "04:58",
+    "minutes": 0,
+    "over": false,
+    "open": false
+   },
+   {
+    "at": "04:59",
+    "minutes": 6,
+    "over": true,
+    "open": true
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 5,
-  "todayRetried": 1,
-  "all": 78,
-  "allRetried": 8,
+  "today": 7,
+  "todayRetried": 2,
+  "all": 80,
+  "allRetried": 9,
   "since": "9 Dec",
   "main": {
    "today": 6,
@@ -130,14 +141,14 @@
   }
  ],
  "disk": {
-  "studioGb": 157.9,
+  "studioGb": 156.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 5,
-  "declined": 5,
-  "afterMerge": 4,
+  "merges": 7,
+  "declined": 6,
+  "afterMerge": 5,
   "other": 1,
   "noBaseline": 0,
   "rows": [
@@ -155,11 +166,15 @@
    },
    {
     "at": "02:53",
-    "why": "its earlier pass no longer counted (a restart, or an install that changed the checker)"
+    "why": "the version it landed on was not the last one the main line check had passed (a restart, an install that changed the checker, or another merge just before it)"
    },
    {
     "at": "03:36",
     "why": "its test run needed one test run again, and a run with a retry cannot earn the skip"
+   },
+   {
+    "at": "05:01",
+    "why": "the version it landed on was not the last one the main line check had passed (a restart, an install that changed the checker, or another merge just before it)"
    }
   ]
  },
@@ -195,8 +210,8 @@
    },
    {
     "day": "11 Dec",
-    "merges": 5,
-    "overlapped": 0,
+    "merges": 7,
+    "overlapped": 1,
     "today": true,
     "ruled": true
    }
@@ -206,7 +221,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 5,
+  "runs": 7,
   "failed": 1,
   "errored": 0
  },
@@ -268,22 +283,22 @@
   },
   {
    "label": "04",
-   "merges": 1,
+   "merges": 3,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 17,
-   "main": 68,
-   "free": 35
+   "change": 40,
+   "main": 60,
+   "free": 20
   },
   {
    "machine": "M5",
-   "change": 94,
+   "change": 96,
    "main": 0,
-   "free": 26
+   "free": 24
   }
  ],
  "notes": [
@@ -311,6 +326,10 @@
    ],
    "text": "A merge at 04:15 on 11 Dec was allowed at 04:18 to skip the full check of the main line, the first since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours), and that change is in work, not yet merged or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (3 to 24 minutes today; 3 at the 04:15 merge). The M5 paused for memory seven times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes) and the last cleared about 7 minutes before its run ended.",
    "lines": [
+    {
+     "at": "04:59",
+     "text": "Two changes merged 45 seconds apart (04:58 and 04:59), one from each machine. Neither earned the skip (one needed a test run again, the other landed on a main line that had just moved), so a full check of the main line started at 05:01 and covers both."
+    },
     {
      "at": "04:18",
      "text": "A merge at 04:15 was allowed to skip the full check of the main line, the first since the repair. At 04:17 the Studio began testing a change, its first today."
@@ -394,7 +413,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 20.0,
+   "head": 14.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -413,8 +432,8 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 50.2,
-   "headLabel": "yesterday",
+   "head": 40.2,
+   "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
    "chip": null,
@@ -469,7 +488,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 20.0,
+   "head": 14.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -506,8 +525,8 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 50.2,
-   "headLabel": "yesterday",
+   "head": 40.2,
+   "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
    "chip": null,
@@ -551,7 +570,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 5,
+   "today": 7,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -610,7 +629,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 5,
+     "value": 7,
      "complete": false
     }
    ]
@@ -628,9 +647,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 20.0,
+   "today": 14.3,
    "progress": 0.96,
-   "head": 20.0,
+   "head": 14.3,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -687,7 +706,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 20.0,
+     "value": 14.3,
      "complete": false
     }
    ],
@@ -705,7 +724,7 @@
      },
      {
       "day": "2026-12-02",
-      "value": 3,
+      "value": 2,
       "complete": true
      },
      {
@@ -750,7 +769,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 4,
+      "value": 5,
       "complete": false
      }
     ]
@@ -769,10 +788,10 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": null,
+   "today": 40.2,
    "progress": 0.065,
-   "head": 50.2,
-   "headLabel": "yesterday",
+   "head": 40.2,
+   "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
    "points": [
@@ -825,6 +844,11 @@
      "day": "2026-12-10",
      "value": 50.2,
      "complete": true
+    },
+    {
+     "day": "2026-12-11",
+     "value": 40.2,
+     "complete": false
     }
    ]
   },
@@ -841,9 +865,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 32.9,
+   "today": 32.2,
    "progress": 0.0,
-   "head": 32.9,
+   "head": 32.2,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -900,7 +924,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 32.9,
+     "value": 32.2,
      "complete": false
     }
    ]

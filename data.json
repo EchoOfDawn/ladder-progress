@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 05:05 PT",
+ "updated": "11 Dec, 05:09 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,12 +12,12 @@
    "releases": "The install of the fix on each machine (next install, about 05:20)"
   }
  ],
- "holdsChecked": "11 Dec, 05:05",
+ "holdsChecked": "11 Dec, 05:09",
  "mainLine": {
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 04:11",
-  "hoursSinceGreen": 0.9
+  "hoursSinceGreen": 1.0
  },
  "credits": {
   "since": "04:18",
@@ -88,7 +88,7 @@
    },
    {
     "at": "04:59",
-    "minutes": 6,
+    "minutes": 10,
     "over": true,
     "open": true
    }
@@ -141,7 +141,7 @@
   }
  ],
  "disk": {
-  "studioGb": 156.1,
+  "studioGb": 155.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -166,7 +166,7 @@
    },
    {
     "at": "02:53",
-    "why": "the version it landed on was not the last one the main line check had passed (a restart, an install that changed the checker, or another merge just before it)"
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
    },
    {
     "at": "03:36",
@@ -174,7 +174,7 @@
    },
    {
     "at": "05:01",
-    "why": "the version it landed on was not the last one the main line check had passed (a restart, an install that changed the checker, or another merge just before it)"
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
    }
   ]
  },
@@ -296,9 +296,9 @@
   },
   {
    "machine": "M5",
-   "change": 96,
+   "change": 91,
    "main": 0,
-   "free": 24
+   "free": 29
   }
  ],
  "notes": [
@@ -328,7 +328,7 @@
    "lines": [
     {
      "at": "04:59",
-     "text": "Two changes merged 45 seconds apart (04:58 and 04:59), one from each machine. Neither earned the skip (one needed a test run again, the other landed on a main line that had just moved), so a full check of the main line started at 05:01 and covers both."
+     "text": "Two changes merged 45 seconds apart (04:58 and 04:59), one from each machine. The first was never checked on its own because the second landed before the main line was next read; the second was refused the skip because it landed on that unchecked version. A full check of the main line started at 05:01 and covers both."
     },
     {
      "at": "04:18",

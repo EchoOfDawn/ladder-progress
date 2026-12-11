@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 02:56 PT",
+ "updated": "11 Dec, 02:57 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,11 +8,11 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "Both parts of the repair that lets a merge skip the main line check are now on all four machines: the first by 00:32 and the second by 02:53 on 11 Dec. No merge has landed since, so it is not yet proven. Before that, each of the 3 merges on 11 Dec (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one.",
-   "releases": "The next merge skips the check"
+   "detail": "Both parts of the repair that lets a merge skip the main line check are now on all four machines: the first by 00:32 and the second by 02:54 on 11 Dec. No merge has landed since, so it is not yet proven. Before that, each of the 3 merges on 11 Dec (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one. At 02:53 the Studio's restart queued one more full check of a main line that had already passed at 02:32, because a restart clears the record of the last pass; the change that keeps that record across a restart is next in line.",
+   "releases": "The first merge that skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 02:58",
+ "holdsChecked": "11 Dec, 02:59",
  "mainLine": {
   "lastChecked": "11 Dec 02:32",
   "lastOutcome": "passed",
@@ -92,12 +92,12 @@
    "clean": false
   },
   {
-   "at": "11 Dec 02:32",
+   "at": "11 Dec 02:33",
    "clean": false
   }
  ],
  "disk": {
-  "studioGb": 144.5,
+  "studioGb": 144.0,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -201,9 +201,9 @@
   },
   {
    "machine": "M5",
-   "change": 81,
+   "change": 80,
    "main": 0,
-   "free": 39
+   "free": 40
   }
  ],
  "notes": [
@@ -211,7 +211,7 @@
    "rungs": [
     1
    ],
-   "text": "The seventh update since 10 Dec (02:32 to 02:53 on 11 Dec) reached all four machines, each closed by the tool in one pass with no rerun and no hand step: the first time all four installs were clean. It still does not count, so the run of clean updates stays 0: the build behind it failed once on a download timeout and a session started it again, which is a hand step. The fix is for the build to retry by itself. The sixth update (00:04 to 00:32) needed two hand closes. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last."
+   "text": "The seventh update since 10 Dec (02:33 to 02:53 on 11 Dec) reached all four machines, each in one pass with no hand step on the machines: the first time all four installs were clean. It does not count: the build behind it failed once on a download timeout and was started again by hand, so the count stays at 0 of 5 until the build retries its own downloads. The sixth update (00:04 to 00:32) needed two hand closes. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last."
   },
   {
    "rungs": [

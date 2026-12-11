@@ -1,8 +1,18 @@
 {
- "updated": "11 Dec, 04:25 PT",
+ "updated": "11 Dec, 04:26 PT",
  "today": "2026-12-11",
- "holds": [],
- "holdsChecked": "11 Dec, 04:25",
+ "holds": [
+  {
+   "short": "Account moves switched off",
+   "rungs": [
+    4
+   ],
+   "since": "2026-12-11",
+   "detail": "Moving a working session to another account can end the session it should save (found and reproduced at 01:11 on 11 Dec, after one session stopped at 00:15 and was missing for 43 minutes). Automatic moves are off on all four machines and moves by hand are held. The fix merged at 04:15 on 11 Dec; it is not yet installed on any machine.",
+   "releases": "The install of the fix on each machine (next install, about 05:20)"
+  }
+ ],
+ "holdsChecked": "11 Dec, 04:26",
  "mainLine": {
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
@@ -120,7 +130,7 @@
   }
  ],
  "disk": {
-  "studioGb": 158.6,
+  "studioGb": 157.7,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -224,15 +234,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 8,
+   "change": 9,
    "main": 75,
-   "free": 37
+   "free": 36
   },
   {
    "machine": "M5",
-   "change": 95,
+   "change": 94,
    "main": 0,
-   "free": 25
+   "free": 26
   }
  ],
  "notes": [
@@ -252,7 +262,7 @@
    "rungs": [
     4
    ],
-   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move can end the session it should save. Automatic moves between accounts are switched off on all four machines, and moves by hand are held, until the fix lands."
+   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move can end the session it should save. Automatic moves between accounts are switched off on all four machines, and moves by hand are held, until the fix is installed. The fix merged at 04:15 on 11 Dec; the hold lifts machine by machine after the next install (about 05:20)."
   },
   {
    "rungs": [

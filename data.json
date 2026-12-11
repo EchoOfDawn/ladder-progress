@@ -1,18 +1,18 @@
 {
- "updated": "11 Dec, 06:14 PT",
+ "updated": "11 Dec, 06:18 PT",
  "today": "2026-12-11",
  "holds": [
   {
-   "short": "Account moves off on the Studio only",
+   "short": "Account moves: off on the Studio, rescue moves only elsewhere",
    "rungs": [
     4
    ],
    "since": "2026-12-11",
-   "detail": "Account moves were switched off on all four machines on 11 Dec because a move could end the session it moved. The fix is installed and the switch is back on for the Mini (06:03), Laptop (06:04) and M5 (06:06). The Studio stays off until its own install. The first real move on each machine is checked a minute later; if a session ends, the switch goes back off.",
-   "releases": "The Studio's install (due about 06:45, after the change now in test on it)"
+   "detail": "Account moves were switched off on all four machines on 11 Dec because a move could end the session it moved. The fix is installed and rescue moves are back on for the Mini (06:03), Laptop (06:04) and M5 (06:06); planned moves stay off. The Studio stays off until its own install. The first real move on each machine is checked a minute later; if a session ends, the switch goes back off.",
+   "releases": "The Studio's install (starts about 06:46, when the change now in test on it ends)"
   }
  ],
- "holdsChecked": "11 Dec, 06:14",
+ "holdsChecked": "11 Dec, 06:18",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
@@ -168,7 +168,7 @@
   }
  ],
  "disk": {
-  "studioGb": 151.1,
+  "studioGb": 150.5,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -327,9 +327,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 81,
+   "change": 84,
    "main": 32,
-   "free": 7
+   "free": 4
   },
   {
    "machine": "M5",
@@ -400,7 +400,7 @@
    "lines": [
     {
      "at": "06:07",
-     "text": "Account moves are back on for the Mini, Laptop and M5 after the install; the Studio follows its own install. Each machine's first real move is checked a minute later."
+     "text": "Rescue moves are back on for the Mini, Laptop and M5 after the install; planned moves stay off. The Studio follows its own install. Each machine's first real move is checked a minute later."
     },
     {
      "at": "05:33",
@@ -423,7 +423,7 @@
    "lines": [
     {
      "at": "06:13",
-     "text": "A change merged at 06:10 after a 36-minute run on the Studio and earned the skip of the main line check (the second skip today). The next change started on the Studio 14 seconds later; the M5 stood free for about 25 minutes, the price of one landing per run until stacked testing is in."
+     "text": "A change merged at 06:10 after a 36-minute run on the Studio and earned the skip of the main line check (the second skip today). The next change started on the Studio 14 seconds later; the M5 is expected to stand free about 25 minutes more (until about 06:46), the price of one landing per run until stacked testing is in."
     },
     {
      "at": "05:33",

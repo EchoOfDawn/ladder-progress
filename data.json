@@ -1,7 +1,17 @@
 {
- "updated": "11 Dec, 01:25 PT",
+ "updated": "11 Dec, 01:31 PT",
  "today": "2026-12-11",
  "holds": [
+  {
+   "short": "M5 paused for memory since 01:26",
+   "rungs": [
+    5
+   ],
+   "since": "2026-12-11",
+   "auto": true,
+   "detail": "The M5 reported memory pressure at 01:26 and the test line stopped handing it work, so the other machine carries every change alone. Read from the test line record at each rebuild.",
+   "releases": "The machine reports normal memory"
+  },
   {
    "short": "Merges wait on main check",
    "rungs": [
@@ -17,14 +27,14 @@
   "lastChecked": "11 Dec 01:06",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 01:06",
-  "hoursSinceGreen": 0.3
+  "hoursSinceGreen": 0.4
  },
  "credits": null,
  "memory": {
-  "count": 3,
-  "minutes": 33,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 4,
+  "minutes": 37,
+  "openMinutes": 5,
+  "openSince": "01:26",
   "machine": "M5",
   "others": []
  },
@@ -123,9 +133,9 @@
   },
   {
    "machine": "M5",
-   "change": 69,
+   "change": 74,
    "main": 0,
-   "free": 51
+   "free": 46
   }
  ],
  "notes": [

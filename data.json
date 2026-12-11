@@ -1,36 +1,32 @@
 {
- "updated": "11 Dec, 03:58 PT",
+ "updated": "11 Dec, 04:19 PT",
  "today": "2026-12-11",
- "holds": [
-  {
-   "short": "Merges wait on main check",
-   "rungs": [
-    5
-   ],
-   "since": "2026-12-10",
-   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 4 merges (00:28, 01:11, 01:55, 03:33) was refused the skip of that check. The repair went onto all four machines by 02:54. The first merge after it, at 03:33, was still refused, for a different reason: its test run had one test that failed once and passed when run again alone, and the skip is refused for any run that needed a retry. The line's own message said the signed result did not match what landed, which is misleading, because the tested files and the landed files are the same. So this merge did not show whether the repair works; the next merge whose run needs no retry will. All four refusals after a merge today share one root, a test that had to be run again: three times in the main line check before the merge, once in the change's own run. It is ruled that a pass with a retry may still earn the skip, except when the same test was retried in the check just before; that change is in work, not yet built or installed, and its earliest effect is the install after the next one. The Studio's restart for the install also started one full check at 02:53; that one is expected, because the install changed the checker itself.",
-   "releases": "The first merge that skips the check"
-  }
- ],
- "holdsChecked": "11 Dec, 03:57",
+ "holds": [],
+ "holdsChecked": "11 Dec, 04:18",
  "mainLine": {
-  "lastChecked": "11 Dec 03:26",
+  "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
-  "lastGreen": "11 Dec 03:26",
-  "hoursSinceGreen": 0.5
+  "lastGreen": "11 Dec 04:11",
+  "hoursSinceGreen": 0.1
  },
- "credits": null,
+ "credits": {
+  "since": "04:18",
+  "merges": 1,
+  "skipped": 1,
+  "notSkipped": 0,
+  "fullChecks": 6
+ },
  "memory": {
   "count": 7,
-  "minutes": 111,
-  "openMinutes": 13,
-  "openSince": "03:44",
+  "minutes": 120,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [],
   "blocking": false
  },
  "reruns": {
-  "passed": 4,
+  "passed": 5,
   "twice": 0,
   "extraRuns": 0
  },
@@ -67,20 +63,26 @@
     "minutes": 7,
     "over": true,
     "open": false
+   },
+   {
+    "at": "04:15",
+    "minutes": 3,
+    "over": false,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 4,
+  "today": 5,
   "todayRetried": 1,
-  "all": 77,
+  "all": 78,
   "allRetried": 8,
   "since": "9 Dec",
   "main": {
-   "today": 5,
+   "today": 6,
    "todayRetried": 4,
-   "all": 29,
+   "all": 30,
    "allRetried": 12,
    "files": 11
   }
@@ -122,7 +124,7 @@
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 4,
+  "merges": 5,
   "declined": 5,
   "noBaseline": 3,
   "rows": [
@@ -150,16 +152,11 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 4,
+  "runs": 5,
   "failed": 1,
   "errored": 0
  },
  "pace": [
-  {
-   "label": "04",
-   "merges": 4,
-   "partial": false
-  },
   {
    "label": "06",
    "merges": 4,
@@ -213,21 +210,26 @@
   {
    "label": "02",
    "merges": 1,
+   "partial": false
+  },
+  {
+   "label": "04",
+   "merges": 1,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 0,
-   "main": 89,
-   "free": 31
+   "change": 2,
+   "main": 82,
+   "free": 36
   },
   {
    "machine": "M5",
-   "change": 85,
+   "change": 101,
    "main": 0,
-   "free": 35
+   "free": 19
   }
  ],
  "notes": [
@@ -253,7 +255,7 @@
    "rungs": [
     5
    ],
-   "text": "On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (7 to 24 minutes today). The M5 paused for memory six times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21 and 23 minutes) and the last cleared about 7 minutes before its run ended."
+   "text": "At 04:18 on 11 Dec a merge skipped the full check of the main line for the first time since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was retried in the check just before, and that change is in work, not yet built or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (7 to 24 minutes today). The M5 paused for memory six times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21 and 23 minutes) and the last cleared about 7 minutes before its run ended."
   },
   {
    "rungs": [
@@ -316,7 +318,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 25.0,
+   "head": 20.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -391,7 +393,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 25.0,
+   "head": 20.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -473,7 +475,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 4,
+   "today": 5,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -532,7 +534,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 4,
+     "value": 5,
      "complete": false
     }
    ]
@@ -550,9 +552,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 25.0,
+   "today": 20.0,
    "progress": 0.96,
-   "head": 25.0,
+   "head": 20.0,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -609,7 +611,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 25.0,
+     "value": 20.0,
      "complete": false
     }
    ],
@@ -763,9 +765,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 32.2,
+   "today": 32.9,
    "progress": 0.0,
-   "head": 32.2,
+   "head": 32.9,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -822,7 +824,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 32.2,
+     "value": 32.9,
      "complete": false
     }
    ]

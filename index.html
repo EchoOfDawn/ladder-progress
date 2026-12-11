@@ -294,6 +294,16 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       rows.forEach(function(d){if(d.id===k||d.getAttribute('data-alt')===k){d.open=true;if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'});}});}
     window.addEventListener('hashchange',function(){go(true);});
     Array.prototype.forEach.call(document.querySelectorAll('a.gauge'),function(a){a.addEventListener('click',function(e){e.preventDefault();var k=a.getAttribute('href');if(location.hash===k)go(true);else location.hash=k;});});
+    // Each small chart in the opened rows says which way is good: 'good' + arrow + a short word, before its caption.
+    var GOOD=[['Studio, last 2 hours','down','less free time while changes wait'],['M5, last 2 hours','down','less free time while changes wait'],
+      ['Minutes from each merge','down','shorter bars'],['Merges a day, and how many','up','more merges, less grey'],
+      ['Passed changes sent back','down','fewer squares'],['Merges today:','down','fewer skips refused'],['Merges since ','up','more of the bar filled'],
+      ['Passing runs that needed','down','less red'],['Main line checks that passed only','down','less red'],['Changes that passed today','down','fewer repeats'],
+      ['M5 paused for memory','down','fewer pauses'],['Merges in each two-hour','up','taller bars'],['Signed builds','up','more filled dots'],
+      ['Updates since','up','more filled dots'],['Studio disk free','up','more free space'],['Changes waiting for a test turn','down','fewer waiting'],['Full runs on ','down','smaller failed part'],['An update is going round','up','more machines done'],['An update started going round','up','more machines done']];
+    Array.prototype.forEach.call(document.querySelectorAll('main .more div, main .more p'),function(n){var f=n.firstChild;if(!f||f.nodeType!==3)return;var t=f.nodeValue;
+      for(var i=0;i<GOOD.length;i++){if(t.indexOf(GOOD[i][0])===0){var c=el('span',{class:'goodtag',style:'display:inline-flex;align-items:center;gap:3px;margin-right:6px;padding:0 6px;border:1px solid var(--rule);border-radius:999px;font-size:11px;color:var(--muted);white-space:nowrap;vertical-align:1px'});
+        c.appendChild(document.createTextNode('good'));c.appendChild(goodArrow(GOOD[i][1],11));c.appendChild(document.createTextNode(GOOD[i][2]));n.insertBefore(c,f);break;}}});
     go(true);
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});

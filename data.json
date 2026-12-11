@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:14 PT",
+ "updated": "11 Dec, 01:25 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,12 +12,12 @@
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 01:15",
+ "holdsChecked": "11 Dec, 01:26",
  "mainLine": {
   "lastChecked": "11 Dec 01:06",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 01:06",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 0.3
  },
  "credits": null,
  "memory": {
@@ -117,15 +117,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 7,
-   "main": 76,
-   "free": 37
+   "change": 0,
+   "main": 85,
+   "free": 35
   },
   {
    "machine": "M5",
-   "change": 64,
+   "change": 69,
    "main": 0,
-   "free": 56
+   "free": 51
   }
  ],
  "notes": [
@@ -145,13 +145,13 @@
    "rungs": [
     4
    ],
-   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move ends the session it should save. Moving sessions between accounts is switched off on all four machines until the fix lands. Studio disk was about 60 GB at 01:00, falling about 4 GB an hour."
+   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move can end the session it should save. Automatic moves between accounts are switched off on all four machines, and moves by hand are held, until the fix lands. Studio disk was about 62 GB at 01:00; readings of its fall ranged from about 1 to about 4 GB an hour."
   },
   {
    "rungs": [
     5
    ],
-   "text": "On 10 Dec the line landed 33 merges; the best two hours landed 4, and 106 a day needs about 9 every two hours. Two things set the pace: each merge waits for a full check of the main line unless it earns a skip, and the M5 keeps pausing for memory pressure. From 23:15 on 10 Dec to 01:00 on 11 Dec the line landed 2 merges carrying 3 changes."
+   "text": "On 10 Dec the line landed 33 merges; in the last 24 hours no two-hour window landed more than 4, and 106 a day needs about 9 every two hours. Two things set the pace: each merge waits for a full check of the main line unless it earns a skip, and the M5 keeps pausing for memory pressure. From 23:15 on 10 Dec to 01:00 on 11 Dec the line landed 2 merges carrying 3 changes."
   },
   {
    "rungs": [

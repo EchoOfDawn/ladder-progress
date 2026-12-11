@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 11:16 PT",
+ "updated": "11 Dec, 11:59 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
@@ -7,7 +7,7 @@
   "lastChecked": "11 Dec 08:57",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 2.3
+  "hoursSinceGreen": 3.0
  },
  "credits": {
   "since": "04:18",
@@ -22,16 +22,16 @@
   }
  },
  "memory": {
-  "count": 16,
-  "minutes": 49,
-  "openMinutes": 0,
-  "openSince": "11:16",
-  "machine": "Studio",
+  "count": 20,
+  "minutes": 283,
+  "openMinutes": 1,
+  "openSince": "11:58",
+  "machine": "M5",
   "others": [
    {
-    "machine": "M5",
-    "count": 19,
-    "minutes": 282
+    "machine": "Studio",
+    "count": 17,
+    "minutes": 84
    }
   ],
   "blocking": false
@@ -101,9 +101,9 @@
    },
    {
     "at": "11:00",
-    "minutes": 16,
+    "minutes": 54,
     "over": true,
-    "open": true
+    "open": false
    }
   ],
   "target": 3
@@ -158,25 +158,17 @@
   }
  ],
  "disk": {
-  "studioGb": 142.1,
+  "studioGb": 137.7,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
   "merges": 15,
-  "declined": 6,
+  "declined": 10,
   "afterMerge": 5,
-  "other": 1,
+  "other": 5,
   "noBaseline": 0,
   "rows": [
-   {
-    "at": "00:31",
-    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against; the line had also restarted seconds before"
-   },
-   {
-    "at": "01:14",
-    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
-   },
    {
     "at": "01:58",
     "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
@@ -192,6 +184,22 @@
    {
     "at": "05:01",
     "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
+   },
+   {
+    "at": "11:22",
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
+   },
+   {
+    "at": "11:39",
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
+   },
+   {
+    "at": "11:42",
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
+   },
+   {
+    "at": "11:49",
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
    }
   ]
  },
@@ -280,7 +288,7 @@
   "ever": 8
  },
  "m5delays": {
-  "delayed": 0,
+  "delayed": 3,
   "short": [
    {
     "at": "05:26",
@@ -297,11 +305,15 @@
    {
     "at": "11:04",
     "min": 2.6
+   },
+   {
+    "at": "11:52",
+    "min": 2.4
    }
   ],
-  "skips": 47,
-  "busySkips": 41,
-  "open": "11:12"
+  "skips": 53,
+  "busySkips": 42,
+  "open": null
  },
  "runSplit": {
   "day": "11 Dec",
@@ -374,15 +386,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 91,
-   "main": 14,
-   "free": 15
+   "change": 49,
+   "main": 51,
+   "free": 20
   },
   {
    "machine": "M5",
-   "change": 97,
+   "change": 59,
    "main": 0,
-   "free": 23
+   "free": 61
   }
  ],
  "notes": [
@@ -443,8 +455,8 @@
    ],
    "lines": [
     {
-     "at": "11:14",
-     "text": "The Studio's server stopped answering health checks around 10:58 and again from 11:01. It restarted at about 11:05 and was still not answering at 11:14. The test line kept running, but the restart cancelled one main line check, which started over. Cause not yet known."
+     "at": "11:59",
+     "text": "The Studio's server stopped answering health checks from about 10:57 to 11:56 on 11 Dec, about 59 minutes. In that time it restarted five times, and the Studio's own main line check started over four times. No other test machine finished a test in that time; one began a run at 11:55. Health checks answered again from 11:56."
     },
     {
      "at": "today",
@@ -1149,7 +1161,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 30,
+   "today": 63,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -1208,7 +1220,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 30,
+     "value": 63,
      "complete": false
     }
    ]

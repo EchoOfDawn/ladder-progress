@@ -1,29 +1,19 @@
 {
- "updated": "11 Dec, 06:18 PT",
+ "updated": "11 Dec, 06:46 PT",
  "today": "2026-12-11",
- "holds": [
-  {
-   "short": "Account moves: off on the Studio, rescue moves only elsewhere",
-   "rungs": [
-    4
-   ],
-   "since": "2026-12-11",
-   "detail": "Account moves were switched off on all four machines on 11 Dec because a move could end the session it moved. The fix is installed and rescue moves are back on for the Mini (06:03), Laptop (06:04) and M5 (06:06); planned moves stay off. The Studio stays off until its own install. The first real move on each machine is checked a minute later; if a session ends, the switch goes back off.",
-   "releases": "The Studio's install (starts about 06:46, when the change now in test on it ends)"
-  }
- ],
- "holdsChecked": "11 Dec, 06:18",
+ "holds": [],
+ "holdsChecked": "11 Dec, 06:46",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 05:33",
-  "hoursSinceGreen": 0.7
+  "hoursSinceGreen": 1.2
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 4,
-  "skipped": 2,
+  "merges": 5,
+  "skipped": 3,
   "notSkipped": 2,
   "fullChecks": 7
  },
@@ -36,14 +26,14 @@
   "others": [
    {
     "machine": "Studio",
-    "count": 1,
+    "count": 2,
     "minutes": 2
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 9,
+  "passed": 10,
   "twice": 0,
   "extraRuns": 0
  },
@@ -60,12 +50,6 @@
  },
  "gaps": {
   "rows": [
-   {
-    "at": "00:28",
-    "minutes": 12,
-    "over": true,
-    "open": false
-   },
    {
     "at": "01:11",
     "minutes": 9,
@@ -107,14 +91,20 @@
     "minutes": 0,
     "over": false,
     "open": false
+   },
+   {
+    "at": "06:41",
+    "minutes": 5,
+    "over": true,
+    "open": true
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 9,
+  "today": 10,
   "todayRetried": 2,
-  "all": 82,
+  "all": 83,
   "allRetried": 9,
   "since": "9 Dec",
   "main": {
@@ -125,18 +115,7 @@
    "files": 11
   }
  },
- "updateNow": {
-  "since": "05:58",
-  "done": [
-   "Mini",
-   "Laptop",
-   "M5"
-  ],
-  "left": [
-   "Studio"
-  ],
-  "cleanSoFar": true
- },
+ "updateNow": null,
  "updates": [
   {
    "at": "10 Dec 10:27",
@@ -165,15 +144,19 @@
   {
    "at": "11 Dec 02:33",
    "clean": false
+  },
+  {
+   "at": "11 Dec 06:43",
+   "clean": true
   }
  ],
  "disk": {
-  "studioGb": 150.5,
+  "studioGb": 152.7,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 8,
+  "merges": 9,
   "declined": 6,
   "afterMerge": 5,
   "other": 1,
@@ -247,7 +230,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 8,
+    "merges": 9,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -258,7 +241,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 9,
+  "runs": 10,
   "failed": 1,
   "errored": 0
  },
@@ -320,22 +303,22 @@
   },
   {
    "label": "06",
-   "merges": 1,
+   "merges": 2,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 84,
+   "change": 78,
    "main": 32,
-   "free": 4
+   "free": 10
   },
   {
    "machine": "M5",
-   "change": 66,
+   "change": 46,
    "main": 0,
-   "free": 54
+   "free": 74
   }
  ],
  "notes": [
@@ -344,6 +327,10 @@
     1
    ],
    "lines": [
+    {
+     "at": "06:45",
+     "text": "First clean update of the five needed: one build reached all four machines on 11 Dec (Mini 05:58, Laptop 06:02, M5 06:03, Studio 06:43), each in one pass with no step by hand, on a build that published by itself. Confirmed at 06:45 after a check that each machine's record matched what it runs."
+    },
     {
      "at": "06:11",
      "text": "The Studio's install slipped from about 06:15 to about 06:45: a change was placed on the Studio at 06:10, the minute the install was due, while the M5 stood free. The run is not cut. Three of four machines are done in one pass."
@@ -399,6 +386,10 @@
    ],
    "lines": [
     {
+     "at": "06:45",
+     "text": "Rescue account moves are back on for all four machines (Studio at 06:45); planned moves stay off. The first real move on each machine is checked a minute later; if a session ends, the switch goes back off on that machine."
+    },
+    {
      "at": "06:07",
      "text": "Rescue moves are back on for the Mini, Laptop and M5 after the install; planned moves stay off. The Studio follows its own install. Each machine's first real move is checked a minute later."
     },
@@ -421,6 +412,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "06:43",
+     "text": "A change merged at 06:41 after a 31-minute run on the Studio and earned the skip (the third today). The M5 stood free about 39 minutes before its next change started at 06:43."
+    },
     {
      "at": "06:13",
      "text": "A change merged at 06:10 after a 36-minute run on the Studio and earned the skip of the main line check (the second skip today). The next change started on the Studio 14 seconds later; the M5 is expected to stand free about 25 minutes more (until about 06:46), the price of one landing per run until stacked testing is in."
@@ -525,7 +520,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.1,
+   "head": 10.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -544,7 +539,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 38.1,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -561,12 +556,12 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 0,
+   "head": 1,
    "headLabel": "in a row",
    "caption": "clean",
-   "progress": 0.0,
+   "progress": 0.2,
    "chip": null,
-   "reading": "The last 0 updates in a row reached all four machines and closed clean by the update record and the rulings on it; 5 in a row are needed. 18 of 36 single-machine installs on record closed clean",
+   "reading": "The last 1 update in a row reached all four machines and closed clean by the update record and the rulings on it; 5 in a row are needed. 19 of 37 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -600,7 +595,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.1,
+   "head": 10.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -637,7 +632,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 38.1,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -682,7 +677,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 8,
+   "today": 9,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -741,7 +736,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 8,
+     "value": 9,
      "complete": false
     }
    ]
@@ -759,9 +754,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 11.1,
+   "today": 10.0,
    "progress": 0.96,
-   "head": 11.1,
+   "head": 10.0,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -818,7 +813,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 11.1,
+     "value": 10.0,
      "complete": false
     }
    ],
@@ -900,9 +895,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 38.1,
+   "today": 36.0,
    "progress": 0.065,
-   "head": 38.1,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -959,7 +954,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 38.1,
+     "value": 36.0,
      "complete": false
     }
    ]
@@ -1054,7 +1049,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 4,
+   "today": 5,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -1113,7 +1108,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 4,
+     "value": 5,
      "complete": false
     }
    ]

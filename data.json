@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 02:53 PT",
+ "updated": "11 Dec, 02:55 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,16 +8,16 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part, so that a change the Studio tests itself can earn the skip, merged at 01:55 on 11 Dec and goes onto the machines after the main line passes on it. Since midnight on 11 Dec, each of the 3 merges (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one.",
-   "releases": "The second fix is on the machines and a merge skips the check"
+   "detail": "Both parts of the repair that lets a merge skip the main line check are now on all four machines: the first by 00:32 and the second by 02:53 on 11 Dec. No merge has landed since, so it is not yet proven. Before that, each of the 3 merges on 11 Dec (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one.",
+   "releases": "The next merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 02:34",
+ "holdsChecked": "11 Dec, 02:56",
  "mainLine": {
   "lastChecked": "11 Dec 02:32",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 02:32",
-  "hoursSinceGreen": 0.3
+  "hoursSinceGreen": 0.4
  },
  "credits": null,
  "memory": {
@@ -65,18 +65,7 @@
   ],
   "target": 3
  },
- "updateNow": {
-  "since": "02:32",
-  "done": [
-   "Mini",
-   "Laptop",
-   "M5"
-  ],
-  "left": [
-   "Studio"
-  ],
-  "cleanSoFar": true
- },
+ "updateNow": null,
  "updates": [
   {
    "at": "10 Dec 10:27",
@@ -101,16 +90,20 @@
   {
    "at": "11 Dec 00:04",
    "clean": false
+  },
+  {
+   "at": "11 Dec 02:32",
+   "clean": true
   }
  ],
  "disk": {
-  "studioGb": 146.8,
+  "studioGb": 145.2,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
   "merges": 3,
-  "declined": 3,
+  "declined": 4,
   "noBaseline": 3,
   "rows": [
    {
@@ -124,6 +117,10 @@
    {
     "at": "01:58",
     "why": "no passing check on record to compare against"
+   },
+   {
+    "at": "02:53",
+    "why": "a reason this page does not yet read"
    }
   ]
  },
@@ -199,14 +196,14 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 85,
-   "free": 35
+   "main": 84,
+   "free": 36
   },
   {
    "machine": "M5",
-   "change": 85,
+   "change": 82,
    "main": 0,
-   "free": 35
+   "free": 38
   }
  ],
  "notes": [
@@ -214,7 +211,7 @@
    "rungs": [
     1
    ],
-   "text": "The sixth update since 10 Dec (00:04 to 00:32 on 11 Dec) reached all four machines; one closed by the tool, one closed by the tool only after a rerun by hand, and two were closed by hand, so the run of clean updates stays 0. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last, and the tool that closes an update was corrected twice after midnight."
+   "text": "The seventh update since 10 Dec (02:32 to 02:53 on 11 Dec) reached all four machines, each in one pass with no rerun and no hand step, so the install record counts it as clean: 1 of the 5 in a row. One point is still being checked: the build behind it failed once on a download timeout and was run again, and whether that second run counts as a hand step is not settled. The sixth update (00:04 to 00:32) needed two hand closes. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last."
   },
   {
    "rungs": [
@@ -331,12 +328,12 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 0,
+   "head": 1,
    "headLabel": "in a row",
    "caption": "clean",
-   "progress": 0.0,
+   "progress": 0.2,
    "chip": null,
-   "reading": "The last 0 updates in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 11 of 25 single-machine installs on record closed clean",
+   "reading": "The last 1 update in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 15 of 33 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -819,7 +816,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 1,
+   "today": 2,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -878,7 +875,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 1,
+     "value": 2,
      "complete": false
     }
    ]

@@ -1,7 +1,17 @@
 {
- "updated": "11 Dec, 00:39 PT",
+ "updated": "11 Dec, 00:51 PT",
  "today": "2026-12-11",
  "holds": [
+  {
+   "short": "M5 paused for memory since 00:46",
+   "rungs": [
+    5
+   ],
+   "since": "2026-12-11",
+   "auto": true,
+   "detail": "The M5 reported memory pressure at 00:46 and the test line stopped handing it work, so the other machine carries every change alone. Read from the test line record at each rebuild.",
+   "releases": "The machine reports normal memory"
+  },
   {
    "short": "Merges wait on main check",
    "rungs": [
@@ -17,13 +27,13 @@
   "lastChecked": "11 Dec 00:03",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 00:03",
-  "hoursSinceGreen": 0.6
+  "hoursSinceGreen": 0.8
  },
  "credits": null,
  "memory": {
-  "count": 2,
+  "count": 3,
   "minutes": 14,
-  "openSince": null,
+  "openSince": "00:46",
   "machine": "M5"
  },
  "reruns": {
@@ -31,11 +41,12 @@
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": {
-  "at": "00:14",
-  "sessions": 18,
-  "withHelpers": 4,
-  "helpers": 6
+ "helpers": null,
+ "runSplit": {
+  "day": "10 Dec",
+  "runs": 41,
+  "failed": 3,
+  "errored": 2
  },
  "pace": [
   {
@@ -102,15 +113,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 34,
-   "main": 49,
-   "free": 37
+   "change": 30,
+   "main": 60,
+   "free": 30
   },
   {
    "machine": "M5",
-   "change": 57,
+   "change": 66,
    "main": 0,
-   "free": 63
+   "free": 54
   }
  ],
  "notes": [
@@ -1008,7 +1019,7 @@
    "proj": null,
    "worst": 51,
    "lastFull": 4,
-   "today": 2,
+   "today": 3,
    "progress": 0.922,
    "head": 4,
    "headLabel": "yesterday",
@@ -1067,7 +1078,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 2,
+     "value": 3,
      "complete": false
     }
    ]

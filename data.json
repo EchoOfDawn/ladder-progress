@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:59 PT",
+ "updated": "11 Dec, 02:13 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,16 +8,16 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part, so that a change the Studio tests itself can earn the skip, merged at 01:55 on 11 Dec and goes onto the machines after the main line passes on it. Until it is on the machines, each change is timed to finish after a full check of the main line. From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
+   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part, so that a change the Studio tests itself can earn the skip, merged at 01:55 on 11 Dec and goes onto the machines after the main line passes on it. Since midnight on 11 Dec, each of the 3 merges (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one.",
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 02:00",
+ "holdsChecked": "11 Dec, 02:13",
  "mainLine": {
   "lastChecked": "11 Dec 01:51",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 01:51",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 0.4
  },
  "credits": null,
  "memory": {
@@ -41,8 +41,34 @@
   "runs": 8,
   "emptyAbout": "06:30"
  },
+ "updates": [
+  {
+   "at": "10 Dec 10:27",
+   "clean": false
+  },
+  {
+   "at": "10 Dec 12:47",
+   "clean": false
+  },
+  {
+   "at": "10 Dec 14:34",
+   "clean": true
+  },
+  {
+   "at": "10 Dec 17:42",
+   "clean": false
+  },
+  {
+   "at": "10 Dec 20:01",
+   "clean": false
+  },
+  {
+   "at": "11 Dec 00:04",
+   "clean": false
+  }
+ ],
  "disk": {
-  "studioGb": 69.9,
+  "studioGb": 72.0,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -72,11 +98,6 @@
   "errored": 0
  },
  "pace": [
-  {
-   "label": "02",
-   "merges": 2,
-   "partial": false
-  },
   {
    "label": "04",
    "merges": 4,
@@ -130,6 +151,11 @@
   {
    "label": "00",
    "merges": 3,
+   "partial": false
+  },
+  {
+   "label": "02",
+   "merges": 0,
    "partial": true
   }
  ],
@@ -137,14 +163,14 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 78,
-   "free": 42
+   "main": 87,
+   "free": 33
   },
   {
    "machine": "M5",
-   "change": 93,
+   "change": 80,
    "main": 0,
-   "free": 27
+   "free": 40
   }
  ],
  "notes": [

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 02:55 PT",
+ "updated": "11 Dec, 02:56 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,7 +12,7 @@
    "releases": "The next merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 02:56",
+ "holdsChecked": "11 Dec, 02:58",
  "mainLine": {
   "lastChecked": "11 Dec 02:32",
   "lastOutcome": "passed",
@@ -93,11 +93,11 @@
   },
   {
    "at": "11 Dec 02:32",
-   "clean": true
+   "clean": false
   }
  ],
  "disk": {
-  "studioGb": 145.2,
+  "studioGb": 144.5,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -201,9 +201,9 @@
   },
   {
    "machine": "M5",
-   "change": 82,
+   "change": 81,
    "main": 0,
-   "free": 38
+   "free": 39
   }
  ],
  "notes": [
@@ -211,7 +211,7 @@
    "rungs": [
     1
    ],
-   "text": "The seventh update since 10 Dec (02:32 to 02:53 on 11 Dec) reached all four machines, each in one pass with no rerun and no hand step, so the install record counts it as clean: 1 of the 5 in a row. One point is still being checked: the build behind it failed once on a download timeout and was run again, and whether that second run counts as a hand step is not settled. The sixth update (00:04 to 00:32) needed two hand closes. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last."
+   "text": "The seventh update since 10 Dec (02:32 to 02:53 on 11 Dec) reached all four machines, each closed by the tool in one pass with no rerun and no hand step: the first time all four installs were clean. It still does not count, so the run of clean updates stays 0: the build behind it failed once on a download timeout and a session started it again, which is a hand step. The fix is for the build to retry by itself. The sixth update (00:04 to 00:32) needed two hand closes. Of the five on 10 Dec only the third closed clean on all four. Machines are updated one at a time, Studio last."
   },
   {
    "rungs": [
@@ -333,7 +333,7 @@
    "caption": "clean",
    "progress": 0.2,
    "chip": null,
-   "reading": "The last 1 update in a row reached all four machines and closed clean on each by the update record; 5 in a row are needed. 15 of 33 single-machine installs on record closed clean",
+   "reading": "The last 1 update in a row reached all four machines and closed clean by the update record and the rulings on it; 5 in a row are needed. 15 of 33 single-machine installs on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"

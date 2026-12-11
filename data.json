@@ -1,13 +1,13 @@
 {
- "updated": "11 Dec, 07:30 PT",
+ "updated": "11 Dec, 07:48 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 07:30",
+ "holdsChecked": "11 Dec, 07:48",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 05:33",
-  "hoursSinceGreen": 2.0
+  "hoursSinceGreen": 2.3
  },
  "credits": {
   "since": "04:18",
@@ -19,9 +19,9 @@
  },
  "memory": {
   "count": 10,
-  "minutes": 181,
-  "openMinutes": 17,
-  "openSince": "07:14",
+  "minutes": 186,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [
    {
@@ -34,12 +34,12 @@
  },
  "reruns": {
   "passed": 11,
-  "twice": 0,
-  "extraRuns": 0
+  "twice": 1,
+  "extraRuns": 1
  },
  "helpers": {
   "unknown": true,
-  "said": "By their own reports between 07:10 and 07:25 on 11 Dec: one builder reports four helpers running (on the Laptop), three report none, and one has not answered. Not checked against the machines."
+  "said": "By their own latest reports, sent between 07:10 and 07:35 on 11 Dec, all five builders asked report no helper running (one reported four at 07:25 on the Laptop, finished by 07:28). Not checked against the machines."
  },
  "queue": {
   "at": "07:25 on 11 Dec",
@@ -105,9 +105,9 @@
   "target": 3
  },
  "retried": {
-  "today": 11,
+  "today": 12,
   "todayRetried": 2,
-  "all": 84,
+  "all": 85,
   "allRetried": 9,
   "since": "9 Dec",
   "main": {
@@ -154,7 +154,7 @@
   }
  ],
  "disk": {
-  "studioGb": 154.3,
+  "studioGb": 151.5,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -244,7 +244,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 11,
+  "runs": 12,
   "failed": 1,
   "errored": 0
  },
@@ -313,15 +313,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 105,
-   "main": 3,
-   "free": 12
+   "change": 96,
+   "main": 0,
+   "free": 24
   },
   {
    "machine": "M5",
-   "change": 52,
+   "change": 46,
    "main": 0,
-   "free": 68
+   "free": 74
   }
  ],
  "notes": [
@@ -419,6 +419,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "07:43",
+     "text": "A change passed on the M5 at 07:42 and was sent back for a fresh run, because another change had merged during its run; the fresh run started on the Studio one second later. This is the one-landing-per-run limit at work: we expect it to add about 35 minutes, going by the first run's 33."
+    },
     {
      "at": "07:28",
      "text": "A change merged at 07:25 after a 38-minute run on the Studio, the tenth merge today, and earned the skip of the main line check at 07:28 (the fourth today). To land more per run while one run lands at a time, the limit on how many changes travel together in one run was raised from four to six at 07:13, for changes that have each passed their short check and an independent review. Two groups, of six and of five, are being checked now."
@@ -531,7 +535,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 9.1,
+   "head": 8.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -606,7 +610,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 9.1,
+   "head": 8.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -765,9 +769,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 9.1,
+   "today": 8.3,
    "progress": 0.96,
-   "head": 9.1,
+   "head": 8.3,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -824,7 +828,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 9.1,
+     "value": 8.3,
      "complete": false
     }
    ],
@@ -983,9 +987,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 32.7,
+   "today": 32.2,
    "progress": 0.0,
-   "head": 32.7,
+   "head": 32.2,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1042,7 +1046,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 32.7,
+     "value": 32.2,
      "complete": false
     }
    ]

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:56 PT",
+ "updated": "11 Dec, 01:59 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,11 +8,11 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part is still to come: a change the Studio tests itself never earns the skip, and that fix is in the test queue. Until it is on the machines, each change is timed to finish after a full check of the main line. From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
+   "detail": "The latest repair of the step that lets a merge skip the main line check went onto all four machines by 00:32 on 11 Dec. A second part, so that a change the Studio tests itself can earn the skip, merged at 01:55 on 11 Dec and goes onto the machines after the main line passes on it. Until it is on the machines, each change is timed to finish after a full check of the main line. From 23:15 to 01:00 the line landed 2 merges carrying 3 changes, neither with a skip.",
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 01:56",
+ "holdsChecked": "11 Dec, 02:00",
  "mainLine": {
   "lastChecked": "11 Dec 01:51",
   "lastOutcome": "passed",
@@ -42,14 +42,14 @@
   "emptyAbout": "06:30"
  },
  "disk": {
-  "studioGb": 69.2,
+  "studioGb": 69.9,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
   "merges": 3,
-  "declined": 2,
-  "noBaseline": 2,
+  "declined": 3,
+  "noBaseline": 3,
   "rows": [
    {
     "at": "00:31",
@@ -57,6 +57,10 @@
    },
    {
     "at": "01:14",
+    "why": "no passing check on record to compare against"
+   },
+   {
+    "at": "01:58",
     "why": "no passing check on record to compare against"
    }
   ]
@@ -133,14 +137,14 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 79,
-   "free": 41
+   "main": 78,
+   "free": 42
   },
   {
    "machine": "M5",
-   "change": 97,
+   "change": 93,
    "main": 0,
-   "free": 23
+   "free": 27
   }
  ],
  "notes": [

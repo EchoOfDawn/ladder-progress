@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 03:13 PT",
+ "updated": "11 Dec, 03:37 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,29 +8,29 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 3 merges (00:28, 01:11, 01:55) was refused the skip of that check. The repair is on all four machines since 02:54, and no merge has landed since, so it is not yet proven. The Studio's restart for that install started one more full check at 02:53: the install changed the checker itself, so the pass at 02:32 no longer counted. That re-check is kept on purpose; installs will be batched so it is paid less often.",
+   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 4 merges (00:28, 01:11, 01:55, 03:33) was refused the skip of that check. The repair went onto all four machines by 02:54, and the first merge after it, at 03:33, was still refused, for a new reason: the line said the signed test result did not match what landed, although the tested files and the landed files are the same. The cause is not yet known. The Studio's restart for the install also started one full check at 02:53; that one was right, because the install changed the checker itself.",
    "releases": "The first merge that skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 03:13",
+ "holdsChecked": "11 Dec, 03:37",
  "mainLine": {
-  "lastChecked": "11 Dec 02:32",
+  "lastChecked": "11 Dec 03:26",
   "lastOutcome": "passed",
-  "lastGreen": "11 Dec 02:32",
-  "hoursSinceGreen": 0.7
+  "lastGreen": "11 Dec 03:26",
+  "hoursSinceGreen": 0.2
  },
  "credits": null,
  "memory": {
   "count": 6,
-  "minutes": 85,
-  "openMinutes": 10,
-  "openSince": "03:03",
+  "minutes": 97,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [],
   "blocking": false
  },
  "reruns": {
-  "passed": 3,
+  "passed": 4,
   "twice": 0,
   "extraRuns": 0
  },
@@ -66,6 +66,12 @@
     "minutes": 24,
     "over": true,
     "open": false
+   },
+   {
+    "at": "03:33",
+    "minutes": 4,
+    "over": true,
+    "open": true
    }
   ],
   "target": 3
@@ -102,13 +108,13 @@
   }
  ],
  "disk": {
-  "studioGb": 152.5,
+  "studioGb": 161.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 3,
-  "declined": 4,
+  "merges": 4,
+  "declined": 5,
   "noBaseline": 3,
   "rows": [
    {
@@ -126,12 +132,16 @@
    {
     "at": "02:53",
     "why": "its earlier pass no longer counted (a restart, or an install that changed the checker)"
+   },
+   {
+    "at": "03:36",
+    "why": "the line said the signed test result did not match what landed"
    }
   ]
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 3,
+  "runs": 4,
   "failed": 1,
   "errored": 0
  },
@@ -193,7 +203,7 @@
   },
   {
    "label": "02",
-   "merges": 0,
+   "merges": 1,
    "partial": true
   }
  ],
@@ -201,14 +211,14 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 91,
-   "free": 29
+   "main": 82,
+   "free": 38
   },
   {
    "machine": "M5",
-   "change": 80,
+   "change": 84,
    "main": 0,
-   "free": 40
+   "free": 36
   }
  ],
  "notes": [
@@ -297,7 +307,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 33.3,
+   "head": 25.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -372,7 +382,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 33.3,
+   "head": 25.0,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -454,7 +464,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 3,
+   "today": 4,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -513,7 +523,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 3,
+     "value": 4,
      "complete": false
     }
    ]
@@ -531,9 +541,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 33.3,
+   "today": 25.0,
    "progress": 0.96,
-   "head": 33.3,
+   "head": 25.0,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -590,7 +600,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 33.3,
+     "value": 25.0,
      "complete": false
     }
    ],
@@ -744,9 +754,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 31.9,
+   "today": 32.2,
    "progress": 0.0,
-   "head": 31.9,
+   "head": 32.2,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -803,7 +813,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 31.9,
+     "value": 32.2,
      "complete": false
     }
    ]

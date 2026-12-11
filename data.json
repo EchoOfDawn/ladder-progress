@@ -1,20 +1,20 @@
 {
- "updated": "11 Dec, 12:51 PT",
+ "updated": "11 Dec, 13:15 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 09:17",
+ "holdsChecked": "11 Dec, 13:13",
  "mainLine": {
   "lastChecked": "11 Dec 12:20",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 12:20",
-  "hoursSinceGreen": 0.5
+  "hoursSinceGreen": 0.9
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 12,
+  "merges": 13,
   "skipped": 9,
-  "notSkipped": 3,
+  "notSkipped": 4,
   "fullChecks": 9,
   "periodic": {
    "today": 3,
@@ -22,22 +22,22 @@
   }
  },
  "memory": {
-  "count": 19,
-  "minutes": 114,
-  "openMinutes": 6,
-  "openSince": "12:46",
-  "machine": "Studio",
+  "count": 21,
+  "minutes": 301,
+  "openMinutes": null,
+  "openSince": null,
+  "machine": "M5",
   "others": [
    {
-    "machine": "M5",
-    "count": 21,
-    "minutes": 301
+    "machine": "Studio",
+    "count": 19,
+    "minutes": 135
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 17,
+  "passed": 18,
   "twice": 4,
   "extraRuns": 5
  },
@@ -45,24 +45,9 @@
   "unknown": true,
   "said": "By their own latest reports on 11 Dec, all five builders reported no helper at work (latest reports sent between 07:11 and 08:51). Earlier in the morning one builder reported four helpers at 07:25, finished by 07:28, and another reported one helper at 08:20 and again at 08:41. Not checked against the machines."
  },
- "queue": {
-  "at": "09:41 on 11 Dec",
-  "cars": 9,
-  "ladder": 3,
-  "runs": 4,
-  "refresh": 1,
-  "building": 0,
-  "parked": 2,
-  "emptyAbout": null
- },
+ "queue": null,
  "gaps": {
   "rows": [
-   {
-    "at": "06:41",
-    "minutes": 5,
-    "over": true,
-    "open": false
-   },
    {
     "at": "07:25",
     "minutes": 0,
@@ -104,15 +89,21 @@
     "minutes": 7,
     "over": true,
     "open": false
+   },
+   {
+    "at": "13:12",
+    "minutes": 2,
+    "over": false,
+    "open": true
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 17,
-  "todayRetried": 3,
-  "all": 90,
-  "allRetried": 10,
+  "today": 18,
+  "todayRetried": 4,
+  "all": 91,
+  "allRetried": 11,
   "since": "9 Dec",
   "main": {
    "today": 9,
@@ -158,12 +149,12 @@
   }
  ],
  "disk": {
-  "studioGb": 137.6,
+  "studioGb": 139.8,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 16,
+  "merges": 17,
   "declined": 10,
   "afterMerge": 5,
   "other": 5,
@@ -247,7 +238,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 16,
+    "merges": 17,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -311,13 +302,13 @@
     "min": 2.4
    }
   ],
-  "skips": 57,
+  "skips": 59,
   "busySkips": 45,
   "open": "12:44"
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 18,
+  "runs": 19,
   "failed": 1,
   "errored": 1
  },
@@ -379,22 +370,22 @@
   },
   {
    "label": "12",
-   "merges": 1,
+   "merges": 2,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 25,
-   "main": 73,
+   "change": 38,
+   "main": 60,
    "free": 22
   },
   {
    "machine": "M5",
-   "change": 37,
+   "change": 33,
    "main": 0,
-   "free": 83
+   "free": 87
   }
  ],
  "notes": [
@@ -454,6 +445,10 @@
     2
    ],
    "lines": [
+    {
+     "at": "13:12",
+     "text": "The fix for the restart loop passed its test at 13:12 and merged; it takes effect on each machine at that machine's next update. During its own test on the Studio the server stopped answering health checks twice (about 12:48 to 12:53 and 12:54 to 13:06). The restart supervisor was paused by hand from 12:53 to 13:11 so that it would not cut that test, and it resumed on its own timer and is running again. The server was not restarted."
+    },
     {
      "at": "11:59",
      "text": "The Studio's server stopped answering health checks from about 10:57 to 11:56 on 11 Dec, about 59 minutes. In that time it restarted five times, and the Studio's own main line check started over four times. No other test machine finished a test in that time; one began a run at 11:55. Health checks answered again from 11:56."
@@ -632,7 +627,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.1,
+   "head": 10.5,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -651,7 +646,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 37.8,
+   "head": 37.7,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -689,10 +684,10 @@
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 70,
+   "head": 82,
    "headLabel": "so far today",
    "caption": "stalls",
-   "progress": 0.712,
+   "progress": 0.663,
    "chip": null,
    "chipFor": null,
    "slug": "stalls"
@@ -707,7 +702,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.1,
+   "head": 10.5,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -744,7 +739,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 37.8,
+   "head": 37.7,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -789,7 +784,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 16,
+   "today": 17,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -848,7 +843,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 16,
+     "value": 17,
      "complete": false
     }
    ]
@@ -866,9 +861,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 11.1,
+   "today": 10.5,
    "progress": 0.96,
-   "head": 11.1,
+   "head": 10.5,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -925,7 +920,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 11.1,
+     "value": 10.5,
      "complete": false
     }
    ],
@@ -988,7 +983,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 9,
+      "value": 10,
       "complete": false
      }
     ]
@@ -1007,9 +1002,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 37.8,
+   "today": 37.7,
    "progress": 0.065,
-   "head": 37.8,
+   "head": 37.7,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1066,7 +1061,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 37.8,
+     "value": 37.7,
      "complete": false
     }
    ]
@@ -1161,9 +1156,9 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 70,
-   "progress": 0.712,
-   "head": 70,
+   "today": 82,
+   "progress": 0.663,
+   "head": 82,
    "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
@@ -1220,7 +1215,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 70,
+     "value": 82,
      "complete": false
     }
    ]
@@ -1360,7 +1355,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 37,
+      "value": 39,
       "complete": false
      }
     ]

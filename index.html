@@ -107,6 +107,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
   <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span>worst day</span><span>finish line <i class="draft">(draft)</i></span></span><span class="k-chip">projected</span></div>
+  <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>good</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--closer)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--closer)" stroke-width="2.2"/></svg><span>= the direction we want</span><span>· badge at the right = how it is moving now</span></div>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
@@ -136,6 +137,15 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     w.appendChild(s);return w;
   }
 
+  // Which way is good: a green arrow pointing the good way, with a word. Not the trend; the trend mark sits beside it.
+  function goodArrow(want,size){var z=size||14;var v=sv('svg',{viewBox:'0 0 14 14',width:z,height:z,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',style:'flex:none;vertical-align:-2px;width:'+z+'px;height:'+z+'px;display:inline-block'});
+    v.appendChild(sv('path',{d:want==='up'?'M7 12V2M3 6l4-4 4 4':'M7 2v10M3 8l4 4 4-4',stroke:'var(--closer)','stroke-width':2.2}));return v;}
+  function goodChip(m,withTrend){var w=el('div',{class:'good',style:'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px;font-size:13px;color:var(--muted)'});
+    var word=m.want==='up'?'Higher is better':'Lower is better';
+    var g=el('span',{style:'display:inline-flex;align-items:center;gap:4px;white-space:nowrap',title:word});g.appendChild(goodArrow(m.want));g.appendChild(document.createTextNode(word));w.appendChild(g);
+    if(withTrend&&m.trend){var t=el('span',{style:'display:inline-flex;align-items:center;gap:4px;white-space:nowrap'});t.appendChild(document.createTextNode('· now:'));t.appendChild(trendMark(m.trend,m.want,true));t.appendChild(document.createTextNode(WORD[m.trend]));w.appendChild(t);}
+    return w;}
+
   function gauge(g,m){
     var box=el('a',{class:'gauge',href:'#'+g.row,'aria-label':g.label+': open the history'});
     var r=40,c=2*Math.PI*r,p=Math.max(0.015,Math.min(1,m.head/g.scale)),ta=(360*Math.min(1,m.line/g.scale))%360;
@@ -153,7 +163,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     box.appendChild(s);
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
-    box.appendChild(el('div',{class:'g-target'},'goal '+g.target));
+    var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});gt.appendChild(goodArrow(m.want,11));gt.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better · goal '+g.target));box.appendChild(gt);
     var ch=sv('svg',{class:'g-more',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ch.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));box.appendChild(ch);
     return box;
   }
@@ -209,7 +219,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     val.appendChild(big);val.appendChild(trendMark(r.trend,m?m.want:'down'));
     s.appendChild(val);
     var bl=el('div',{class:'barline'});
-    bl.appendChild(spark(m));
+    var wantRow=m?m.want:(r.n===1?'up':null);if(wantRow){var ga=el('span',{role:'img','aria-label':wantRow==='up'?'Higher is better':'Lower is better',title:wantRow==='up'?'Higher is better':'Lower is better',style:'display:inline-flex;align-items:center;margin-right:2px'});ga.appendChild(el('span',{style:'font-size:11px;color:var(--muted);margin-right:2px'},'good'));ga.appendChild(goodArrow(wantRow,12));bl.appendChild(ga);}bl.appendChild(spark(m));
     var bar=el('div',{class:'bar'});var fill=el('i');fill.style.width=Math.round(r.progress*100)+'%';bar.appendChild(fill);bar.appendChild(el('b'));
     bl.appendChild(bar);
     bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'no date'));
@@ -255,9 +265,9 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       var x=data.measures[id];
       var h=el('h3');h.appendChild(document.createTextNode(x.title+' '));more.appendChild(h);
       more.appendChild(el('p',{class:'dim'},WORD[x.trend]+'. Last full day '+fmt(x.lastFull)+x.unit+(x.today!=null?', today so far '+fmt(x.today)+x.unit:'')+'. Worst day '+fmt(x.worst)+x.unit+'. Finish line '+x.lineText+'.'));
-      more.appendChild(chart(x));
+      more.appendChild(goodChip(x,true));more.appendChild(chart(x));
       more.appendChild(el('p',{class:'dim'},x.projection+'. Read from '+x.source+'.'));
-      if(x.companion){more.appendChild(el('h3',null,x.companion.title));more.appendChild(chart(x.companion));more.appendChild(el('p',{class:'dim'},x.companion.note+'.'));}
+      if(x.companion){more.appendChild(el('h3',null,x.companion.title));more.appendChild(goodChip(x.companion,true));more.appendChild(chart(x.companion));more.appendChild(el('p',{class:'dim'},x.companion.note+'.'));}
     });
     d.appendChild(more);
     return d;

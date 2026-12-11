@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:11 PT",
+ "updated": "11 Dec, 01:14 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,7 +12,7 @@
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 01:12",
+ "holdsChecked": "11 Dec, 01:15",
  "mainLine": {
   "lastChecked": "11 Dec 01:06",
   "lastOutcome": "passed",
@@ -34,10 +34,10 @@
   "extraRuns": 0
  },
  "helpers": {
-  "at": "00:58",
-  "sessions": 17,
+  "at": "01:14",
+  "sessions": 29,
   "withHelpers": 1,
-  "helpers": 1
+  "helpers": 4
  },
  "queue": {
   "at": "00:38 on 11 Dec",
@@ -110,22 +110,22 @@
   },
   {
    "label": "00",
-   "merges": 1,
+   "merges": 2,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 9,
+   "change": 7,
    "main": 76,
-   "free": 35
+   "free": 37
   },
   {
    "machine": "M5",
-   "change": 66,
+   "change": 64,
    "main": 0,
-   "free": 54
+   "free": 56
   }
  ],
  "notes": [
@@ -145,7 +145,7 @@
    "rungs": [
     4
    ],
-   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after a restart, and was missing for 43 minutes before it was started again at 00:58. Studio disk was about 60 GB at 01:00, falling about 4 GB an hour."
+   "text": "One working session stopped at 00:15 on 11 Dec, 20 seconds after it was moved to another account, and was missing for 43 minutes before it was started again at 00:58. The cause was found and reproduced at 01:11: the move ends the session it should save. Moving sessions between accounts is switched off on all four machines until the fix lands. Studio disk was about 60 GB at 01:00, falling about 4 GB an hour."
   },
   {
    "rungs": [
@@ -371,7 +371,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 1,
+   "today": 2,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -430,7 +430,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 1,
+     "value": 2,
      "complete": false
     }
    ]

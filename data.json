@@ -1,43 +1,43 @@
 {
- "updated": "11 Dec, 11:59 PT",
+ "updated": "11 Dec, 12:51 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 09:17",
  "mainLine": {
-  "lastChecked": "11 Dec 08:57",
+  "lastChecked": "11 Dec 12:20",
   "lastOutcome": "passed",
-  "lastGreen": "11 Dec 08:57",
-  "hoursSinceGreen": 3.0
+  "lastGreen": "11 Dec 12:20",
+  "hoursSinceGreen": 0.5
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 11,
-  "skipped": 8,
+  "merges": 12,
+  "skipped": 9,
   "notSkipped": 3,
-  "fullChecks": 8,
+  "fullChecks": 9,
   "periodic": {
    "today": 3,
    "last": "11:06"
   }
  },
  "memory": {
-  "count": 20,
-  "minutes": 283,
-  "openMinutes": 1,
-  "openSince": "11:58",
-  "machine": "M5",
+  "count": 19,
+  "minutes": 114,
+  "openMinutes": 6,
+  "openSince": "12:46",
+  "machine": "Studio",
   "others": [
    {
-    "machine": "Studio",
-    "count": 17,
-    "minutes": 84
+    "machine": "M5",
+    "count": 21,
+    "minutes": 301
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 16,
+  "passed": 17,
   "twice": 4,
   "extraRuns": 5
  },
@@ -57,12 +57,6 @@
  },
  "gaps": {
   "rows": [
-   {
-    "at": "06:10",
-    "minutes": 0,
-    "over": false,
-    "open": false
-   },
    {
     "at": "06:41",
     "minutes": 5,
@@ -104,20 +98,26 @@
     "minutes": 54,
     "over": true,
     "open": false
+   },
+   {
+    "at": "12:27",
+    "minutes": 7,
+    "over": true,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 16,
+  "today": 17,
   "todayRetried": 3,
-  "all": 89,
+  "all": 90,
   "allRetried": 10,
   "since": "9 Dec",
   "main": {
-   "today": 8,
+   "today": 9,
    "todayRetried": 4,
-   "all": 32,
+   "all": 33,
    "allRetried": 12,
    "files": 11
   }
@@ -158,12 +158,12 @@
   }
  ],
  "disk": {
-  "studioGb": 137.7,
+  "studioGb": 137.6,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 15,
+  "merges": 16,
   "declined": 10,
   "afterMerge": 5,
   "other": 5,
@@ -247,7 +247,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 15,
+    "merges": 16,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -311,22 +311,17 @@
     "min": 2.4
    }
   ],
-  "skips": 53,
-  "busySkips": 42,
-  "open": null
+  "skips": 57,
+  "busySkips": 45,
+  "open": "12:44"
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 17,
+  "runs": 18,
   "failed": 1,
   "errored": 1
  },
  "pace": [
-  {
-   "label": "12",
-   "merges": 3,
-   "partial": false
-  },
   {
    "label": "14",
    "merges": 1,
@@ -380,21 +375,26 @@
   {
    "label": "10",
    "merges": 2,
+   "partial": false
+  },
+  {
+   "label": "12",
+   "merges": 1,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 49,
-   "main": 51,
-   "free": 20
+   "change": 25,
+   "main": 73,
+   "free": 22
   },
   {
    "machine": "M5",
-   "change": 59,
+   "change": 37,
    "main": 0,
-   "free": 61
+   "free": 83
   }
  ],
  "notes": [
@@ -632,7 +632,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.8,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -683,16 +683,16 @@
    "short": "Stalls",
    "name": "Rung 2. Servers stop stalling",
    "finish": "7 days in a row with no stall on either test machine",
-   "trend": "flat",
+   "trend": "further",
    "show": "stalls_studio",
    "measures": [
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 17,
-   "headLabel": "yesterday",
+   "head": 70,
+   "headLabel": "so far today",
    "caption": "stalls",
-   "progress": 0.93,
+   "progress": 0.712,
    "chip": null,
    "chipFor": null,
    "slug": "stalls"
@@ -707,7 +707,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 11.8,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -789,7 +789,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 15,
+   "today": 16,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -848,7 +848,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 15,
+     "value": 16,
      "complete": false
     }
    ]
@@ -866,9 +866,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 11.8,
+   "today": 11.1,
    "progress": 0.96,
-   "head": 11.8,
+   "head": 11.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -925,7 +925,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 11.8,
+     "value": 11.1,
      "complete": false
     }
    ],
@@ -1155,16 +1155,16 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "flat",
+   "trend": "further",
    "projection": "No day with none yet, so no date; the earliest possible is 18 Dec",
    "chip": null,
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 63,
-   "progress": 0.93,
-   "head": 17,
-   "headLabel": "yesterday",
+   "today": 70,
+   "progress": 0.712,
+   "head": 70,
+   "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
    "points": [
@@ -1220,7 +1220,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 63,
+     "value": 70,
      "complete": false
     }
    ]
@@ -1360,7 +1360,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 6,
+      "value": 37,
       "complete": false
      }
     ]

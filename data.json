@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:06 PT",
+ "updated": "11 Dec, 01:11 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,12 +12,12 @@
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "2026-12-11 01:04 PT",
+ "holdsChecked": "11 Dec, 01:12",
  "mainLine": {
   "lastChecked": "11 Dec 01:06",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 01:06",
-  "hoursSinceGreen": 0.0
+  "hoursSinceGreen": 0.1
  },
  "credits": null,
  "memory": {
@@ -29,7 +29,7 @@
   "others": []
  },
  "reruns": {
-  "passed": 1,
+  "passed": 2,
   "twice": 0,
   "extraRuns": 0
  },
@@ -47,10 +47,10 @@
   "emptyAbout": "06:30"
  },
  "runSplit": {
-  "day": "10 Dec",
-  "runs": 41,
-  "failed": 3,
-  "errored": 2
+  "day": "11 Dec",
+  "runs": 1,
+  "failed": 0,
+  "errored": 0
  },
  "pace": [
   {
@@ -117,9 +117,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 14,
+   "change": 9,
    "main": 76,
-   "free": 30
+   "free": 35
   },
   {
    "machine": "M5",
@@ -151,7 +151,7 @@
    "rungs": [
     5
    ],
-   "text": "From 12:48 to 18:58 on 10 Dec the Studio ran no change, only checks of the main line. Since 18:28 the line landed 4 merges carrying 6 changes in 2.8 hours. Two of those merges skipped the main line check; two did not. From 21:15 to 23:15 it landed 2 more, and one run failed on a single test of 8,815. Two of the first four merges also ran their full test twice (about 75 extra machine minutes) because the main line moved under them or a hold was on when they passed."
+   "text": "On 10 Dec the line landed 33 merges; the best two hours landed 4, and 106 a day needs about 9 every two hours. Two things set the pace: each merge waits for a full check of the main line unless it earns a skip, and the M5 keeps pausing for memory pressure. From 23:15 on 10 Dec to 01:00 on 11 Dec the line landed 2 merges carrying 3 changes."
   },
   {
    "rungs": [
@@ -214,8 +214,8 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.2,
-   "headLabel": "yesterday",
+   "head": 0.0,
+   "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
    "chip": null,
@@ -289,8 +289,8 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 12.2,
-   "headLabel": "yesterday",
+   "head": 0.0,
+   "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
    "chip": null,
@@ -448,10 +448,10 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": null,
+   "today": 0.0,
    "progress": 0.96,
-   "head": 12.2,
-   "headLabel": "yesterday",
+   "head": 0.0,
+   "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
    "points": [
@@ -504,6 +504,11 @@
      "day": "2026-12-10",
      "value": 12.2,
      "complete": true
+    },
+    {
+     "day": "2026-12-11",
+     "value": 0.0,
+     "complete": false
     }
    ],
    "companion": {
@@ -656,10 +661,10 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": null,
+   "today": 31.6,
    "progress": 0.0,
-   "head": 30.6,
-   "headLabel": "yesterday",
+   "head": 31.6,
+   "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
    "points": [
@@ -712,6 +717,11 @@
      "day": "2026-12-10",
      "value": 30.6,
      "complete": true
+    },
+    {
+     "day": "2026-12-11",
+     "value": 31.6,
+     "complete": false
     }
    ]
   },

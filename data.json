@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 04:26 PT",
+ "updated": "11 Dec, 04:34 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -17,7 +17,7 @@
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 04:11",
-  "hoursSinceGreen": 0.2
+  "hoursSinceGreen": 0.4
  },
  "credits": {
   "since": "04:18",
@@ -28,10 +28,10 @@
   "fullChecks": 6
  },
  "memory": {
-  "count": 7,
-  "minutes": 120,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 8,
+  "minutes": 124,
+  "openMinutes": 4,
+  "openSince": "04:30",
   "machine": "M5",
   "others": [],
   "blocking": false
@@ -130,7 +130,7 @@
   }
  ],
  "disk": {
-  "studioGb": 157.7,
+  "studioGb": 157.9,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -162,6 +162,47 @@
     "why": "its test run needed one test run again, and a run with a retry cannot earn the skip"
    }
   ]
+ },
+ "overlap": {
+  "rows": [
+   {
+    "day": "7 Dec",
+    "merges": 1,
+    "overlapped": 0,
+    "today": false,
+    "ruled": false
+   },
+   {
+    "day": "8 Dec",
+    "merges": 6,
+    "overlapped": 0,
+    "today": false,
+    "ruled": false
+   },
+   {
+    "day": "9 Dec",
+    "merges": 31,
+    "overlapped": 10,
+    "today": false,
+    "ruled": false
+   },
+   {
+    "day": "10 Dec",
+    "merges": 33,
+    "overlapped": 9,
+    "today": false,
+    "ruled": false
+   },
+   {
+    "day": "11 Dec",
+    "merges": 5,
+    "overlapped": 0,
+    "today": true,
+    "ruled": true
+   }
+  ],
+  "ceiling": 41,
+  "goal": 106
  },
  "runSplit": {
   "day": "11 Dec",
@@ -234,9 +275,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 9,
-   "main": 75,
-   "free": 36
+   "change": 17,
+   "main": 68,
+   "free": 35
   },
   {
    "machine": "M5",

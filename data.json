@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 02:57 PT",
+ "updated": "11 Dec, 03:13 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -8,23 +8,23 @@
     5
    ],
    "since": "2026-12-10",
-   "detail": "Both parts of the repair that lets a merge skip the main line check are now on all four machines: the first by 00:32 and the second by 02:54 on 11 Dec. No merge has landed since, so it is not yet proven. Before that, each of the 3 merges on 11 Dec (00:28, 01:11, 01:55) was refused the skip, so a full check of the main line followed each one. At 02:53 the Studio's restart queued one more full check of a main line that had already passed at 02:32, because a restart clears the record of the last pass; the change that keeps that record across a restart is next in line.",
+   "detail": "On 11 Dec the Studio has tested no changes: all its test time has gone to full checks of the main line, so one change is in test at a time, on the M5. Each of the 3 merges (00:28, 01:11, 01:55) was refused the skip of that check. The repair is on all four machines since 02:54, and no merge has landed since, so it is not yet proven. The Studio's restart for that install started one more full check at 02:53: the install changed the checker itself, so the pass at 02:32 no longer counted. That re-check is kept on purpose; installs will be batched so it is paid less often.",
    "releases": "The first merge that skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 02:59",
+ "holdsChecked": "11 Dec, 03:13",
  "mainLine": {
   "lastChecked": "11 Dec 02:32",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 02:32",
-  "hoursSinceGreen": 0.4
+  "hoursSinceGreen": 0.7
  },
  "credits": null,
  "memory": {
-  "count": 5,
-  "minutes": 74,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 6,
+  "minutes": 85,
+  "openMinutes": 10,
+  "openSince": "03:03",
   "machine": "M5",
   "others": [],
   "blocking": false
@@ -34,7 +34,12 @@
   "twice": 0,
   "extraRuns": 0
  },
- "helpers": null,
+ "helpers": {
+  "at": "03:10",
+  "sessions": 29,
+  "withHelpers": 1,
+  "helpers": 1
+ },
  "queue": {
   "at": "00:38 on 11 Dec",
   "cars": 22,
@@ -97,7 +102,7 @@
   }
  ],
  "disk": {
-  "studioGb": 144.0,
+  "studioGb": 152.5,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -120,7 +125,7 @@
    },
    {
     "at": "02:53",
-    "why": "a reason this page does not yet read"
+    "why": "its earlier pass no longer counted (a restart, or an install that changed the checker)"
    }
   ]
  },
@@ -196,8 +201,8 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 84,
-   "free": 36
+   "main": 91,
+   "free": 29
   },
   {
    "machine": "M5",
@@ -816,7 +821,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 2,
+   "today": 3,
    "progress": 0.93,
    "head": 17,
    "headLabel": "yesterday",
@@ -875,7 +880,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 2,
+     "value": 3,
      "complete": false
     }
    ]

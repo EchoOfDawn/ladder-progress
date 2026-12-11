@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 01:54 PT",
+ "updated": "11 Dec, 01:56 PT",
  "today": "2026-12-11",
  "holds": [
   {
@@ -12,7 +12,7 @@
    "releases": "The second fix is on the machines and a merge skips the check"
   }
  ],
- "holdsChecked": "11 Dec, 01:26",
+ "holdsChecked": "11 Dec, 01:56",
  "mainLine": {
   "lastChecked": "11 Dec 01:51",
   "lastOutcome": "passed",
@@ -29,7 +29,7 @@
   "others": []
  },
  "reruns": {
-  "passed": 2,
+  "passed": 3,
   "twice": 0,
   "extraRuns": 0
  },
@@ -42,12 +42,12 @@
   "emptyAbout": "06:30"
  },
  "disk": {
-  "studioGb": 67.9,
+  "studioGb": 69.2,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 2,
+  "merges": 3,
   "declined": 2,
   "noBaseline": 2,
   "rows": [
@@ -63,7 +63,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 1,
+  "runs": 2,
   "failed": 0,
   "errored": 0
  },
@@ -125,7 +125,7 @@
   },
   {
    "label": "00",
-   "merges": 2,
+   "merges": 3,
    "partial": true
   }
  ],
@@ -133,8 +133,8 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 82,
-   "free": 38
+   "main": 79,
+   "free": 41
   },
   {
    "machine": "M5",
@@ -154,7 +154,7 @@
    "rungs": [
     2
    ],
-   "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart. The M5 was paused for memory pressure four times between 22:57 and 01:00 and was still paused at 01:00; the largest memory holder on that machine is one system process, a fault first seen in late November whose cause is not proven, and the fix in hand is a restart of the M5 by a person."
+   "text": "On 11 Dec so far: 1 Studio capture, at the 00:31 update restart. The M5 keeps pausing for memory pressure (today's count and minutes are under rung 5); the largest memory holder on that machine is one system process, a fault first seen in late November whose cause is not proven, and the fix in hand is a restart of the M5 by a person."
   },
   {
    "rungs": [
@@ -386,7 +386,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 2,
+   "today": 3,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -445,7 +445,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 2,
+     "value": 3,
      "complete": false
     }
    ]
@@ -676,9 +676,9 @@
    "proj": null,
    "worst": 30.6,
    "lastFull": 30.6,
-   "today": 31.6,
+   "today": 31.9,
    "progress": 0.0,
-   "head": 31.6,
+   "head": 31.9,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -735,7 +735,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 31.6,
+     "value": 31.9,
      "complete": false
     }
    ]

@@ -1,8 +1,8 @@
 {
- "updated": "11 Dec, 04:24 PT",
+ "updated": "11 Dec, 04:25 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 04:24",
+ "holdsChecked": "11 Dec, 04:25",
  "mainLine": {
   "lastChecked": "11 Dec 04:11",
   "lastOutcome": "passed",
@@ -120,7 +120,7 @@
   }
  ],
  "disk": {
-  "studioGb": 157.8,
+  "studioGb": 158.6,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -224,15 +224,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 7,
-   "main": 77,
-   "free": 36
+   "change": 8,
+   "main": 75,
+   "free": 37
   },
   {
    "machine": "M5",
-   "change": 96,
+   "change": 95,
    "main": 0,
-   "free": 24
+   "free": 25
   }
  ],
  "notes": [
@@ -258,7 +258,29 @@
    "rungs": [
     5
    ],
-   "text": "A merge at 04:15 on 11 Dec was allowed at 04:18 to skip the full check of the main line, the first since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours), and that change is in work, not yet merged or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (3 to 24 minutes today; 3 at the 04:15 merge). The M5 paused for memory seven times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes) and the last cleared about 7 minutes before its run ended."
+   "text": "A merge at 04:15 on 11 Dec was allowed at 04:18 to skip the full check of the main line, the first since the repair, and at 04:17 the Studio began testing a change, its first today; until then all its test time went to main line checks and one change was in test at a time, on the M5. The four merges before that were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run). A retry anywhere still brings the full check back; it is ruled that a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours), and that change is in work, not yet merged or installed. On 10 Dec the line landed 33 merges; in the last 24 hours none of the twelve two-hour windows on the chart landed more than 4, and 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test (3 to 24 minutes today; 3 at the 04:15 merge). The M5 paused for memory seven times on 11 Dec, each time a few minutes into a run already on it; every pause cleared before its run ended and no change was waiting, so none has held a change back. The pauses are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes) and the last cleared about 7 minutes before its run ended.",
+   "lines": [
+    {
+     "at": "04:18",
+     "text": "A merge at 04:15 was allowed to skip the full check of the main line, the first since the repair. At 04:17 the Studio began testing a change, its first today."
+    },
+    {
+     "at": "03:57",
+     "text": "Ruled, in work, not yet merged or installed: a pass with a retry may earn the skip unless the same test was already retried in any check since the last fully clean check of the main line (within 24 hours). Until then a retry anywhere brings the full check back."
+    },
+    {
+     "at": "today",
+     "text": "Before 04:18 all the Studio's test time went to main line checks and one change was in test at a time, on the M5. The four merges before then were each refused the skip, all for one root: a test that had to be run again (three times in the main line check, once in the change's own run)."
+    },
+    {
+     "at": "pace",
+     "text": "On 10 Dec the line landed 33 merges; 106 a day needs about 9 every two hours. Besides the full run itself (about 32 minutes on the M5), two waits set the pace: a full check of the main line after each merge that earns no skip, and the wait from a merge to the next change entering test."
+    },
+    {
+     "at": "M5",
+     "text": "Each memory pause on 11 Dec began a few minutes into a run already on the M5 and cleared before that run ended, with no change waiting, so none has held a change back. They are getting longer (about 2, 12, 19, 21, 21, 23 and 23 minutes)."
+    }
+   ]
   },
   {
    "rungs": [

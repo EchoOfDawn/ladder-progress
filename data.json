@@ -1,27 +1,27 @@
 {
- "updated": "11 Dec, 07:12 PT",
+ "updated": "11 Dec, 07:30 PT",
  "today": "2026-12-11",
  "holds": [],
- "holdsChecked": "11 Dec, 06:50",
+ "holdsChecked": "11 Dec, 07:30",
  "mainLine": {
   "lastChecked": "11 Dec 05:33",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 05:33",
-  "hoursSinceGreen": 1.6
+  "hoursSinceGreen": 2.0
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 5,
-  "skipped": 3,
+  "merges": 6,
+  "skipped": 4,
   "notSkipped": 2,
   "fullChecks": 7
  },
  "memory": {
-  "count": 9,
-  "minutes": 164,
-  "openMinutes": null,
-  "openSince": null,
+  "count": 10,
+  "minutes": 181,
+  "openMinutes": 17,
+  "openSince": "07:14",
   "machine": "M5",
   "others": [
    {
@@ -33,32 +33,26 @@
   "blocking": false
  },
  "reruns": {
-  "passed": 10,
+  "passed": 11,
   "twice": 0,
   "extraRuns": 0
  },
  "helpers": {
   "unknown": true,
-  "said": "By their own reports at 07:11 on 11 Dec, four of the five builders asked had no helper running; the fifth had not answered. Not checked against the machines."
+  "said": "By their own reports between 07:10 and 07:25 on 11 Dec: one builder reports four helpers running (on the Laptop), three report none, and one has not answered. Not checked against the machines."
  },
  "queue": {
-  "at": "06:11 on 11 Dec",
-  "cars": 20,
-  "ladder": 12,
-  "runs": 8,
-  "refresh": 11,
+  "at": "07:25 on 11 Dec",
+  "cars": 13,
+  "ladder": 1,
+  "runs": 4,
+  "refresh": 3,
   "building": 0,
   "parked": 2,
   "emptyAbout": null
  },
  "gaps": {
   "rows": [
-   {
-    "at": "01:11",
-    "minutes": 9,
-    "over": true,
-    "open": false
-   },
    {
     "at": "01:55",
     "minutes": 24,
@@ -100,14 +94,20 @@
     "minutes": 5,
     "over": true,
     "open": false
+   },
+   {
+    "at": "07:25",
+    "minutes": 0,
+    "over": false,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 10,
+  "today": 11,
   "todayRetried": 2,
-  "all": 83,
+  "all": 84,
   "allRetried": 9,
   "since": "9 Dec",
   "main": {
@@ -154,12 +154,12 @@
   }
  ],
  "disk": {
-  "studioGb": 149.4,
+  "studioGb": 154.3,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 9,
+  "merges": 10,
   "declined": 6,
   "afterMerge": 5,
   "other": 1,
@@ -233,7 +233,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 9,
+    "merges": 10,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -244,7 +244,7 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 10,
+  "runs": 11,
   "failed": 1,
   "errored": 0
  },
@@ -306,22 +306,22 @@
   },
   {
    "label": "06",
-   "merges": 2,
+   "merges": 3,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 92,
-   "main": 21,
-   "free": 7
+   "change": 105,
+   "main": 3,
+   "free": 12
   },
   {
    "machine": "M5",
-   "change": 36,
+   "change": 52,
    "main": 0,
-   "free": 84
+   "free": 68
   }
  ],
  "notes": [
@@ -330,6 +330,10 @@
     1
    ],
    "lines": [
+    {
+     "at": "07:25",
+     "text": "The retry for the publish step merged at 07:25. It changes how builds are made, so it applies from the next build with no install needed. Whether the next build finishes with no help is the test."
+    },
     {
      "at": "06:45",
      "text": "First clean update of the five needed: one build reached all four machines on 11 Dec (Mini 05:58, Laptop 06:02, M5 06:03, Studio 06:43), each in one pass with no step by hand, on a build that published by itself. Confirmed at 06:45 after a check that each machine's record matched what it runs."
@@ -415,6 +419,10 @@
     5
    ],
    "lines": [
+    {
+     "at": "07:28",
+     "text": "A change merged at 07:25 after a 38-minute run on the Studio, the tenth merge today, and earned the skip of the main line check at 07:28 (the fourth today). To land more per run while one run lands at a time, the limit on how many changes travel together in one run was raised from four to six at 07:13, for changes that have each passed their short check and an independent review. Two groups, of six and of five, are being checked now."
+    },
     {
      "at": "06:47",
      "text": "A change merged at 06:41 after a 31-minute run on the Studio and earned the skip (the third today). The next change started at 06:47, on the Studio; the M5 has stood free since 06:02."
@@ -523,7 +531,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 10.0,
+   "head": 9.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -542,7 +550,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.0,
+   "head": 36.9,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -598,7 +606,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 10.0,
+   "head": 9.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -635,7 +643,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.0,
+   "head": 36.9,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -680,7 +688,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 9,
+   "today": 10,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -739,7 +747,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 9,
+     "value": 10,
      "complete": false
     }
    ]
@@ -757,9 +765,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 10.0,
+   "today": 9.1,
    "progress": 0.96,
-   "head": 10.0,
+   "head": 9.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -816,7 +824,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 10.0,
+     "value": 9.1,
      "complete": false
     }
    ],
@@ -898,9 +906,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 36.0,
+   "today": 36.9,
    "progress": 0.065,
-   "head": 36.0,
+   "head": 36.9,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -957,7 +965,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 36.0,
+     "value": 36.9,
      "complete": false
     }
    ]

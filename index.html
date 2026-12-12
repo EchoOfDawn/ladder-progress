@@ -319,6 +319,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       var f1=el('div');f1.appendChild(el('div',{class:'big num',style:'text-align:left'},String(mt.minutes)));f1.appendChild(el('span',{class:'cap',style:'text-align:left'},mt.partial?'min today so far':'min on '+mt.day));fg.appendChild(f1);
       var f2=el('div');f2.appendChild(el('div',{class:'big num',style:'text-align:left'},mt.perMerge==null?'–':fmt(mt.perMerge)));f2.appendChild(el('span',{class:'cap',style:'text-align:left'},mt.perMerge==null?(mt.merges===0?'min per merge: no merge yet':'min per merge: not read'):'min per merge, '+pl(mt.merges,'merge')));fg.appendChild(f2);
       mw.appendChild(fg);
+      var lf=mc.filter(function(x){return !x.partial&&x.perMerge!=null;}).slice(-1)[0];mw.appendChild(el('div',{class:'dim',style:'margin-top:4px'},'Goal (draft): under 5 minutes of main-line re-testing for each merge.'+(lf?' Last full day, '+lf.day+': '+fmt(lf.perMerge)+'.':'')));
       var mx=Math.max.apply(null,mc.map(function(x){return x.minutes+x.cutMinutes;}).concat([1]));
       var br=el('div',{style:'display:flex;gap:6px;align-items:flex-end;margin-top:8px;touch-action:pan-y',role:'img','aria-label':'Minutes of main line re-testing by day: '+mc.map(function(x){return x.day+' '+x.minutes;}).join(', ')});
       var offTip=function(){tip().style.display='none';};

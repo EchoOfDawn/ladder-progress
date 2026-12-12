@@ -385,6 +385,21 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
         if(mr.granted)sb.appendChild(el('div',{style:'width:'+(mr.granted/tot*100).toFixed(1)+'%;background:var(--data)'}));
         if(mr.declined)sb.appendChild(el('div',{style:'width:'+(mr.declined/tot*100).toFixed(1)+'%;background:var(--further)'}));
         mw.appendChild(sb);mw.appendChild(lg([[mr.granted,'var(--data)','allowed (re-test skipped)'],[mr.declined,'var(--further)','refused (full re-test needed)']]));}
+      // Idle full-run machines (data.mainCost[].idle): minutes with no test run in flight, split by whether a change was waiting.
+      var idl=[mt].concat(mf.length&&mf[mf.length-1]!==mt?[mf[mf.length-1]]:[]).filter(function(x){return x.idle&&x.idle.studio&&x.idle.second;});
+      if(idl.length){mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:12px'},'Machines standing idle with no change ready to test'));
+        idl.forEach(function(x){var tm=Math.round(x.idle.hours*60),em=x.idle.studio.empty+x.idle.second.empty;
+          mw.appendChild(el('div',{class:'dim',style:'margin-top:6px'},(x.partial?'Today so far':x.day)+': '+em+' minutes idle with nothing in the queue (both machines added)'));
+          [['Studio',x.idle.studio],['Second machine',x.idle.second]].forEach(function(m){var o=m[1],busy=Math.max(0,tm-o.idle);
+            var rw=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:4px'});rw.appendChild(el('span',{style:'font-size:12px;width:104px;flex:none'},m[0]));
+            var ib=el('div',{style:'display:flex;flex:1;height:14px;border-radius:7px;overflow:hidden;background:var(--track);gap:2px',role:'img','aria-label':m[0]+': testing '+busy+' minutes, out of service '+(o.out||0)+' minutes, idle with a change waiting '+o.waiting+' minutes, idle with nothing in the queue '+o.empty+' minutes'});
+            if(busy)ib.appendChild(el('div',{style:'width:'+(busy/tm*100).toFixed(1)+'%;background:var(--data)'}));
+            if(o.out)ib.appendChild(el('div',{style:'width:'+(o.out/tm*100).toFixed(1)+'%;background:var(--muted);opacity:.55'}));
+            if(o.waiting)ib.appendChild(el('div',{style:'width:'+(o.waiting/tm*100).toFixed(1)+'%;background:var(--data);opacity:.45'}));
+            if(o.empty)ib.appendChild(el('div',{style:'width:'+(o.empty/tm*100).toFixed(1)+'%;background:var(--further)'}));
+            rw.appendChild(ib);rw.appendChild(el('span',{class:'num',style:'font-size:12px;width:58px;flex:none;text-align:right'},o.empty+' min'));mw.appendChild(rw);});});
+        var ik=el('div',{style:'display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;font-size:12px;color:var(--muted)'});[['var(--data)',1,'testing (Studio: mostly re-testing the main line)'],['var(--muted)',.55,'out of service'],['var(--data)',.45,'idle, a change waiting'],['var(--further)',1,'idle, nothing in the queue']].forEach(function(k){var w2=el('span',{style:'display:inline-flex;align-items:center;gap:5px'});w2.appendChild(el('i',{style:'width:10px;height:10px;border-radius:2px;background:'+k[0]+';opacity:'+k[1]}));w2.appendChild(el('span',null,k[2]));ik.appendChild(w2);});mw.appendChild(ik);
+        mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Read from the test line record. The number on the right is minutes idle with nothing in the queue while the machine could take work. Out of service is idle time while a machine was restarting, being updated or out of reach. A change that is on hold is not in the queue. The second machine only tests changes; the Studio mostly re-tests the main line.'));}
       var md=el('details',{style:'margin:8px 0 4px'});md.appendChild(el('summary',{class:'dim tap',style:'font-size:13px'},'Why the shortcut was refused, and how this is counted'));
       [mr].concat(mt!==mr?[mt]:[]).forEach(function(x){if(!x.reasons||!x.reasons.length)return;
         md.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:6px'},(x.partial?'Today so far':x.day)+': refused '+pl(x.declined,'time')));

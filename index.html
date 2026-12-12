@@ -51,7 +51,7 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .tally .tc b{font-size:18px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .tally .tc.alarm{background:var(--further-bg);border-color:var(--further);color:var(--ink)}
 .tally .tc.alarm b{color:var(--further)}
-.g-goal.over{color:var(--over);font-weight:650}
+.g-goal.over{color:var(--ink);font-weight:650}
 /* trend marks: shape and colour mean improving, flat or getting worse; no arrows, so nothing reads as the number going up or down */
 .t{display:inline-flex;width:26px;height:26px;flex:none}
 .t svg{width:100%;height:100%}
@@ -209,7 +209,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     function arc(from,to,col,op){if(to<=from)return;var a=sv('circle',{cx:52,cy:52,r:r,fill:'none',stroke:col,'stroke-width':10,'stroke-dasharray':(c*(to-from)).toFixed(1)+' '+c.toFixed(1),transform:'rotate('+(-90+360*from).toFixed(1)+' 52 52)'});if(op)a.setAttribute('opacity',op);s.appendChild(a);}
     if(m.want==='down'){var z=Math.min(1,m.line/g.scale);
       arc(0,z,'var(--closer)',0.32);            // the goal zone: zero to the tick
-      arc(0,p,p>z?'var(--over)':'var(--data)'); // past the tick, however slightly, the whole arc is the over-limit colour
+      arc(0,p,'var(--data)'); // one calm colour for every ring: colour is kept for how a measure is MOVING (the status mark); being over the limit is said in words under the ring
     }else{arc(0,p,'var(--data)');}
     s.appendChild(sv('line',{x1:52,y1:3,x2:52,y2:21,stroke:'var(--ink)','stroke-width':3.5,'stroke-linecap':'round',transform:'rotate('+ta.toFixed(1)+' 52 52)'}));
     s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?pct(m.head)+'%':head(m.head))));
@@ -218,7 +218,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     if(m.met===true)box.appendChild(metMark());
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
-    var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);gt.appendChild(el('span',{class:'g-goal'+(ov?' over':'')},(ov?'over goal ':'goal ')+g.target));box.appendChild(gt);
+    var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);var un=m.want==='up'&&m.met!==true;gt.appendChild(el('span',{class:'g-goal'+(ov||un?' over':'')},(ov?'over limit ':un?'under goal ':'goal ')+g.target));box.appendChild(gt);
     var ch=sv('svg',{class:'g-more',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ch.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));box.appendChild(ch);
     return box;
   }

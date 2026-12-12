@@ -384,7 +384,8 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
         var sb=el('div',{style:'display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--track);gap:2px;margin-top:4px',role:'img','aria-label':'Shortcut allowed '+pl(mr.granted,'time')+', refused '+pl(mr.declined,'time')});
         if(mr.granted)sb.appendChild(el('div',{style:'width:'+(mr.granted/tot*100).toFixed(1)+'%;background:var(--data)'}));
         if(mr.declined)sb.appendChild(el('div',{style:'width:'+(mr.declined/tot*100).toFixed(1)+'%;background:var(--further)'}));
-        mw.appendChild(sb);mw.appendChild(lg([[mr.granted,'var(--data)','allowed (re-test skipped)'],[mr.declined,'var(--further)','refused (full re-test needed)']]));}
+        mw.appendChild(sb);mw.appendChild(lg([[mr.granted,'var(--data)','allowed (re-test skipped)'],[mr.declined,'var(--further)','refused (full re-test needed)']]));
+        if(mr.refusedMerges!=null&&(mr.reversed>0||mr.refusedMerges<mr.declined))mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:2px'},'These count decisions, not merges: a merge can be decided more than once. The '+pl(mr.declined,'refusal')+' covered '+pl(mr.refusedMerges,'merge')+(mr.reversed>0?', and '+mr.reversed+' of those '+(mr.reversed>1?'were':'was')+' also allowed, so '+(mr.reversed>1?'they are':'it is')+' counted on both sides':'')+'.'));}
       // Idle full-run machines (data.mainCost[].idle): minutes with no test run in flight, split by whether a change was waiting.
       var idl=[mt].concat(mf.length&&mf[mf.length-1]!==mt?[mf[mf.length-1]]:[]).filter(function(x){return x.idle&&x.idle.studio&&x.idle.second;});
       if(idl.length){mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:12px'},'Machines standing idle with no change ready to test'));

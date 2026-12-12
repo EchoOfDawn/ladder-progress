@@ -1,45 +1,45 @@
 {
- "updated": "11 Dec, 17:14 PT",
+ "updated": "11 Dec, 19:05 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
  "mainLine": {
-  "lastChecked": "11 Dec 16:16",
+  "lastChecked": "11 Dec 18:45",
   "lastOutcome": "passed",
-  "lastGreen": "11 Dec 16:16",
-  "hoursSinceGreen": 1.0
+  "lastGreen": "11 Dec 18:45",
+  "hoursSinceGreen": 0.3
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
-  "merges": 15,
-  "skipped": 12,
+  "merges": 16,
+  "skipped": 13,
   "notSkipped": 3,
-  "fullChecks": 12,
+  "fullChecks": 13,
   "periodic": {
    "today": 3,
    "last": "11:06"
   }
  },
  "memory": {
-  "count": 28,
-  "minutes": 400,
-  "openMinutes": 2,
-  "openSince": "17:12",
+  "count": 32,
+  "minutes": 464,
+  "openMinutes": 12,
+  "openSince": "18:53",
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
-    "count": 27,
-    "minutes": 185
+    "count": 30,
+    "minutes": 255
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 25,
-  "twice": 4,
-  "extraRuns": 6
+  "passed": 27,
+  "twice": 6,
+  "extraRuns": 9
  },
  "helpers": {
   "unknown": true,
@@ -135,6 +135,18 @@
    {
     "at": "16:52",
     "n": 2
+   },
+   {
+    "at": "17:12",
+    "n": 0
+   },
+   {
+    "at": "17:13",
+    "n": 0
+   },
+   {
+    "at": "17:17",
+    "n": 0
    }
   ]
  },
@@ -305,32 +317,32 @@
    "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1499,
+   "minutes": 1694,
    "pct": 49,
    "parts": [
     {
      "k": "landed",
      "pct": 49,
-     "minutes": 730
+     "minutes": 827
     },
     {
      "k": "main",
-     "pct": 3,
+     "pct": 2,
      "minutes": 39
     },
     {
      "k": "recheck",
-     "pct": 22,
-     "minutes": 332
+     "pct": 21,
+     "minutes": 363
     },
     {
      "k": "moved",
-     "pct": 15,
-     "minutes": 226
+     "pct": 17,
+     "minutes": 292
     },
     {
      "k": "again",
-     "pct": 7,
+     "pct": 6,
      "minutes": 99
     },
     {
@@ -340,7 +352,7 @@
     },
     {
      "k": "cut",
-     "pct": 3,
+     "pct": 2,
      "minutes": 42
     },
     {
@@ -357,7 +369,7 @@
   }
  ],
  "quota": {
-  "at": "17:14",
+  "at": "19:05",
   "accounts": 14,
   "under25": 11,
   "over80": 3
@@ -365,12 +377,6 @@
  "queue": null,
  "gaps": {
   "rows": [
-   {
-    "at": "08:58",
-    "minutes": 0,
-    "over": false,
-    "open": false
-   },
    {
     "at": "09:40",
     "minutes": 0,
@@ -412,21 +418,27 @@
     "minutes": 14,
     "over": true,
     "open": false
+   },
+   {
+    "at": "18:48",
+    "minutes": 0,
+    "over": false,
+    "open": false
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 25,
-  "todayRetried": 4,
-  "all": 98,
-  "allRetried": 11,
+  "today": 27,
+  "todayRetried": 5,
+  "all": 100,
+  "allRetried": 12,
   "since": "9 Dec",
   "main": {
-   "today": 12,
-   "todayRetried": 5,
-   "all": 36,
-   "allRetried": 13,
+   "today": 13,
+   "todayRetried": 6,
+   "all": 37,
+   "allRetried": 14,
    "files": 12
   }
  },
@@ -466,25 +478,17 @@
   }
  ],
  "disk": {
-  "studioGb": 115.6,
+  "studioGb": 107.8,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 19,
-  "declined": 12,
-  "afterMerge": 6,
-  "other": 6,
-  "noBaseline": 0,
+  "merges": 20,
+  "declined": 14,
+  "afterMerge": 7,
+  "other": 7,
+  "noBaseline": 1,
   "rows": [
-   {
-    "at": "03:36",
-    "why": "its test run needed one test run again, and a run with a retry cannot earn the skip"
-   },
-   {
-    "at": "05:01",
-    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
-   },
    {
     "at": "11:22",
     "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it); the line had also restarted seconds before"
@@ -507,6 +511,14 @@
    },
    {
     "at": "15:31",
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
+   },
+   {
+    "at": "18:14",
+    "why": "no passing check on record to compare against; the line had also restarted seconds before"
+   },
+   {
+    "at": "18:56",
     "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    }
   ]
@@ -555,7 +567,7 @@
    },
    {
     "day": "11 Dec",
-    "merges": 19,
+    "merges": 20,
     "overlapped": 1,
     "today": true,
     "ruled": true
@@ -565,7 +577,7 @@
   "goal": 106
  },
  "sendbacks": {
-  "today": 10,
+  "today": 13,
   "rows": [
    {
     "at": "07:10",
@@ -610,15 +622,30 @@
    {
     "at": "16:49",
     "kind": "service",
-    "extraMin": null
+    "extraMin": 48
    },
    {
     "at": "17:04",
     "kind": "service",
+    "extraMin": 51
+   },
+   {
+    "at": "17:37",
+    "kind": "service",
+    "extraMin": 33
+   },
+   {
+    "at": "17:55",
+    "kind": "service",
+    "extraMin": null
+   },
+   {
+    "at": "18:16",
+    "kind": "chosen",
     "extraMin": null
    }
   ],
-  "ever": 13
+  "ever": 16
  },
  "m5delays": {
   "delayed": 4,
@@ -644,22 +671,17 @@
     "min": 2.4
    }
   ],
-  "skips": 72,
-  "busySkips": 58,
+  "skips": 81,
+  "busySkips": 67,
   "open": null
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 26,
+  "runs": 28,
   "failed": 1,
   "errored": 1
  },
  "pace": [
-  {
-   "label": "18",
-   "merges": 2,
-   "partial": false
-  },
   {
    "label": "20",
    "merges": 3,
@@ -712,22 +734,27 @@
   },
   {
    "label": "16",
-   "merges": 1,
+   "merges": 2,
+   "partial": false
+  },
+  {
+   "label": "18",
+   "merges": 2,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 88,
-   "main": 32,
-   "free": 0
+   "change": 69,
+   "main": 31,
+   "free": 20
   },
   {
    "machine": "M5",
-   "change": 113,
+   "change": 114,
    "main": 0,
-   "free": 7
+   "free": 6
   }
  ],
  "notes": [
@@ -995,7 +1022,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 7.7,
+   "head": 7.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1014,7 +1041,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.0,
+   "head": 35.7,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -1067,12 +1094,12 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 1,
+   "head": 0,
    "headLabel": "in a row",
    "caption": "clean",
-   "progress": 0.2,
+   "progress": 0.0,
    "chip": null,
-   "reading": "The latest update reached all four machines and closed clean (1 of the 5 in a row needed). 23 of 41 single-machine install attempts on record closed clean",
+   "reading": "The last 0 updates in a row reached all four machines and closed clean by the update record and the rulings on it; 5 in a row are needed. 24 of 44 single-machine install attempts on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -1088,10 +1115,10 @@
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 85,
+   "head": 92,
    "headLabel": "so far today",
    "caption": "stalls",
-   "progress": 0.65,
+   "progress": 0.621,
    "chip": null,
    "chipFor": null,
    "slug": "stalls"
@@ -1106,7 +1133,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 7.7,
+   "head": 7.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1143,7 +1170,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.0,
+   "head": 35.7,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -1188,7 +1215,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 21,
+   "today": 24,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -1247,7 +1274,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 21,
+     "value": 24,
      "complete": false
     }
    ]
@@ -1265,9 +1292,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 7.7,
+   "today": 7.1,
    "progress": 0.96,
-   "head": 7.7,
+   "head": 7.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -1324,7 +1351,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 7.7,
+     "value": 7.1,
      "complete": false
     }
    ],
@@ -1387,7 +1414,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 11,
+      "value": 13,
       "complete": false
      }
     ]
@@ -1406,9 +1433,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 36.0,
+   "today": 35.7,
    "progress": 0.065,
-   "head": 36.0,
+   "head": 35.7,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1465,7 +1492,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 36.0,
+     "value": 35.7,
      "complete": false
     }
    ]
@@ -1560,9 +1587,9 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 85,
-   "progress": 0.65,
-   "head": 85,
+   "today": 92,
+   "progress": 0.621,
+   "head": 92,
    "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
@@ -1619,7 +1646,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 85,
+     "value": 92,
      "complete": false
     }
    ]
@@ -1759,7 +1786,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 40,
+      "value": 43,
       "complete": false
      }
     ]

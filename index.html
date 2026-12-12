@@ -111,7 +111,9 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   .bar.nobar{display:block;visibility:hidden}
   .chip{margin-left:0}
 }
-@media (max-width:859px){.key .k-sp{display:none}.key .k-chip{display:none}}
+@media (max-width:859px){.key .k-sp{display:none}.key .k-chip{display:none}
+  /* phone has no 'projected' column heading, so the pill says what its date is */
+  .chip:not(.none)::before{content:'on pace '}}
 /* phone: the held banner shows its whole text; each gauge caption is three whole lines (name, which way is good, goal) */
 @media (max-width:699px){
   .hold .lbl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
@@ -131,7 +133,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
   <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span style="flex:1;text-align:center">bar: worst day &rarr; goal <i class="draft">(draft)</i> &middot; fill = now</span></span><span class="k-chip">projected</span></div>
-  <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>good</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--closer)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--closer)" stroke-width="2.2"/></svg><span>= the direction we want</span><span>· badge at the right = how it is moving now</span></div>
+  <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>better</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--muted)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--muted)" stroke-width="2.2"/></svg><span>= the direction we want, not how it is going</span><span>· coloured badge at the right = how it is moving now</span><span>· thick tick on a bar or ring = the goal</span></div>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
@@ -144,6 +146,8 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function sv(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
   function fmt(v){if(v==null)return '–';return (Math.round(v*10)/10).toString();}
   function head(v){if(v==null)return '–';return v>=100?Math.round(v).toString():fmt(v);}
+  // One rule for every percent shown large (ring and row): whole number, halves round up (12.5 shows 13).
+  function pct(v){if(v==null)return '–';return String(Math.round(v));}
   function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
   // closer: green arrow rising. further: red arrow falling. flat: grey level bar.
@@ -161,9 +165,9 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     w.appendChild(s);return w;
   }
 
-  // Which way is good: a green arrow pointing the good way, with a word. Not the trend; the trend mark sits beside it.
+  // Which way is better: a grey arrow pointing the better way, with a word. Grey on purpose: green and red mean status only. Not the trend; the trend mark sits beside it.
   function goodArrow(want,size){var z=size||14;var v=sv('svg',{viewBox:'0 0 14 14',width:z,height:z,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',style:'flex:none;vertical-align:-2px;width:'+z+'px;height:'+z+'px;display:inline-block'});
-    v.appendChild(sv('path',{d:want==='up'?'M7 12V2M3 6l4-4 4 4':'M7 2v10M3 8l4 4 4-4',stroke:'var(--closer)','stroke-width':2.2}));return v;}
+    v.appendChild(sv('path',{d:want==='up'?'M7 12V2M3 6l4-4 4 4':'M7 2v10M3 8l4 4 4-4',stroke:'var(--muted)','stroke-width':2.2}));return v;}
   function goodChip(m,withTrend){var w=el('div',{class:'good',style:'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px;font-size:13px;color:var(--muted)'});
     var word=m.want==='up'?'Higher is better':'Lower is better';
     var g=el('span',{style:'display:inline-flex;align-items:center;gap:4px;white-space:nowrap',title:word});g.appendChild(goodArrow(m.want));g.appendChild(document.createTextNode(word));w.appendChild(g);
@@ -182,7 +186,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       arc(z,p,'var(--over)');                   // the value past the goal: overshoot
     }else{arc(0,p,'var(--data)');}
     s.appendChild(sv('line',{x1:52,y1:3,x2:52,y2:21,stroke:'var(--ink)','stroke-width':3.5,'stroke-linecap':'round',transform:'rotate('+ta.toFixed(1)+' 52 52)'}));
-    s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?Math.round(m.head)+'%':head(m.head))));
+    s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?pct(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},m.headLabel));
     box.appendChild(s);
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
@@ -269,12 +273,12 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     who.appendChild(el('span',{class:'short'},r.short));
     s.appendChild(who);
     var val=el('div',{class:'val'});
-    var big=el('div',{class:'big num'},(m&&m.unit==='%'?String(Math.round(r.head)):head(r.head)));
+    var big=el('div',{class:'big num'},(m&&m.unit==='%'?pct(m.head!=null?m.head:r.head):head(r.head)));
     big.appendChild(el('span',{class:'cap'},r.caption+' · '+r.headLabel));
     val.appendChild(big);val.appendChild(trendMark(r.trend,m?m.want:'down'));
     s.appendChild(val);
     var bl=el('div',{class:'barline'});
-    var wantRow=m?m.want:(r.want||(r.n===1?'up':null));if(wantRow){var ga=el('span',{role:'img','aria-label':wantRow==='up'?'Higher is better':'Lower is better',title:wantRow==='up'?'Higher is better':'Lower is better',style:'display:inline-flex;align-items:center;margin-right:2px'});ga.appendChild(el('span',{style:'font-size:11px;color:var(--muted);margin-right:2px'},'good'));ga.appendChild(goodArrow(wantRow,12));bl.appendChild(ga);}bl.appendChild(spark(m));
+    var wantRow=m?m.want:(r.want||(r.n===1?'up':null));if(wantRow){var ga=el('span',{role:'img','aria-label':wantRow==='up'?'Higher is better':'Lower is better',title:wantRow==='up'?'Higher is better':'Lower is better',style:'display:inline-flex;align-items:center;margin-right:2px'});ga.appendChild(el('span',{style:'font-size:11px;color:var(--muted);margin-right:2px'},'better'));ga.appendChild(goodArrow(wantRow,12));bl.appendChild(ga);}bl.appendChild(spark(m));
     var bar=el('div',{class:'bar'});var fill=el('i');var pr=r.progress;if(m&&m.worst!=null&&m.line!=null&&m.line!==m.worst&&r.head!=null){pr=(r.head-m.worst)/(m.line-m.worst);pr=Math.max(0,Math.min(1,pr));}fill.style.width=Math.round(pr*100)+'%';bar.appendChild(fill);bar.appendChild(el('b'));
     if(r.noBar){bar.className='bar nobar';}
     else{var e0=null,e1=null;if(m&&m.worst!=null&&m.line!=null){var u=m.unit==='%'?'%':(m.unit||'');e0='worst day '+fmt(m.worst)+u;e1=m.line===0&&m.lineText?'goal '+m.lineText:'goal '+(m.want==='down'&&m.line>0?'under ':'')+fmt(m.line)+u;}else if(r.n===1){e0='start 0';e1='goal 5 in a row';}
@@ -362,7 +366,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       rows.forEach(function(d){if(d.id===k||d.getAttribute('data-alt')===k){d.open=true;if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'});}});}
     window.addEventListener('hashchange',function(){go(true);});
     Array.prototype.forEach.call(document.querySelectorAll('a.gauge'),function(a){a.addEventListener('click',function(e){e.preventDefault();var k=a.getAttribute('href');if(location.hash===k)go(true);else location.hash=k;});});
-    // Each small chart in the opened rows says which way is good: 'good' + arrow + a short word, before its caption.
+    // Each small chart in the opened rows says which way is better: 'better' + grey arrow + a short word, before its caption.
     var GOOD=[['Studio, last 2 hours','down','less free time while changes wait'],['M5, last 2 hours','down','less free time while changes wait'],
       ['Minutes from each merge','down','shorter bars'],['Merges a day, and how many','up','more merges, less grey'],
       ['Passed changes sent back','down','fewer squares'],['Merges today:','down','fewer skips refused'],['Merges since ','up','more of the bar filled'],
@@ -371,7 +375,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       ['Updates since','up','more filled dots'],['Studio disk free','up','more free space'],['Changes waiting for a test turn','down','fewer waiting'],['Full runs on ','down','smaller failed part'],['An update is going round','up','more machines done'],['An update started going round','up','more machines done']];
     Array.prototype.forEach.call(document.querySelectorAll('main .more div, main .more p'),function(n){var f=n.firstChild;if(!f||f.nodeType!==3)return;var t=f.nodeValue;
       for(var i=0;i<GOOD.length;i++){if(t.indexOf(GOOD[i][0])===0){var c=el('span',{class:'goodtag',style:'display:inline-flex;align-items:center;gap:3px;margin-right:6px;padding:0 6px;border:1px solid var(--rule);border-radius:999px;font-size:11px;color:var(--muted);white-space:nowrap;vertical-align:1px'});
-        c.appendChild(document.createTextNode('good'));c.appendChild(goodArrow(GOOD[i][1],11));c.appendChild(document.createTextNode(GOOD[i][2]));n.insertBefore(c,f);break;}}});
+        c.appendChild(document.createTextNode('better'));c.appendChild(goodArrow(GOOD[i][1],11));c.appendChild(document.createTextNode(GOOD[i][2]));n.insertBefore(c,f);break;}}});
     go(true);
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});

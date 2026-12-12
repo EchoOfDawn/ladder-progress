@@ -1,5 +1,5 @@
 {
- "updated": "12 Dec, 09:09 PT",
+ "updated": "12 Dec, 09:10 PT",
  "today": "2026-12-12",
  "runLen": {
   "runs": 14,
@@ -245,7 +245,7 @@
    "atRisk": false,
    "fableFull": true,
    "resets": "Sat 12:59",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 1",
@@ -275,7 +275,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 2",
@@ -310,7 +310,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 15:59",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 7",
@@ -321,11 +321,11 @@
    "hours": 118.8,
    "setBacks": null,
    "weekGonePct": 29,
-   "projectedUsed": 62,
+   "projectedUsed": 61,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 4",
@@ -340,7 +340,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 8",
@@ -355,7 +355,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 10:59",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Codex 1",
@@ -378,14 +378,14 @@
    "used": 15,
    "unused": 85,
    "fableUsed": null,
-   "hours": 154.9,
+   "hours": 154.8,
    "setBacks": null,
    "weekGonePct": 8,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Codex 3",
@@ -400,7 +400,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Codex 4",
@@ -415,7 +415,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Codex 5",
@@ -430,7 +430,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 3
+   "readAgoMin": 4
   },
   {
    "label": "Claude 5",
@@ -445,7 +445,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 07:59",
-   "readAgoMin": 3
+   "readAgoMin": 4
   }
  ],
  "accountsExpired": [
@@ -553,7 +553,7 @@
    "expiredSoFar": 3,
    "resetsSoFar": 1,
    "knownSoFar": 1,
-   "projected": 229,
+   "projected": 230,
    "called": 7,
    "tooEarly": 1,
    "extraSoFar": 8,
@@ -577,7 +577,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "09:09"
+  "at": "09:10"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1133,7 +1133,7 @@
   }
  ],
  "quota": {
-  "at": "09:09",
+  "at": "09:10",
   "accounts": 14,
   "under25": 9,
   "over80": 2
@@ -1457,9 +1457,9 @@
   },
   {
    "machine": "M5",
-   "change": 99,
+   "change": 100,
    "main": 0,
-   "free": 21
+   "free": 20
   }
  ],
  "notes": [
@@ -1471,7 +1471,7 @@
    "lines": [
     {
      "at": "09:08",
-     "text": "At 08:44, while the first group of changes was being put together, a new limit showed up: one function in the server's code is so large that the compiler's checker refuses it after about one more addition. The main line still builds. A change that moves part of that function out is first in line for its quick check; the others that add to it are lined up behind it. The second test machine was idle from 08:52 to 09:08 while the group was being formed; one ready change then went to it alone, and a rule was added that this machine never waits for a group."
+     "text": "At 08:44, while the first group of changes was being put together, a new limit showed up: one function in the server's code is so large that the compiler's checker refuses it after about one more addition. The main line still builds. A change that moves part of that function out is first in line for its quick check; others that add to it follow it. The second test machine sat idle from 08:52 to 09:08 while the group was formed. One ready change went to it alone, under a new rule: this machine never waits for a group."
     },
     {
      "at": "08:36",

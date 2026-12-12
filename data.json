@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 16:24 PT",
+ "updated": "11 Dec, 17:14 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -7,14 +7,14 @@
   "lastChecked": "11 Dec 16:16",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 16:16",
-  "hoursSinceGreen": 0.1
+  "hoursSinceGreen": 1.0
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
   "merges": 15,
-  "skipped": 11,
-  "notSkipped": 4,
+  "skipped": 12,
+  "notSkipped": 3,
   "fullChecks": 12,
   "periodic": {
    "today": 3,
@@ -22,31 +22,125 @@
   }
  },
  "memory": {
-  "count": 26,
-  "minutes": 382,
-  "openMinutes": 20,
-  "openSince": "16:04",
+  "count": 28,
+  "minutes": 400,
+  "openMinutes": 2,
+  "openSince": "17:12",
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
-    "count": 25,
-    "minutes": 182
+    "count": 27,
+    "minutes": 185
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 22,
+  "passed": 25,
   "twice": 4,
   "extraRuns": 6
  },
  "helpers": {
   "unknown": true,
-  "said": "By their own reports on the afternoon of 11 Dec: after a staffing order at 16:11, three builders reported 4, 2 and 2 helpers at work. By 16:18 two of them reported none again (their helpers had finished short read-only tasks in about four minutes), and one of those started 1 more at 16:19. From 17:15 every builder with ladder work reports its count every two hours, and a count of none must come with a reason. Not checked against the machines."
+  "said": "By their own reports on the afternoon of 11 Dec: after a staffing order at 16:11, three builders reported 4, 2 and 2 helpers at work. By 16:18 two of them reported none again (their helpers had finished short read-only tasks in a few minutes), and one of those started 1 more at 16:19. The same builder reported 6 at 16:29 and none at 16:32, each helper having finished in one to two minutes. Another builder reported 2 at 16:52. From 17:15 every builder with ladder work reports its count every two hours, and a count of none must come with a reason. Not checked against the machines."
+ },
+ "helperReports": {
+  "day": "11 Dec",
+  "rows": [
+   {
+    "at": "07:10",
+    "n": 0
+   },
+   {
+    "at": "07:11",
+    "n": 0
+   },
+   {
+    "at": "07:11",
+    "n": 0
+   },
+   {
+    "at": "07:11",
+    "n": 0
+   },
+   {
+    "at": "07:25",
+    "n": 4
+   },
+   {
+    "at": "07:34",
+    "n": 0
+   },
+   {
+    "at": "07:35",
+    "n": 0
+   },
+   {
+    "at": "07:55",
+    "n": 0
+   },
+   {
+    "at": "08:20",
+    "n": 1
+   },
+   {
+    "at": "08:41",
+    "n": 1
+   },
+   {
+    "at": "08:47",
+    "n": 0
+   },
+   {
+    "at": "08:51",
+    "n": 0
+   },
+   {
+    "at": "09:52",
+    "n": 0
+   },
+   {
+    "at": "16:11",
+    "n": 4
+   },
+   {
+    "at": "16:12",
+    "n": 2
+   },
+   {
+    "at": "16:12",
+    "n": 2
+   },
+   {
+    "at": "16:17",
+    "n": 0
+   },
+   {
+    "at": "16:18",
+    "n": 0
+   },
+   {
+    "at": "16:19",
+    "n": 1
+   },
+   {
+    "at": "16:29",
+    "n": 6
+   },
+   {
+    "at": "16:32",
+    "n": 0
+   },
+   {
+    "at": "16:52",
+    "n": 2
+   }
+  ]
  },
  "landed": [
   {
+   "iso": "2026-12-08",
    "day": "8 Dec",
    "partial": false,
    "minutes": 1159,
@@ -88,13 +182,19 @@
      "minutes": 41
     },
     {
+     "k": "errored",
+     "pct": 8,
+     "minutes": 90
+    },
+    {
      "k": "failed",
-     "pct": 32,
-     "minutes": 367
+     "pct": 24,
+     "minutes": 277
     }
    ]
   },
   {
+   "iso": "2026-12-09",
    "day": "9 Dec",
    "partial": false,
    "minutes": 2465,
@@ -136,13 +236,19 @@
      "minutes": 11
     },
     {
+     "k": "errored",
+     "pct": 2,
+     "minutes": 43
+    },
+    {
      "k": "failed",
-     "pct": 21,
-     "minutes": 514
+     "pct": 19,
+     "minutes": 471
     }
    ]
   },
   {
+   "iso": "2026-12-10",
    "day": "10 Dec",
    "partial": false,
    "minutes": 2339,
@@ -184,22 +290,28 @@
      "minutes": 117
     },
     {
+     "k": "errored",
+     "pct": 4,
+     "minutes": 85
+    },
+    {
      "k": "failed",
-     "pct": 11,
-     "minutes": 246
+     "pct": 7,
+     "minutes": 162
     }
    ]
   },
   {
+   "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1403,
-   "pct": 50,
+   "minutes": 1499,
+   "pct": 49,
    "parts": [
     {
      "k": "landed",
-     "pct": 50,
-     "minutes": 697
+     "pct": 49,
+     "minutes": 730
     },
     {
      "k": "main",
@@ -208,13 +320,13 @@
     },
     {
      "k": "recheck",
-     "pct": 24,
+     "pct": 22,
      "minutes": 332
     },
     {
      "k": "moved",
-     "pct": 12,
-     "minutes": 162
+     "pct": 15,
+     "minutes": 226
     },
     {
      "k": "again",
@@ -232,6 +344,11 @@
      "minutes": 42
     },
     {
+     "k": "errored",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
      "k": "failed",
      "pct": 2,
      "minutes": 32
@@ -240,7 +357,7 @@
   }
  ],
  "quota": {
-  "at": "16:24",
+  "at": "17:14",
   "accounts": 14,
   "under25": 11,
   "over80": 3
@@ -300,9 +417,9 @@
   "target": 3
  },
  "retried": {
-  "today": 22,
+  "today": 25,
   "todayRetried": 4,
-  "all": 95,
+  "all": 98,
   "allRetried": 11,
   "since": "9 Dec",
   "main": {
@@ -349,7 +466,7 @@
   }
  ],
  "disk": {
-  "studioGb": 115.0,
+  "studioGb": 115.6,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -448,7 +565,7 @@
   "goal": 106
  },
  "sendbacks": {
-  "today": 8,
+  "today": 10,
   "rows": [
    {
     "at": "07:10",
@@ -489,9 +606,19 @@
     "at": "15:52",
     "kind": "service",
     "extraMin": null
+   },
+   {
+    "at": "16:49",
+    "kind": "service",
+    "extraMin": null
+   },
+   {
+    "at": "17:04",
+    "kind": "service",
+    "extraMin": null
    }
   ],
-  "ever": 11
+  "ever": 13
  },
  "m5delays": {
   "delayed": 4,
@@ -517,13 +644,13 @@
     "min": 2.4
    }
   ],
-  "skips": 69,
-  "busySkips": 55,
+  "skips": 72,
+  "busySkips": 58,
   "open": null
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 23,
+  "runs": 26,
   "failed": 1,
   "errored": 1
  },
@@ -585,22 +712,22 @@
   },
   {
    "label": "16",
-   "merges": 0,
+   "merges": 1,
    "partial": true
   }
  ],
  "busy": [
   {
    "machine": "Studio",
-   "change": 46,
-   "main": 63,
-   "free": 11
+   "change": 88,
+   "main": 32,
+   "free": 0
   },
   {
    "machine": "M5",
-   "change": 91,
+   "change": 113,
    "main": 0,
-   "free": 29
+   "free": 7
   }
  ],
  "notes": [
@@ -841,6 +968,24 @@
   },
   {
    "n": null,
+   "slug": "test-time",
+   "short": "Useful test time",
+   "name": "Whole pipeline: test time that led to a merge",
+   "finish": "85% of test time leads to a merge",
+   "trend": "flat",
+   "show": "landed_pct",
+   "measures": [
+    "landed_pct"
+   ],
+   "head": 49,
+   "headLabel": "today",
+   "caption": "% reached merge",
+   "progress": 0.357,
+   "chip": null,
+   "chipFor": null
+  },
+  {
+   "n": null,
    "slug": "runs-failing",
    "short": "Runs failing",
    "name": "Whole pipeline: full runs that fail",
@@ -850,7 +995,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 8.7,
+   "head": 7.7,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -869,12 +1014,48 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.9,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
    "chip": null,
    "chipFor": null
+  },
+  {
+   "n": null,
+   "slug": "false-blockers",
+   "short": "False blockers",
+   "name": "Whole pipeline: stops we put in our own way",
+   "finish": "not set yet",
+   "trend": "flat",
+   "show": null,
+   "measures": [],
+   "head": 6,
+   "headLabel": "since 11 Dec",
+   "caption": "found",
+   "progress": 0,
+   "chip": null,
+   "chipFor": null,
+   "reading": "6 false blockers found so far, all in one episode on 11 Dec: a machine dropped off our private network, the owner approved the fix, and the agents still did not finish it; the owner did it himself from his phone",
+   "projection": "What it cost: that machine was off the network for 5 hours 9 minutes, the owner was asked to act 3 times (about 20 minutes of the owner's attention), and the coordinator was drawn away for about two hours while the test line had three faults of its own. The count will rise as the sweep finds more; the aim is fewer new ones each week",
+   "source": "the failure record",
+   "want": "down",
+   "noBar": true,
+   "who": [
+    [
+     "An agent wrote the rule, or chose to stop",
+     3
+    ],
+    [
+     "A tool an agent left unfinished",
+     1
+    ],
+    [
+     "Nobody had set it up or was watching",
+     2
+    ]
+   ],
+   "yardstick": "What counts: any stop on machines and accounts we are trusted to run, unless it was about spending money, a website's own human check, or somebody else's machine or account. Each one is recorded with who put it there and what it cost; this page shows the totals. A first sweep of this week's stops is due Sat 12 Dec at 10:00"
   }
  ],
  "rungs": [
@@ -907,10 +1088,10 @@
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 84,
+   "head": 85,
    "headLabel": "so far today",
    "caption": "stalls",
-   "progress": 0.654,
+   "progress": 0.65,
    "chip": null,
    "chipFor": null,
    "slug": "stalls"
@@ -925,7 +1106,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 8.7,
+   "head": 7.7,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -962,7 +1143,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 36.9,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -1007,7 +1188,7 @@
    },
    "worst": 5,
    "lastFull": 33,
-   "today": 20,
+   "today": 21,
    "progress": 0.277,
    "head": 33,
    "headLabel": "yesterday",
@@ -1066,7 +1247,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 20,
+     "value": 21,
      "complete": false
     }
    ]
@@ -1084,9 +1265,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 8.7,
+   "today": 7.7,
    "progress": 0.96,
-   "head": 8.7,
+   "head": 7.7,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -1143,7 +1324,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 8.7,
+     "value": 7.7,
      "complete": false
     }
    ],
@@ -1225,9 +1406,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 36.9,
+   "today": 36.0,
    "progress": 0.065,
-   "head": 36.9,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1284,7 +1465,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 36.9,
+     "value": 36.0,
      "complete": false
     }
    ]
@@ -1379,9 +1560,9 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 84,
-   "progress": 0.654,
-   "head": 84,
+   "today": 85,
+   "progress": 0.65,
+   "head": 85,
    "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
@@ -1438,7 +1619,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 84,
+     "value": 85,
      "complete": false
     }
    ]
@@ -1734,6 +1915,49 @@
     {
      "day": "2026-12-11",
      "value": 4,
+     "complete": false
+    }
+   ]
+  },
+  "landed_pct": {
+   "id": "landed_pct",
+   "title": "Test time that led to a merge",
+   "unit": "%",
+   "line": 85,
+   "want": "up",
+   "lineText": "85% (draft)",
+   "trend": "flat",
+   "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
+   "summary": "Flat: today so far 49%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
+   "chip": null,
+   "proj": null,
+   "worst": 29,
+   "lastFull": 47,
+   "today": 49,
+   "progress": 0.357,
+   "head": 49,
+   "headLabel": "today",
+   "caption": "% reached merge",
+   "source": "the test line record",
+   "points": [
+    {
+     "day": "2026-12-08",
+     "value": 29,
+     "complete": true
+    },
+    {
+     "day": "2026-12-09",
+     "value": 48,
+     "complete": true
+    },
+    {
+     "day": "2026-12-10",
+     "value": 47,
+     "complete": true
+    },
+    {
+     "day": "2026-12-11",
+     "value": 49,
      "complete": false
     }
    ]

@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 23:33 PT",
+ "updated": "11 Dec, 23:38 PT",
  "today": "2026-12-11",
  "runLen": {
   "runs": 39,
@@ -37,6 +37,14 @@
    "longest": 131
   }
  ],
+ "goWait": {
+  "rows": 6,
+  "unreadable": 0,
+  "installWaits": [],
+  "days": [
+   "2026-12-11"
+  ]
+ },
  "m5Drift": [
   {
    "day": "2026-12-09",
@@ -61,12 +69,16 @@
   {
    "label": "Claude 5",
    "kind": "Claude",
-   "used": 10,
-   "unused": 90,
-   "fableUsed": 10,
+   "used": 16,
+   "unused": 84,
+   "fableUsed": 21,
    "hours": 8.4,
+   "weekGonePct": 95,
+   "projectedUsed": 17,
+   "atRisk": true,
+   "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 6",
@@ -75,8 +87,12 @@
    "unused": 17,
    "fableUsed": 100,
    "hours": 13.4,
+   "weekGonePct": 92,
+   "projectedUsed": 90,
+   "atRisk": false,
+   "fableFull": true,
    "resets": "Sat 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 1",
@@ -85,8 +101,12 @@
    "unused": 82,
    "fableUsed": 24,
    "hours": 27.4,
+   "weekGonePct": 84,
+   "projectedUsed": 22,
+   "atRisk": true,
+   "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 3",
@@ -95,8 +115,12 @@
    "unused": 84,
    "fableUsed": 2,
    "hours": 90.4,
-   "resets": "Tue 17:59",
-   "readAgoMin": 2
+   "weekGonePct": 46,
+   "projectedUsed": 35,
+   "atRisk": true,
+   "fableFull": false,
+   "resets": "Tue 18:00",
+   "readAgoMin": 1
   },
   {
    "label": "Claude 2",
@@ -105,8 +129,12 @@
    "unused": 10,
    "fableUsed": 7,
    "hours": 102.4,
+   "weekGonePct": 39,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Wed 05:59",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 9",
@@ -115,8 +143,12 @@
    "unused": 93,
    "fableUsed": 0,
    "hours": 112.4,
+   "weekGonePct": 33,
+   "projectedUsed": 21,
+   "atRisk": true,
+   "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 7",
@@ -125,18 +157,26 @@
    "unused": 82,
    "fableUsed": 0,
    "hours": 128.4,
+   "weekGonePct": 24,
+   "projectedUsed": 76,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Thu 07:59",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 4",
    "kind": "Claude",
-   "used": 11,
-   "unused": 89,
+   "used": 12,
+   "unused": 88,
    "fableUsed": 4,
    "hours": 133.4,
+   "weekGonePct": 21,
+   "projectedUsed": 58,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Thu 12:59",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Claude 8",
@@ -145,8 +185,12 @@
    "unused": 75,
    "fableUsed": 5,
    "hours": 155.4,
-   "resets": "Fri 10:59",
-   "readAgoMin": 2
+   "weekGonePct": 8,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 11:00",
+   "readAgoMin": 1
   },
   {
    "label": "Codex 1",
@@ -154,9 +198,13 @@
    "used": 0,
    "unused": 100,
    "fableUsed": null,
-   "hours": 164.5,
+   "hours": 164.4,
+   "weekGonePct": 2,
+   "projectedUsed": 0,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Codex 2",
@@ -164,9 +212,13 @@
    "used": 7,
    "unused": 93,
    "fableUsed": null,
-   "hours": 164.5,
+   "hours": 164.4,
+   "weekGonePct": 2,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Codex 3",
@@ -174,19 +226,27 @@
    "used": 0,
    "unused": 100,
    "fableUsed": null,
-   "hours": 164.5,
+   "hours": 164.4,
+   "weekGonePct": 2,
+   "projectedUsed": 0,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Codex 4",
    "kind": "Codex",
-   "used": 0,
-   "unused": 100,
+   "used": 1,
+   "unused": 99,
    "fableUsed": null,
-   "hours": 164.5,
+   "hours": 164.4,
+   "weekGonePct": 2,
+   "projectedUsed": 47,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 2
+   "readAgoMin": 1
   },
   {
    "label": "Codex 5",
@@ -194,9 +254,13 @@
    "used": 0,
    "unused": 100,
    "fableUsed": null,
-   "hours": 164.5,
+   "hours": 164.4,
+   "weekGonePct": 2,
+   "projectedUsed": 0,
+   "atRisk": false,
+   "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 2
+   "readAgoMin": 1
   }
  ],
  "accountsExpired": [],
@@ -218,7 +282,7 @@
   "lastChecked": "11 Dec 23:09",
   "lastOutcome": "did not pass",
   "lastGreen": "11 Dec 20:07",
-  "hoursSinceGreen": 3.4
+  "hoursSinceGreen": 3.5
  },
  "credits": {
   "since": "04:18",
@@ -234,8 +298,8 @@
  },
  "memory": {
   "count": 37,
-  "minutes": 443,
-  "openMinutes": 55,
+  "minutes": 449,
+  "openMinutes": 61,
   "openSince": "22:38",
   "machine": "Studio",
   "others": [
@@ -586,7 +650,7 @@
   }
  ],
  "quota": {
-  "at": "23:33",
+  "at": "23:38",
   "accounts": 14,
   "under25": 11,
   "over80": 2
@@ -711,7 +775,7 @@
   }
  ],
  "disk": {
-  "studioGb": 175.9,
+  "studioGb": 172.1,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -999,15 +1063,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 62,
-   "main": 48,
+   "change": 56,
+   "main": 54,
    "free": 10
   },
   {
    "machine": "M5",
-   "change": 107,
+   "change": 112,
    "main": 0,
-   "free": 13
+   "free": 8
   }
  ],
  "notes": [
@@ -1350,13 +1414,13 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 1,
-   "headLabel": "next 24 hours",
-   "caption": "accounts expiring half unused",
+   "head": 4,
+   "headLabel": "of 14",
+   "caption": "at risk",
    "progress": 0,
    "chip": null,
    "chipFor": null,
-   "reading": "1 of 14 accounts end their week within 24 hours with over half of it unused. Next to reset: Claude 5, Sat 08:00, 90% unused",
+   "reading": "4 of 14 accounts are on pace to end their week more than half unused; 1 of them reset within 24 hours. Next to reset: Claude 5, Sat 08:00, 84% unused",
    "projection": "Unused account time cannot be carried over: what is not used by the reset is gone",
    "source": "the account pool",
    "want": "down",

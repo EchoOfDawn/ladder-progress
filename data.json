@@ -1,13 +1,33 @@
 {
- "updated": "11 Dec, 20:21 PT",
+ "updated": "11 Dec, 20:58 PT",
  "today": "2026-12-11",
+ "runLen": {
+  "runs": 29,
+  "median": 33.0,
+  "p90": 37.8,
+  "longest": 41.6,
+  "goal": 10,
+  "ceiling": 87
+ },
+ "passMerge": {
+  "merged": 20,
+  "atOnce": 16,
+  "waited": 4,
+  "longest": 259,
+  "waits": [
+   33,
+   34,
+   141,
+   259
+  ]
+ },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
  "mainLine": {
   "lastChecked": "11 Dec 20:07",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 20:07",
-  "hoursSinceGreen": 0.2
+  "hoursSinceGreen": 0.8
  },
  "credits": {
   "since": "04:18",
@@ -22,28 +42,28 @@
   }
  },
  "memory": {
-  "count": 33,
-  "minutes": 278,
-  "openMinutes": 7,
-  "openSince": "20:14",
+  "count": 34,
+  "minutes": 310,
+  "openMinutes": 10,
+  "openSince": "20:47",
   "machine": "Studio",
   "others": [
    {
     "machine": "M5",
-    "count": 34,
-    "minutes": 494
+    "count": 36,
+    "minutes": 508
    }
   ],
   "blocking": false
  },
  "reruns": {
-  "passed": 27,
+  "passed": 28,
   "twice": 6,
   "extraRuns": 10
  },
  "helpers": {
   "unknown": true,
-  "said": "By their own reports on the afternoon of 11 Dec: after a staffing order at 16:11, three builders reported 4, 2 and 2 helpers at work. By 16:18 two of them reported none again (their helpers had finished short read-only tasks in a few minutes), and one of those started 1 more at 16:19. The same builder reported 6 at 16:29 and none at 16:32, each helper having finished in one to two minutes. Another builder reported 2 at 16:52. From 17:15 every builder with ladder work reports its count every two hours, and a count of none must come with a reason. Not checked against the machines."
+  "said": "By their own reports on the afternoon of 11 Dec: after a staffing order at 16:11, three builders reported 4, 2 and 2 helpers at work. By 16:18 two of them reported none again (their helpers had finished short read-only tasks in a few minutes), and one of those started 1 more at 16:19. The same builder reported 6 at 16:29 and none at 16:32, each helper having finished in one to two minutes. Another builder reported 2 at 16:52. From 17:15 every builder with ladder work reports its count every two hours, saying how many it started since its last report (from 20:49 on 11 Dec a count of none no longer needs a reason). Not checked against the machines."
  },
  "helperReports": {
   "day": "11 Dec",
@@ -317,12 +337,12 @@
    "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1833,
-   "pct": 47,
+   "minutes": 1872,
+   "pct": 46,
    "parts": [
     {
      "k": "landed",
-     "pct": 47,
+     "pct": 46,
      "minutes": 861
     },
     {
@@ -337,8 +357,8 @@
     },
     {
      "k": "moved",
-     "pct": 16,
-     "minutes": 292
+     "pct": 18,
+     "minutes": 329
     },
     {
      "k": "again",
@@ -353,7 +373,7 @@
     {
      "k": "cut",
      "pct": 2,
-     "minutes": 42
+     "minutes": 45
     },
     {
      "k": "errored",
@@ -369,9 +389,9 @@
   }
  ],
  "quota": {
-  "at": "20:21",
+  "at": "20:58",
   "accounts": 14,
-  "under25": 11,
+  "under25": 10,
   "over80": 3
  },
  "queue": null,
@@ -429,9 +449,9 @@
   "target": 3
  },
  "retried": {
-  "today": 28,
+  "today": 29,
   "todayRetried": 5,
-  "all": 101,
+  "all": 102,
   "allRetried": 12,
   "since": "9 Dec",
   "main": {
@@ -494,7 +514,7 @@
   }
  ],
  "disk": {
-  "studioGb": 105.4,
+  "studioGb": 103.6,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -593,7 +613,7 @@
   "goal": 106
  },
  "sendbacks": {
-  "today": 13,
+  "today": 14,
   "rows": [
    {
     "at": "07:10",
@@ -659,9 +679,14 @@
     "at": "18:16",
     "kind": "chosen",
     "extraMin": 62
+   },
+   {
+    "at": "20:43",
+    "kind": "service",
+    "extraMin": null
    }
   ],
-  "ever": 16
+  "ever": 17
  },
  "m5delays": {
   "delayed": 4,
@@ -687,13 +712,13 @@
     "min": 2.4
    }
   ],
-  "skips": 85,
-  "busySkips": 71,
+  "skips": 88,
+  "busySkips": 74,
   "open": null
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 32,
+  "runs": 33,
   "failed": 4,
   "errored": 1
  },
@@ -762,9 +787,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 46,
-   "main": 68,
-   "free": 6
+   "change": 71,
+   "main": 44,
+   "free": 5
   },
   {
    "machine": "M5",
@@ -1010,8 +1035,8 @@
    "headLabel": "yesterday",
    "caption": "merges",
    "progress": 0.277,
-   "chip": "5 Jan",
-   "chipFor": "the first day at the line"
+   "chip": null,
+   "chipFor": null
   },
   {
    "n": null,
@@ -1024,10 +1049,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 47,
+   "head": 46,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.321,
+   "progress": 0.304,
    "chip": null,
    "chipFor": null
   },
@@ -1042,7 +1067,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1061,7 +1086,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 35.7,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -1135,10 +1160,10 @@
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 92,
+   "head": 93,
    "headLabel": "so far today",
    "caption": "stalls",
-   "progress": 0.621,
+   "progress": 0.617,
    "chip": null,
    "chipFor": null,
    "slug": "stalls"
@@ -1153,7 +1178,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1190,7 +1215,7 @@
     "run_min_studio",
     "run_min_m5"
    ],
-   "head": 35.7,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "progress": 0.065,
@@ -1208,10 +1233,10 @@
    "measures": [
     "ladder_refused"
    ],
-   "head": 5,
+   "head": 6,
    "headLabel": "so far today",
    "caption": "refused",
-   "progress": 0.902,
+   "progress": 0.882,
    "chip": null,
    "chipFor": null,
    "slug": "coordination"
@@ -1226,13 +1251,9 @@
    "want": "up",
    "lineText": "106 a day",
    "trend": "closer",
-   "projection": "Crosses the line about 5 Jan at this pace (straight line through 7 days, a rough guide)",
-   "chip": "5 Jan",
-   "proj": {
-    "fromDay": "2026-12-10",
-    "fromValue": 26.25,
-    "days": 25.09
-   },
+   "projection": "No date shown: at today's test length the two test machines can finish fewer than 90 single changes a day even if no run failed or had to be repeated (the figure is on the run-length bar), so 106 needs shorter runs, grouped changes or more machines, not more of the same",
+   "chip": null,
+   "proj": null,
    "worst": 5,
    "lastFull": 33,
    "today": 25,
@@ -1312,9 +1333,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 15.6,
+   "today": 15.2,
    "progress": 0.96,
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -1371,7 +1392,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 15.6,
+     "value": 15.2,
      "complete": false
     }
    ],
@@ -1453,9 +1474,9 @@
    "proj": null,
    "worst": 53.0,
    "lastFull": 50.2,
-   "today": 35.7,
+   "today": 36.0,
    "progress": 0.065,
-   "head": 35.7,
+   "head": 36.0,
    "headLabel": "today",
    "caption": "min",
    "source": "the test run journal",
@@ -1512,7 +1533,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 35.7,
+     "value": 36.0,
      "complete": false
     }
    ]
@@ -1607,9 +1628,9 @@
    "proj": null,
    "worst": 243,
    "lastFull": 17,
-   "today": 92,
-   "progress": 0.621,
-   "head": 92,
+   "today": 93,
+   "progress": 0.617,
+   "head": 93,
    "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
@@ -1666,7 +1687,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 92,
+     "value": 93,
      "complete": false
     }
    ]
@@ -1902,9 +1923,9 @@
    "proj": null,
    "worst": 51,
    "lastFull": 4,
-   "today": 5,
-   "progress": 0.902,
-   "head": 5,
+   "today": 6,
+   "progress": 0.882,
+   "head": 6,
    "headLabel": "so far today",
    "caption": "refused",
    "source": "the message log",
@@ -1961,7 +1982,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 5,
+     "value": 6,
      "complete": false
     }
    ]
@@ -1975,14 +1996,14 @@
    "lineText": "85% (draft)",
    "trend": "flat",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Flat: today so far 47%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
+   "summary": "Flat: today so far 46%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 29,
    "lastFull": 47,
-   "today": 47,
-   "progress": 0.321,
-   "head": 47,
+   "today": 46,
+   "progress": 0.304,
+   "head": 46,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
@@ -2004,7 +2025,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 47,
+     "value": 46,
      "complete": false
     }
    ]

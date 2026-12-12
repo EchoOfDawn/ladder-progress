@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 21:43 PT",
+ "updated": "11 Dec, 21:55 PT",
  "today": "2026-12-11",
  "runLen": {
   "runs": 37,
@@ -27,7 +27,7 @@
   "lastChecked": "11 Dec 20:07",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 20:07",
-  "hoursSinceGreen": 1.6
+  "hoursSinceGreen": 1.8
  },
  "credits": {
   "since": "04:18",
@@ -43,18 +43,24 @@
  },
  "memory": {
   "count": 35,
-  "minutes": 342,
-  "openMinutes": 15,
+  "minutes": 354,
+  "openMinutes": 27,
   "openSince": "21:28",
   "machine": "Studio",
   "others": [
    {
     "machine": "M5",
-    "count": 37,
-    "minutes": 523
+    "count": 39,
+    "minutes": 526
    }
   ],
-  "blocking": false
+  "blocking": false,
+  "secondSplit": {
+   "pauses": 39,
+   "minutes": 526,
+   "duringRun": 510,
+   "free": 16
+  }
  },
  "reruns": {
   "passed": 29,
@@ -337,7 +343,7 @@
    "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1937,
+   "minutes": 1949,
    "pct": 46,
    "parts": [
     {
@@ -372,8 +378,8 @@
     },
     {
      "k": "cut",
-     "pct": 2,
-     "minutes": 45
+     "pct": 3,
+     "minutes": 57
     },
     {
      "k": "errored",
@@ -389,7 +395,7 @@
   }
  ],
  "quota": {
-  "at": "21:43",
+  "at": "21:55",
   "accounts": 14,
   "under25": 10,
   "over80": 3
@@ -514,7 +520,7 @@
   }
  ],
  "disk": {
-  "studioGb": 99.4,
+  "studioGb": 98.9,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -712,8 +718,8 @@
     "min": 2.4
    }
   ],
-  "skips": 90,
-  "busySkips": 74,
+  "skips": 93,
+  "busySkips": 77,
   "open": null
  },
  "runSplit": {
@@ -787,9 +793,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 85,
-   "main": 24,
-   "free": 11
+   "change": 97,
+   "main": 11,
+   "free": 12
   },
   {
    "machine": "M5",
@@ -1699,16 +1705,16 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "flat",
+   "trend": "further",
    "projection": "No day with none yet, so no date; the earliest possible is 18 Dec",
    "chip": null,
    "proj": null,
    "worst": 60,
    "lastFull": 1,
-   "today": 0,
-   "progress": 0.983,
-   "head": 1,
-   "headLabel": "yesterday",
+   "today": 4,
+   "progress": 0.933,
+   "head": 4,
+   "headLabel": "so far today",
    "caption": "stalls",
    "source": "the stall records",
    "points": [
@@ -1764,7 +1770,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 0,
+     "value": 4,
      "complete": false
     }
    ],

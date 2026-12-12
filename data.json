@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec, 19:05 PT",
+ "updated": "11 Dec, 19:43 PT",
  "today": "2026-12-11",
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -7,7 +7,7 @@
   "lastChecked": "11 Dec 18:45",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 18:45",
-  "hoursSinceGreen": 0.3
+  "hoursSinceGreen": 1.0
  },
  "credits": {
   "since": "04:18",
@@ -23,15 +23,15 @@
  },
  "memory": {
   "count": 32,
-  "minutes": 464,
-  "openMinutes": 12,
-  "openSince": "18:53",
+  "minutes": 470,
+  "openMinutes": null,
+  "openSince": null,
   "machine": "M5",
   "others": [
    {
     "machine": "Studio",
     "count": 30,
-    "minutes": 255
+    "minutes": 269
    }
   ],
   "blocking": false
@@ -317,12 +317,12 @@
    "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1694,
-   "pct": 49,
+   "minutes": 1750,
+   "pct": 47,
    "parts": [
     {
      "k": "landed",
-     "pct": 49,
+     "pct": 47,
      "minutes": 827
     },
     {
@@ -362,16 +362,16 @@
     },
     {
      "k": "failed",
-     "pct": 2,
-     "minutes": 32
+     "pct": 5,
+     "minutes": 88
     }
    ]
   }
  ],
  "quota": {
-  "at": "19:05",
-  "accounts": 14,
-  "under25": 11,
+  "at": "19:43",
+  "accounts": 13,
+  "under25": 10,
   "over80": 3
  },
  "queue": null,
@@ -478,7 +478,7 @@
   }
  ],
  "disk": {
-  "studioGb": 107.8,
+  "studioGb": 106.4,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -637,12 +637,12 @@
    {
     "at": "17:55",
     "kind": "service",
-    "extraMin": null
+    "extraMin": 83
    },
    {
     "at": "18:16",
     "kind": "chosen",
-    "extraMin": null
+    "extraMin": 62
    }
   ],
   "ever": 16
@@ -677,8 +677,8 @@
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 28,
-  "failed": 1,
+  "runs": 30,
+  "failed": 3,
   "errored": 1
  },
  "pace": [
@@ -746,15 +746,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 69,
-   "main": 31,
-   "free": 20
+   "change": 44,
+   "main": 51,
+   "free": 25
   },
   {
    "machine": "M5",
-   "change": 114,
+   "change": 86,
    "main": 0,
-   "free": 6
+   "free": 34
   }
  ],
  "notes": [
@@ -1004,10 +1004,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 49,
+   "head": 47,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.357,
+   "progress": 0.321,
    "chip": null,
    "chipFor": null
   },
@@ -1022,7 +1022,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 7.1,
+   "head": 13.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1133,7 +1133,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 7.1,
+   "head": 13.3,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1292,9 +1292,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 7.1,
+   "today": 13.3,
    "progress": 0.96,
-   "head": 7.1,
+   "head": 13.3,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -1351,7 +1351,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 7.1,
+     "value": 13.3,
      "complete": false
     }
    ],
@@ -1414,7 +1414,7 @@
      },
      {
       "day": "2026-12-11",
-      "value": 13,
+      "value": 14,
       "complete": false
      }
     ]
@@ -1955,14 +1955,14 @@
    "lineText": "85% (draft)",
    "trend": "flat",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Flat: today so far 49%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
+   "summary": "Flat: today so far 47%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 29,
    "lastFull": 47,
-   "today": 49,
-   "progress": 0.357,
-   "head": 49,
+   "today": 47,
+   "progress": 0.321,
+   "head": 47,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
@@ -1984,7 +1984,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 49,
+     "value": 47,
      "complete": false
     }
    ]

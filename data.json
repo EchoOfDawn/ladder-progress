@@ -1,10 +1,10 @@
 {
- "updated": "11 Dec, 21:13 PT",
+ "updated": "11 Dec, 21:43 PT",
  "today": "2026-12-11",
  "runLen": {
-  "runs": 30,
-  "median": 32.9,
-  "p90": 37.8,
+  "runs": 37,
+  "median": 33.1,
+  "p90": 37.7,
   "longest": 41.6,
   "goal": 10,
   "ceiling": 87
@@ -21,31 +21,20 @@
    259
   ]
  },
- "holds": [
-  {
-   "short": "M5 paused for memory since 21:10",
-   "rungs": [
-    5
-   ],
-   "since": "2026-12-11",
-   "auto": true,
-   "detail": "The M5 reported memory pressure at 21:10 and the test line stopped handing it new work. A run already on that machine continues, so the pause costs test time only if it outlasts that run. Read from the test line record at each rebuild.",
-   "releases": "The machine reports normal memory"
-  }
- ],
+ "holds": [],
  "holdsChecked": "11 Dec, 15:14",
  "mainLine": {
   "lastChecked": "11 Dec 20:07",
   "lastOutcome": "passed",
   "lastGreen": "11 Dec 20:07",
-  "hoursSinceGreen": 1.1
+  "hoursSinceGreen": 1.6
  },
  "credits": {
   "since": "04:18",
   "firstMerge": "04:15",
   "merges": 16,
-  "skipped": 14,
-  "notSkipped": 2,
+  "skipped": 15,
+  "notSkipped": 1,
   "fullChecks": 14,
   "periodic": {
    "today": 3,
@@ -53,19 +42,19 @@
   }
  },
  "memory": {
-  "count": 37,
-  "minutes": 512,
-  "openMinutes": 3,
-  "openSince": "21:10",
-  "machine": "M5",
+  "count": 35,
+  "minutes": 342,
+  "openMinutes": 15,
+  "openSince": "21:28",
+  "machine": "Studio",
   "others": [
    {
-    "machine": "Studio",
-    "count": 34,
-    "minutes": 326
+    "machine": "M5",
+    "count": 37,
+    "minutes": 523
    }
   ],
-  "blocking": true
+  "blocking": false
  },
  "reruns": {
   "passed": 29,
@@ -348,12 +337,12 @@
    "iso": "2026-12-11",
    "day": "11 Dec",
    "partial": true,
-   "minutes": 1906,
-   "pct": 47,
+   "minutes": 1937,
+   "pct": 46,
    "parts": [
     {
      "k": "landed",
-     "pct": 47,
+     "pct": 46,
      "minutes": 895
     },
     {
@@ -393,14 +382,14 @@
     },
     {
      "k": "failed",
-     "pct": 5,
-     "minutes": 93
+     "pct": 6,
+     "minutes": 124
     }
    ]
   }
  ],
  "quota": {
-  "at": "21:13",
+  "at": "21:43",
   "accounts": 14,
   "under25": 10,
   "over80": 3
@@ -525,7 +514,7 @@
   }
  ],
  "disk": {
-  "studioGb": 102.6,
+  "studioGb": 99.4,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -700,7 +689,7 @@
   "ever": 17
  },
  "m5delays": {
-  "delayed": 4,
+  "delayed": 5,
   "short": [
    {
     "at": "05:26",
@@ -723,14 +712,14 @@
     "min": 2.4
    }
   ],
-  "skips": 89,
+  "skips": 90,
   "busySkips": 74,
-  "open": "21:10"
+  "open": null
  },
  "runSplit": {
   "day": "11 Dec",
-  "runs": 34,
-  "failed": 4,
+  "runs": 35,
+  "failed": 5,
   "errored": 1
  },
  "pace": [
@@ -798,15 +787,15 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 71,
-   "main": 44,
-   "free": 5
+   "change": 85,
+   "main": 24,
+   "free": 11
   },
   {
    "machine": "M5",
-   "change": 79,
+   "change": 77,
    "main": 0,
-   "free": 41
+   "free": 43
   }
  ],
  "notes": [
@@ -1060,10 +1049,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 47,
+   "head": 46,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.321,
+   "progress": 0.304,
    "chip": null,
    "chipFor": null
   },
@@ -1078,7 +1067,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 14.7,
+   "head": 17.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1189,7 +1178,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 14.7,
+   "head": 17.1,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 0.96,
@@ -1344,9 +1333,9 @@
    "proj": null,
    "worst": 65.0,
    "lastFull": 12.2,
-   "today": 14.7,
+   "today": 17.1,
    "progress": 0.96,
-   "head": 14.7,
+   "head": 17.1,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test run journal",
@@ -1403,7 +1392,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 14.7,
+     "value": 17.1,
      "complete": false
     }
    ],
@@ -2007,14 +1996,14 @@
    "lineText": "85% (draft)",
    "trend": "flat",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Flat: today so far 47%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
+   "summary": "Flat: today so far 46%, the last two full days averaged 48%. Worst day 29%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 29,
    "lastFull": 47,
-   "today": 47,
-   "progress": 0.321,
-   "head": 47,
+   "today": 46,
+   "progress": 0.304,
+   "head": 46,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
@@ -2036,7 +2025,7 @@
     },
     {
      "day": "2026-12-11",
-     "value": 47,
+     "value": 46,
      "complete": false
     }
    ]

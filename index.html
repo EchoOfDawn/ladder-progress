@@ -45,7 +45,14 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .g-label{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px}
 .g-target{font-size:12.5px;color:var(--muted)}
 
-/* trend marks: colour and arrow direction say the same thing */
+/* count strip: how many of the nine first-screen marks are improving, flat, getting worse. Zero is shown as 0. */
+.tally{display:flex;gap:6px;margin:0 0 8px}
+.tally .tc{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 6px;border-radius:999px;background:var(--card);border:1px solid var(--rule);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tally .tc b{font-size:18px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tally .tc.alarm{background:var(--further-bg);border-color:var(--further);color:var(--ink)}
+.tally .tc.alarm b{color:var(--further)}
+.g-goal.over{color:var(--over);font-weight:650}
+/* trend marks: colour and arrow direction both mean better or worse, never the direction of the number */
 .t{display:inline-flex;width:26px;height:26px;flex:none}
 .t svg{width:100%;height:100%}
 .t.small{width:18px;height:18px}
@@ -140,6 +147,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
 <body>
 <main>
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
+  <div class="tally" id="tally" role="group" aria-label="How the nine measures on this screen are moving"></div>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
   <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
@@ -161,18 +169,18 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function pct(v){if(v==null)return '–';return String(Math.round(v));}
   function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
-  // closer: green arrow rising. further: red arrow falling. flat: grey level bar.
+  // closer: green mark rising to the right. further: red mark falling to the right. flat: grey level bar.
   function trendMark(trend,want,small){
-    // The arrow follows the number: down when it falls, up when it rises. Good or bad is colour plus shape:
-    // a round green badge for getting closer, a red triangle for getting further, a grey dash for flat.
-    var up=(trend==='closer')===(want==='up');
+    // The mark never follows the number. Up and to the right always means better, down and to the right always means worse:
+    // a round green badge with a rising mark for getting closer, a red triangle with a falling mark for getting further, a grey dash for flat.
+    // Which way the number should go is shown only by the small grey 'better' arrow. (want is kept in the signature for callers.)
     var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
     var s=sv('svg',{viewBox:'0 0 26 26',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
     if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--flat-bg)'}));s.appendChild(sv('path',{d:'M8 13h10',stroke:'var(--flat)','stroke-width':3}));}
     else if(trend==='closer'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--closer-bg)'}));
-      s.appendChild(sv('path',{d:up?'M13 19V7M8 12l5-5 5 5':'M13 7v12M8 14l5 5 5-5',stroke:'var(--closer)','stroke-width':3}));}
+      s.appendChild(sv('path',{d:'M8 18 18 8M11 8h7v7',stroke:'var(--closer)','stroke-width':3}));}
     else{s.appendChild(sv('path',{d:'M13 1.5 25 24.5H1Z',fill:'var(--further-bg)',stroke:'var(--further)','stroke-width':1.6}));
-      s.appendChild(sv('path',{d:up?'M13 21v-9M9.5 15.5 13 12l3.5 3.5':'M13 11v9M9.5 16.5 13 20l3.5-3.5',stroke:'var(--further)','stroke-width':2.6}));}
+      s.appendChild(sv('path',{d:'M9 12.5l7 7M11.5 19.5H16V15',stroke:'var(--further)','stroke-width':2.6}));}
     w.appendChild(s);return w;
   }
 
@@ -209,7 +217,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     if(typeof m.met==='boolean')box.appendChild(metMark(m.met));
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
-    var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));gt.appendChild(el('span',{class:'g-goal'},'goal '+g.target));box.appendChild(gt);
+    var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);gt.appendChild(el('span',{class:'g-goal'+(ov?' over':'')},(ov?'over goal ':'goal ')+g.target));box.appendChild(gt);
     var ch=sv('svg',{class:'g-more',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ch.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));box.appendChild(ch);
     return box;
   }
@@ -424,6 +432,15 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     document.getElementById('updated').textContent=data.updated;
     var gh=document.getElementById('gauges');
     data.gauges.forEach(function(g){gh.appendChild(gauge(g,data.measures[g.measure]));});
+    // Count strip: one count per trend mark on the first screen (three rings + six rungs), read from the same trend field each mark uses.
+    (function(){var n={closer:0,flat:0,further:0};
+      data.gauges.forEach(function(g){var t=data.measures[g.measure].trend;if(t in n)n[t]++;});
+      data.rungs.forEach(function(r){if(r.trend in n)n[r.trend]++;});
+      var th=document.getElementById('tally');
+      [['closer','improving'],['flat','flat'],['further','getting worse']].forEach(function(k){
+        var c=el('span',{class:'tc '+k[0]+(k[0]==='further'&&n.further>0?' alarm':''),role:'img','aria-label':n[k[0]]+' '+k[1]});
+        c.appendChild(trendMark(k[0],'up',true));c.appendChild(el('b',{},String(n[k[0]])));c.appendChild(el('span',{},k[1]));th.appendChild(c);});
+    })();
     var lh=document.getElementById('ladder');
     var hh=document.getElementById('holds');
     function pause(){var s=sv('svg',{viewBox:'0 0 18 18',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','aria-hidden':'true'});s.appendChild(sv('circle',{cx:9,cy:9,r:7.5,'stroke-width':1.8}));s.appendChild(sv('path',{d:'M7 6v6M11 6v6'}));return s;}

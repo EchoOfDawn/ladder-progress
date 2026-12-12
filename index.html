@@ -52,6 +52,8 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .tally .tc.alarm{background:var(--further-bg);border-color:var(--further);color:var(--ink)}
 .tally .tc.alarm b{color:var(--further)}
 .g-goal.over{color:var(--ink);font-weight:650}
+.g-target .g-good,.g-target .g-goal{display:block;white-space:nowrap}
+.g-target .g-sep{display:none}
 /* trend marks: shape and colour mean improving, flat or getting worse; no arrows, so nothing reads as the number going up or down */
 .t{display:inline-flex;width:26px;height:26px;flex:none}
 .t svg{width:100%;height:100%}
@@ -68,8 +70,6 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .ladder{border-left:6px solid var(--rail);border-right:6px solid var(--rail);border-radius:6px;background:var(--card)}
 details.rung{border-bottom:4px solid var(--rail)}
 details.rung:last-child{border-bottom:0}
-/* a flat row carries the flat mark's grey down its right edge, beside the mark */
-details.rung.is-flat>summary{box-shadow:inset -5px 0 0 var(--flat)}
 summary{list-style:none;cursor:pointer;padding:6px 10px 7px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary.tap{display:block;padding:6px 0}
@@ -93,8 +93,10 @@ summary:focus-visible{outline:2px solid var(--data);outline-offset:-2px}
 .bar .e0{left:0}.bar .e1{right:6px;color:var(--ink);font-weight:600}
 .chip{flex:none;margin-left:auto;min-width:58px;text-align:center;font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--flat-bg);color:var(--ink)}
 .chip.none{color:var(--muted);font-weight:500;background:transparent;border:1px dashed var(--rule)}
+/* no 'projected' column heading at any width, so the pill says what its date is */
+.chip:not(.none)::before{content:'on pace '}
 .key{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:6px 16px 0}
-.k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}.k-chip{flex:none;min-width:58px;text-align:center;margin-right:24px}
+.k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}
 .draft{color:var(--draft);font-weight:650}
 /* goal tick: a green tick where a goal is met; nothing is drawn while it is not met */
 .gm{flex:none;width:16px;height:16px}
@@ -130,18 +132,17 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   .bar.nobar{display:block;visibility:hidden}
   .chip{margin-left:0}
   .bar.goal{--gw:17px}.bar .gm{width:14px;height:14px;top:-2px}
+  /* the 'on pace' pill is about 46px wider than a bare date: the name column and the sparkline give that width back to the bar, so its two end labels keep their gap */
+  summary{grid-template-columns:150px 1fr auto}
+  .spark{width:72px}
 }
-@media (max-width:859px){.key .k-sp{display:none}.key .k-chip{display:none}
-  /* phone has no 'projected' column heading, so the pill says what its date is */
-  .chip:not(.none)::before{content:'on pace '}}
+@media (max-width:859px){.key .k-sp{display:none}}
 /* phone: the held banner shows its whole text; each gauge caption is three whole lines (name, which way is good, goal) */
 @media (max-width:699px){
   .hold .lbl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
   .gauges{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
   .gauge{padding:8px 3px 2px}
   .g-label{gap:4px}
-  .g-target .g-good,.g-target .g-goal{display:block;white-space:nowrap}
-  .g-target .g-sep{display:none}
 }
 @media (max-width:374px){.g-target .g-good,.g-target .g-goal{white-space:normal}}
 </style>
@@ -153,7 +154,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
   <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
-  <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span style="flex:1;text-align:center">bar: worst day &rarr; goal <i class="draft">(draft)</i> &middot; fill = now</span></span><span class="k-chip">projected</span></div>
+  <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span style="flex:1;text-align:center">bar: worst day &rarr; goal <i class="draft">(draft)</i> &middot; fill = now</span></span></div>
   <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>aim</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--muted)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--muted)" stroke-width="2.2"/></svg><span>= the direction we want, not how it is going</span><span>· green dot, grey dash or red triangle = how it is moving now</span><span>· thick tick on a bar or ring = the goal</span><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">· <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px;flex:none"><path d="M2.6 9.8l4.2 4.2 8.6-9.6" stroke="var(--closer)" stroke-width="3.4"/></svg> green tick = goal met (no tick: not met yet)</span><span>· ring in the second colour = over its limit</span></div>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
@@ -178,7 +179,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     // Which way the number should go is shown only by the small grey 'better' arrow. (want is kept in the signature for callers.)
     var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
     var s=sv('svg',{viewBox:'0 0 26 26',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
-    if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:11.6,fill:'var(--flat-bg)',stroke:'var(--flat)','stroke-width':2.6}));s.appendChild(sv('path',{d:'M8 13h10',stroke:'var(--flat)','stroke-width':4.2}));}
+    if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:12,fill:'var(--flat)'}));s.appendChild(sv('path',{d:'M7.5 13h11',stroke:'var(--card)','stroke-width':4.2}));}
     else if(trend==='closer'){s.appendChild(sv('circle',{cx:13,cy:13,r:12,fill:'var(--closer)'}));}
     else{var tc=calm?'var(--flat)':'var(--further)',ex='var(--card)';
       s.appendChild(sv('path',{d:'M13 2.5 24.5 24H1.5Z',fill:calm?'none':tc,stroke:tc,'stroke-width':calm?1.8:2}));

@@ -52,7 +52,7 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .tally .tc.alarm{background:var(--further-bg);border-color:var(--further);color:var(--ink)}
 .tally .tc.alarm b{color:var(--further)}
 .g-goal.over{color:var(--over);font-weight:650}
-/* trend marks: colour and arrow direction both mean better or worse, never the direction of the number */
+/* trend marks: shape and colour mean improving, flat or getting worse; no arrows, so nothing reads as the number going up or down */
 .t{display:inline-flex;width:26px;height:26px;flex:none}
 .t svg{width:100%;height:100%}
 .t.small{width:18px;height:18px}
@@ -68,6 +68,8 @@ details[open]>summary .rowchev{transform:rotate(180deg)}
 .ladder{border-left:6px solid var(--rail);border-right:6px solid var(--rail);border-radius:6px;background:var(--card)}
 details.rung{border-bottom:4px solid var(--rail)}
 details.rung:last-child{border-bottom:0}
+/* a flat row carries the flat mark's grey down its right edge, beside the mark */
+details.rung.is-flat>summary{box-shadow:inset -5px 0 0 var(--flat)}
 summary{list-style:none;cursor:pointer;padding:6px 10px 7px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary.tap{display:block;padding:6px 0}
@@ -94,7 +96,7 @@ summary:focus-visible{outline:2px solid var(--data);outline-offset:-2px}
 .key{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:6px 16px 0}
 .k-sp{flex:none;width:72px}.k-bar{flex:1;display:flex;justify-content:space-between}.k-chip{flex:none;min-width:58px;text-align:center;margin-right:24px}
 .draft{color:var(--draft);font-weight:650}
-/* goal box: empty = goal not met, green with a tick = goal met. The only filled green on the page. */
+/* goal tick: a green tick where a goal is met; nothing is drawn while it is not met */
 .gm{flex:none;width:16px;height:16px}
 .gm svg{display:block;width:100%;height:100%}
 .bar.goal{--gw:19px}
@@ -152,7 +154,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <div id="holds"></div>
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
   <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span style="flex:1;text-align:center">bar: worst day &rarr; goal <i class="draft">(draft)</i> &middot; fill = now</span></span><span class="k-chip">projected</span></div>
-  <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>better</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--muted)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--muted)" stroke-width="2.2"/></svg><span>= the direction we want, not how it is going</span><span>· coloured badge at the right = how it is moving now</span><span>· thick tick on a bar or ring = the goal</span><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">· <svg viewBox="0 0 18 18" width="13" height="13" aria-hidden="true" style="width:13px;height:13px;flex:none"><rect x="1.5" y="1.5" width="15" height="15" rx="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/></svg> goal not met</span><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">· <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px;flex:none"><rect x="1" y="1" width="16" height="16" rx="4" fill="var(--closer)"/><path d="M4.6 9.4l3 3 5.8-6.4" stroke="var(--card)" stroke-width="2.6"/></svg> goal met</span><span>· ring in the second colour = over its limit</span></div>
+  <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>better</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--muted)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--muted)" stroke-width="2.2"/></svg><span>= the direction we want, not how it is going</span><span>· green dot, grey dash or red triangle = how it is moving now</span><span>· thick tick on a bar or ring = the goal</span><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">· <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px;flex:none"><path d="M2.6 9.8l4.2 4.2 8.6-9.6" stroke="var(--closer)" stroke-width="3.4"/></svg> green tick = goal met (no tick: not met yet)</span><span>· ring in the second colour = over its limit</span></div>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
@@ -169,27 +171,26 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   function pct(v){if(v==null)return '–';return String(Math.round(v));}
   function dayLabel(d){var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}
 
-  // closer: green mark rising to the right. further: red mark falling to the right. flat: grey level bar.
-  function trendMark(trend,want,small){
-    // The mark never follows the number. Up and to the right always means better, down and to the right always means worse:
-    // a round green badge with a rising mark for getting closer, a red triangle with a falling mark for getting further, a grey dash for flat.
+  // closer: solid green dot. flat: grey ring with a thick dash. further: solid red triangle with an exclamation mark. No arrows.
+  function trendMark(trend,want,small,calm){
+    // The mark carries no direction at all: it differs by shape and by colour, so it cannot be read as the number rising or falling.
+    // calm (count strip only, when the count is 0): the same triangle as an empty grey outline, so the only red on the page is a real worsening.
     // Which way the number should go is shown only by the small grey 'better' arrow. (want is kept in the signature for callers.)
     var w=el('span',{class:'t '+trend+(small?' small':''),role:'img','aria-label':WORD[trend],title:WORD[trend]});
     var s=sv('svg',{viewBox:'0 0 26 26',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
-    if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--flat-bg)'}));s.appendChild(sv('path',{d:'M8 13h10',stroke:'var(--flat)','stroke-width':3}));}
-    else if(trend==='closer'){s.appendChild(sv('circle',{cx:13,cy:13,r:13,fill:'var(--closer-bg)'}));
-      s.appendChild(sv('path',{d:'M8 18 18 8M11 8h7v7',stroke:'var(--closer)','stroke-width':3}));}
-    else{s.appendChild(sv('path',{d:'M13 1.5 25 24.5H1Z',fill:'var(--further-bg)',stroke:'var(--further)','stroke-width':1.6}));
-      s.appendChild(sv('path',{d:'M9 12.5l7 7M11.5 19.5H16V15',stroke:'var(--further)','stroke-width':2.6}));}
+    if(trend==='flat'){s.appendChild(sv('circle',{cx:13,cy:13,r:11.6,fill:'var(--flat-bg)',stroke:'var(--flat)','stroke-width':2.6}));s.appendChild(sv('path',{d:'M8 13h10',stroke:'var(--flat)','stroke-width':4.2}));}
+    else if(trend==='closer'){s.appendChild(sv('circle',{cx:13,cy:13,r:12,fill:'var(--closer)'}));}
+    else{var tc=calm?'var(--flat)':'var(--further)',ex='var(--card)';
+      s.appendChild(sv('path',{d:'M13 2.5 24.5 24H1.5Z',fill:calm?'none':tc,stroke:tc,'stroke-width':calm?1.8:2}));
+      if(!calm){s.appendChild(sv('path',{d:'M13 10v6.5',stroke:ex,'stroke-width':2.8}));s.appendChild(sv('circle',{cx:13,cy:20.3,r:1.6,fill:ex}));}}
     w.appendChild(s);return w;
   }
 
   // Goal met or not, from the builder's own yes/no (never worked out here). A box, not a round badge: round marks are the trend.
-  // Empty box in plain ink = not met (not red: red is kept for 'getting worse'). Green box with a tick = met.
-  function metMark(met){var word=met?'Goal met':'Goal not met';var w=el('span',{class:'gm',role:'img','aria-label':word,title:word});
+  // Drawn only when the goal is met: a bare green tick. Nothing is drawn for 'not met' (an empty square read as a box to press); the thick goal tick stays.
+  function metMark(){var w=el('span',{class:'gm',role:'img','aria-label':'Goal met',title:'Goal met'});
     var v=sv('svg',{viewBox:'0 0 18 18',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
-    if(met){v.appendChild(sv('rect',{x:1,y:1,width:16,height:16,rx:4,fill:'var(--closer)'}));v.appendChild(sv('path',{d:'M4.6 9.4l3 3 5.8-6.4',stroke:'var(--card)','stroke-width':2.6}));}
-    else{v.appendChild(sv('rect',{x:1.5,y:1.5,width:15,height:15,rx:3.5,fill:'var(--card)',stroke:'var(--ink)','stroke-width':2}));}
+    v.appendChild(sv('path',{d:'M2.6 9.8l4.2 4.2 8.6-9.6',stroke:'var(--closer)','stroke-width':3.4}));
     w.appendChild(v);return w;}
   // Which way is better: a grey arrow pointing the better way, with a word. Grey on purpose: green and red mean status only. Not the trend; the trend mark sits beside it.
   function goodArrow(want,size){var z=size||14;var v=sv('svg',{viewBox:'0 0 14 14',width:z,height:z,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',style:'flex:none;vertical-align:-2px;width:'+z+'px;height:'+z+'px;display:inline-block'});
@@ -214,7 +215,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     s.appendChild(sv('text',{x:52,y:57,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'var(--ink)'},(m.unit==='%'?pct(m.head)+'%':head(m.head))));
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},(m.sample&&m.headLabel==='today'&&m.sample.headRuns!=null?'of '+m.sample.headRuns+' today':m.headLabel)));
     box.appendChild(s);
-    if(typeof m.met==='boolean')box.appendChild(metMark(m.met));
+    if(m.met===true)box.appendChild(metMark());
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
     var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);gt.appendChild(el('span',{class:'g-goal'+(ov?' over':'')},(ov?'over goal ':'goal ')+g.target));box.appendChild(gt);
@@ -291,7 +292,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
 
   function rung(r,data){
     var m=r.show?data.measures[r.show]:null;
-    var d=el('details',{class:'rung',name:'rung'});
+    var d=el('details',{class:'rung'+(r.trend==='flat'?' is-flat':''),name:'rung'});
     var s=el('summary',{'aria-label':(r.n?'Rung '+r.n+', ':'')+r.short+': '+head(r.head)+' '+r.caption+' '+r.headLabel+', '+(typeof r.met==='boolean'?(r.met?'goal met, ':'goal not met, '):'')+WORD[r.trend]+', '+Math.round(r.progress*100)+' percent of the way'+(r.chip?', projected '+r.chip:', no projected date')});
     var who=el('div',{class:'who'});
     var hs=(r.n&&data.holds||[]).filter(function(x){return x.rungs.indexOf(r.n)>=0;});
@@ -309,11 +310,11 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     if(r.noBar){bar.className='bar nobar';}
     else{var e0=null,e1=null;if(m&&m.worst!=null&&m.line!=null){var u=m.unit==='%'?'%':(m.unit||'');e0='worst day '+fmt(m.worst)+u;e1=m.line===0&&m.lineText?'goal '+m.lineText:'goal '+(m.want==='down'&&m.line>0?'under ':'')+fmt(m.line)+u;}else if(r.n===1){e0='start 0';e1='goal 5 in a row';}
       if(e0){bar.className='bar lab';bar.appendChild(el('span',{class:'e0'},e0));bar.appendChild(el('span',{class:'e1'},e1));bar.title='How far we have come from the worst day to the goal';}}
-    // The goal box sits at the end of the bar, after the goal tick; the fill runs from the start to the tick. A row with no bar carries it beside its date.
-    var hasMet=typeof r.met==='boolean';
-    if(hasMet&&!r.noBar){bar.className+=' goal';fill.style.width='calc((100% - var(--gw)) * '+pr.toFixed(3)+')';bar.appendChild(metMark(r.met));}
+    // When the goal is met, the green tick sits at the end of the bar, after the goal tick; the fill runs from the start to the tick. A row with no bar carries it beside its date.
+    var hasMet=r.met===true;
+    if(hasMet&&!r.noBar){bar.className+=' goal';fill.style.width='calc((100% - var(--gw)) * '+pr.toFixed(3)+')';bar.appendChild(metMark());}
     bl.appendChild(bar);
-    if(hasMet&&r.noBar)bl.appendChild(metMark(r.met));
+    if(hasMet&&r.noBar)bl.appendChild(metMark());
     bl.appendChild(el('span',{class:'chip'+(r.chip?'':' none')},r.chip||'no date'));
     var rc=sv('svg',{class:'rowchev',viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});rc.appendChild(sv('path',{d:'M3.5 6 8 10.5 12.5 6'}));bl.appendChild(rc);
     s.appendChild(bl);
@@ -439,7 +440,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       var th=document.getElementById('tally');
       [['closer','improving'],['flat','flat'],['further','getting worse']].forEach(function(k){
         var c=el('span',{class:'tc '+k[0]+(k[0]==='further'&&n.further>0?' alarm':''),role:'img','aria-label':n[k[0]]+' '+k[1]});
-        c.appendChild(trendMark(k[0],'up',true));c.appendChild(el('b',{},String(n[k[0]])));c.appendChild(el('span',{},k[1]));th.appendChild(c);});
+        c.appendChild(trendMark(k[0],'up',true,k[0]==='further'&&n.further===0));c.appendChild(el('b',{},String(n[k[0]])));c.appendChild(el('span',{},k[1]));th.appendChild(c);});
     })();
     var lh=document.getElementById('ladder');
     var hh=document.getElementById('holds');

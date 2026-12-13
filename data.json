@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec, 09:39 PT",
+ "updated": "13 Dec, 09:42 PT",
  "today": "2026-12-13",
  "layers": {
   "team": [
@@ -66,7 +66,7 @@
   "finish": "all three under their line, 7 days in a row",
   "today": {
    "day": "2026-12-13",
-   "granted": 8,
+   "granted": 9,
    "refused": 2,
    "notAccepted": 1
   },
@@ -154,7 +154,7 @@
      },
      {
       "day": "2026-12-13",
-      "value": 448,
+      "value": 451,
       "complete": false
      }
     ]
@@ -200,73 +200,83 @@
     "at": "02:25",
     "nextStartMin": 5.6,
     "screened": "yes",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "02:55",
     "nextStartMin": 4.7,
     "screened": "yes",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "03:25",
     "nextStartMin": 4.3,
     "screened": "not on record",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "03:54",
     "nextStartMin": 29.7,
     "screened": "yes",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "04:50",
     "nextStartMin": 14.5,
     "screened": "no",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "06:36",
     "nextStartMin": 22.9,
     "screened": "not on record",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "07:27",
     "nextStartMin": 18.9,
     "screened": "no",
-    "note": null
+    "note": null,
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "08:12",
     "nextStartMin": 6.7,
     "screened": "no",
-    "note": "A backlog change started on the free machine 2 seconds after this landing and was cancelled; the next ladder group started 6.7 minutes after the landing."
+    "note": "A backlog change started on the free machine 2 seconds after this landing and was cancelled; the next ladder group started 6.7 minutes after the landing.",
+    "discoverySec": null
    },
    {
     "day": "2026-12-13",
     "at": "09:02",
     "nextStartMin": 7.8,
     "screened": "yes",
-    "note": null
+    "note": null,
+    "discoverySec": 159.6
    },
    {
     "day": "2026-12-13",
     "at": "09:38",
     "nextStartMin": null,
     "screened": "yes",
-    "note": null
+    "note": null,
+    "discoverySec": null
    }
   ],
-  "readinessTarget": 3
+  "readinessTarget": 6.5
  },
  "runLen": {
   "runs": 11,
@@ -654,7 +664,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Claude 2",
@@ -673,23 +683,23 @@
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Wed 06:00",
-   "readAgoMin": 4
+   "resets": "Wed 05:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 9",
    "kind": "Claude",
-   "used": 38,
-   "unused": 62,
-   "fableUsed": 44,
+   "used": 39,
+   "unused": 61,
+   "fableUsed": 45,
    "hours": 78.3,
    "setBacks": null,
    "weekGonePct": 53,
-   "projectedUsed": 71,
+   "projectedUsed": 73,
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 3
+   "readAgoMin": 1
   },
   {
    "label": "Claude 7",
@@ -703,8 +713,8 @@
    "projectedUsed": 41,
    "atRisk": true,
    "fableFull": false,
-   "resets": "Thu 07:59",
-   "readAgoMin": 4
+   "resets": "Thu 08:00",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 4",
@@ -718,8 +728,8 @@
    "projectedUsed": 95,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Thu 13:00",
-   "readAgoMin": 4
+   "resets": "Thu 12:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 8",
@@ -733,8 +743,8 @@
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Fri 11:00",
-   "readAgoMin": 4
+   "resets": "Fri 10:59",
+   "readAgoMin": 2
   },
   {
    "label": "Codex 1",
@@ -742,14 +752,14 @@
    "used": 7,
    "unused": 93,
    "fableUsed": null,
-   "hours": 130.4,
+   "hours": 130.3,
    "setBacks": null,
    "weekGonePct": 22,
    "projectedUsed": 31,
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Codex 3",
@@ -757,14 +767,14 @@
    "used": 10,
    "unused": 90,
    "fableUsed": null,
-   "hours": 130.4,
+   "hours": 130.3,
    "setBacks": null,
    "weekGonePct": 22,
    "projectedUsed": 45,
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Codex 5",
@@ -772,14 +782,14 @@
    "used": 22,
    "unused": 78,
    "fableUsed": null,
-   "hours": 130.4,
+   "hours": 130.3,
    "setBacks": null,
    "weekGonePct": 22,
    "projectedUsed": 98,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Claude 5",
@@ -793,8 +803,8 @@
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Sat 08:00",
-   "readAgoMin": 4
+   "resets": "Sat 07:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 6",
@@ -809,7 +819,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Codex 2",
@@ -819,12 +829,12 @@
    "fableUsed": null,
    "hours": 148.7,
    "setBacks": null,
-   "weekGonePct": 11,
+   "weekGonePct": 12,
    "projectedUsed": 9,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:22",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Codex 4",
@@ -832,14 +842,14 @@
    "used": 3,
    "unused": 97,
    "fableUsed": null,
-   "hours": 149.2,
+   "hours": 149.1,
    "setBacks": null,
    "weekGonePct": 11,
    "projectedUsed": 27,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:51",
-   "readAgoMin": 4
+   "readAgoMin": 2
   },
   {
    "label": "Claude 1",
@@ -853,8 +863,8 @@
    "projectedUsed": 50,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Sun 02:59",
-   "readAgoMin": 4
+   "resets": "Sun 03:00",
+   "readAgoMin": 2
   }
  ],
  "accountsExpired": [
@@ -978,7 +988,7 @@
    "expiredSoFar": 33,
    "resetsSoFar": 3,
    "knownSoFar": 3,
-   "projected": 100,
+   "projected": 98,
    "called": 6,
    "tooEarly": 0,
    "extraSoFar": 22,
@@ -1004,7 +1014,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "09:39"
+  "at": "09:42"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1012,14 +1022,14 @@
   "lastChecked": "13 Dec 08:13",
   "lastOutcome": "passed",
   "lastGreen": "13 Dec 08:13",
-  "hoursSinceGreen": 1.4
+  "hoursSinceGreen": 1.5
  },
  "credits": {
   "since": "02:28",
   "firstMerge": "02:25",
   "merges": 10,
-  "skipped": 8,
-  "notSkipped": 2,
+  "skipped": 9,
+  "notSkipped": 1,
   "fullChecks": 6,
   "periodic": {
    "today": 2,
@@ -1726,7 +1736,7 @@
    "cutMinutes": 0,
    "merges": 10,
    "perMerge": 24.2,
-   "granted": 8,
+   "granted": 9,
    "declined": 2,
    "baselineDeclined": 1,
    "reversed": 0,
@@ -1746,10 +1756,10 @@
      "empty": 250
     },
     "second": {
-     "idle": 300,
+     "idle": 304,
      "out": 67,
      "waiting": 35,
-     "empty": 198
+     "empty": 201
     }
    },
    "lost": {
@@ -1761,12 +1771,12 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 579
+    "dayMinutes": 582
    }
   }
  ],
  "quota": {
-  "at": "09:39",
+  "at": "09:42",
   "accounts": 14,
   "under25": 8,
   "over80": 1
@@ -1818,8 +1828,8 @@
    },
    {
     "at": "09:38",
-    "minutes": 1,
-    "over": false,
+    "minutes": 5,
+    "over": true,
     "open": true
    }
   ],
@@ -1838,7 +1848,7 @@
    "allRetried": 29,
    "files": 35,
    "todayDeclined": 1,
-   "todayGrants": 8
+   "todayGrants": 9
   }
  },
  "updateNow": null,
@@ -1947,7 +1957,7 @@
   }
  ],
  "disk": {
-  "studioGb": 85.7,
+  "studioGb": 87.0,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -2107,8 +2117,8 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 68,
-   "main": 35,
+   "change": 71,
+   "main": 32,
    "free": 17,
    "gaps": {
     "n": 8,
@@ -2151,7 +2161,7 @@
      "n": 1,
      "total": 89
     },
-    "openMin": 1
+    "openMin": 5
    }
   }
  ],

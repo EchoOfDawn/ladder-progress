@@ -137,6 +137,25 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   .spark{width:72px}
 }
 @media (max-width:859px){.key .k-sp{display:none}}
+.layers{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 10px 6px}
+.ly-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end}
+.ly-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.ly-bar{width:100%;border-radius:6px 6px 2px 2px;background:var(--track);border:1.5px dashed var(--rail);box-sizing:border-box}
+.ly-col.done .ly-bar{background:var(--data);border:1.5px solid var(--data)}
+.ly-col.sel .ly-bar{outline:2px solid var(--ink);outline-offset:1px}
+.ly-name{font-size:12.5px;font-weight:650;text-align:center;line-height:1.15}
+.ly-when{font-size:11px;color:var(--muted);text-align:center;line-height:1.15;min-height:26px}
+.ly-more{margin:10px 2px 6px;font-size:14px;border-top:1px solid var(--rule);padding-top:8px}
+.ly-more .m{color:var(--muted);font-size:12.5px}
+.ld-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 62px;gap:8px;align-items:center;padding:8px 2px;border-top:1px solid var(--rule)}
+.ld-row:first-child{border-top:0;padding-top:0}
+.ld-name{font-size:13.5px;font-weight:600;line-height:1.2}
+.ld-name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.ld-num{text-align:right;font-size:22px;font-weight:700;line-height:1;color:var(--over)}
+.ld-num.ok{color:var(--closer)}
+.ld-num small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}
+.ly-team{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 10px}
+.ly-team span{font-size:11.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;color:var(--muted)}
 /* phone: the held banner shows its whole text; each gauge caption is three whole lines (name, which way is good, goal) */
 @media (max-width:699px){
   .hold .lbl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
@@ -156,8 +175,12 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <section class="ladder" id="ladder" aria-label="The six rungs"></section>
   <div class="key" id="key"><span class="k-sp"></span><span class="k-bar"><span style="flex:1;text-align:center">bar: worst day &rarr; goal <i class="draft">(draft)</i> &middot; fill = now</span></span></div>
   <div id="key2" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 14px 0;font-size:12px;color:var(--muted)"><span>aim</span><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 12V2M3 6l4-4 4 4" stroke="var(--muted)" stroke-width="2.2"/></svg><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M7 2v10M3 8l4 4 4-4" stroke="var(--muted)" stroke-width="2.2"/></svg><span>= the direction we want, not how it is going</span><span>· green dot, grey dash or red triangle = how it is moving now</span><span>· thick tick on a bar or ring = the goal</span><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap">· <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px;flex:none"><path d="M2.6 9.8l4.2 4.2 8.6-9.6" stroke="var(--closer)" stroke-width="3.4"/></svg> green tick = goal met (no tick: not met yet)</span><span>· ring in the second colour = over its limit</span></div>
+  <div class="grp" id="landing-h" hidden>New rung: landing <i class="draft">(draft lines)</i></div>
+  <section class="layers" id="landing" aria-label="New rung: landing" hidden></section>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
+  <div class="grp" id="layers-h" hidden>Reviews, by time span</div>
+  <section class="layers" id="layers" aria-label="Reviews by time span" hidden></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
 </main>
 <script>
@@ -279,7 +302,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     var full=[];pts.forEach(function(p,i){if(p.complete)full.push([i,p.value]);});
     if(full.length>1)s.appendChild(sv('polyline',{fill:'none',stroke:'var(--data)','stroke-width':2.5,'stroke-linejoin':'round',points:full.map(function(f){return px(f[0]).toFixed(1)+','+py(f[1]).toFixed(1);}).join(' ')}));
     full.forEach(function(f){var c=sv('circle',{cx:px(f[0]),cy:py(f[1]),r:4,fill:'var(--data)'});c.appendChild(sv('title',null,dayLabel(pts[f[0]].day)+': '+fmt(f[1])+m.unit));s.appendChild(c);});
-    if(m.proj&&full.length){var i0=full[full.length-1][0],st=Math.min(extra,m.proj.days),v1=m.proj.fromValue+(m.line-m.proj.fromValue)*(st/m.proj.days);
+    if(m.proj&&m.proj.days>0&&full.length){var i0=full[full.length-1][0],st=Math.min(extra,m.proj.days),v1=m.proj.fromValue+(m.line-m.proj.fromValue)*(st/m.proj.days);
       s.appendChild(sv('line',{x1:px(i0),y1:py(m.proj.fromValue),x2:px(i0+st),y2:py(v1),stroke:'var(--muted)','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'}));}
     var last=pts[n-1];
     if(last&&!last.complete){
@@ -512,6 +535,33 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     Array.prototype.forEach.call(document.querySelectorAll('main .more div, main .more p'),function(n){var f=n.firstChild;if(!f||f.nodeType!==3)return;var t=f.nodeValue;
       for(var i=0;i<GOOD.length;i++){if(t.indexOf(GOOD[i][0])===0){var c=el('span',{class:'goodtag',style:'display:inline-flex;align-items:center;gap:3px;margin-right:6px;padding:0 6px;border:1px solid var(--rule);border-radius:999px;font-size:11px;color:var(--muted);white-space:nowrap;vertical-align:1px'});
         c.appendChild(document.createTextNode('aim'));c.appendChild(goodArrow(GOOD[i][1],11));c.appendChild(document.createTextNode(GOOD[i][2]));n.insertBefore(c,f);break;}}});
+    // Landing rung: three rows, each a small bar per day (last full days), a dashed line at the draft target, and the last full day's number.
+    if(data.landing&&data.landing.measures){
+      var LD=document.getElementById('landing');LD.hidden=false;document.getElementById('landing-h').hidden=false;
+      data.landing.measures.forEach(function(M){var days=(M.days||[]).filter(function(x){return x.complete;}).slice(-6);if(!days.length)return;
+        var last=days[days.length-1],ok=last.value<=M.target,row=el('div',{class:'ld-row'});
+        var nm=el('div',{class:'ld-name'},M.name);nm.appendChild(el('small',null,'line: '+M.target+(M.unit?' '+M.unit:'')+' a day or fewer'));row.appendChild(nm);
+        var W=96,H=40,mx=Math.max.apply(null,days.map(function(x){return x.value;}).concat([M.target]))||1,bw=W/days.length;
+        var s=sv('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img','aria-label':M.name+' by day: '+days.map(function(x){return dayLabel(x.day)+' '+x.value;}).join(', ')+'; line '+M.target});
+        days.forEach(function(x,i){var bh=Math.max(1.5,(x.value/mx)*(H-4));var r=sv('rect',{x:(i*bw+2).toFixed(1),y:(H-bh).toFixed(1),width:(bw-4).toFixed(1),height:bh.toFixed(1),rx:2,fill:x.value<=M.target?'var(--closer)':(i===days.length-1?'var(--over)':'var(--rail)')});
+          r.appendChild(sv('title',null,dayLabel(x.day)+': '+x.value+(M.unit?' '+M.unit:'')));s.appendChild(r);});
+        var ty=H-(M.target/mx)*(H-4);s.appendChild(sv('line',{x1:0,y1:ty.toFixed(1),x2:W,y2:ty.toFixed(1),stroke:'var(--ink)','stroke-width':1.2,'stroke-dasharray':'3 3'}));row.appendChild(s);
+        var nu=el('div',{class:'ld-num'+(ok?' ok':'')},String(last.value));nu.appendChild(el('small',null,dayLabel(last.day)));row.appendChild(nu);LD.appendChild(row);});
+      LD.appendChild(el('div',{class:'ly-more'},'A change is tested, then it has to land. These three counts are where landing loses time. The rung is reached when all three are at or under their dashed line for 7 days in a row. Lines are drafts until confirmed.'));
+    }
+    // Reviews by time span: five columns, short span to long (taller = longer span); filled = that review has been done.
+    if(data.layers&&data.layers.layers&&data.layers.layers.length){
+      var LH=document.getElementById('layers'),LHh=document.getElementById('layers-h');LH.hidden=false;LHh.hidden=false;
+      var tm=el('div',{class:'ly-team'});(data.layers.team||[]).forEach(function(n){tm.appendChild(el('span',null,n));});LH.appendChild(tm);
+      var st=el('div',{class:'ly-strip'}),more=el('div',{class:'ly-more'}),cols=[];
+      function show(L,c){cols.forEach(function(o){o.classList.remove('sel');o.setAttribute('aria-pressed','false');});c.classList.add('sel');c.setAttribute('aria-pressed','true');
+        more.textContent='';more.appendChild(el('div',null,L.finding?L.finding:'Not done yet.'+(L.next?' First one: '+L.next+'.':'')));
+        more.appendChild(el('div',{class:'m'},(L.label)+' review, '+L.every+(L.n?'; '+L.n+' done':'')+(L.count?'; '+L.count:'')+(L.last?'; last '+L.last:'')+'. It is there to prevent: '+L.prevents));}
+      data.layers.layers.forEach(function(L,i){var c=el('button',{type:'button',class:'ly-col'+(L.last?' done':''),'aria-pressed':'false','aria-label':L.label+' review: '+(L.last?'last done '+L.last:'not done yet')});
+        var b=el('span',{class:'ly-bar'});b.style.height=(18+i*11)+'px';c.appendChild(b);c.appendChild(el('span',{class:'ly-name'},L.label));
+        c.appendChild(el('span',{class:'ly-when'},L.last?L.last:'not yet'));c.addEventListener('click',function(){show(L,c);});cols.push(c);st.appendChild(c);});
+      LH.appendChild(st);LH.appendChild(more);var li=data.layers.layers.length-1;show(data.layers.layers[li],cols[li]);
+    }
     go(true);
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far, except that the failing-runs rate leads with yesterday until 10 runs have finished today. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});

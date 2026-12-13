@@ -240,7 +240,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},(m.sample&&m.headLabel==='today'&&m.sample.headRuns!=null?'of '+m.sample.headRuns+' today':m.headLabel)));
     box.appendChild(s);
     if(m.met===true)box.appendChild(metMark());
-    if(m.alsoChanges)box.appendChild(el('div',{style:'font-size:11.5px;font-weight:650;text-align:center;color:var(--ink);margin-top:-2px',title:'Several changes can land in one merge'},m.alsoChanges.n+'+ changes'));
+    if(m.alsoChanges)box.appendChild(el('div',{style:'font-size:11.5px;font-weight:650;text-align:center;color:var(--ink);margin-top:-2px',title:'Several changes can land in one merge'},'with '+m.alsoChanges.n+'+ changes'));
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
     var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);var un=m.want==='up'&&m.met!==true;gt.appendChild(el('span',{class:'g-goal'+(ov||un?' over':'')},(ov?'over limit ':un?'under goal ':'goal ')+g.target));box.appendChild(gt);
@@ -540,15 +540,15 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     if(data.landing&&data.landing.measures){
       var LD=document.getElementById('landing');LD.hidden=false;document.getElementById('landing-h').hidden=false;
       data.landing.measures.forEach(function(M){var days=(M.days||[]).filter(function(x){return x.complete;}).slice(-6);if(!days.length)return;
-        var last=days[days.length-1],ok=last.value<=M.target,row=el('div',{class:'ld-row'});
+        var lastI=days.length-1;while(lastI>0&&days[lastI].value==null)lastI--;var last=days[lastI],ok=last.value<=M.target,row=el('div',{class:'ld-row'});
         var nm=el('div',{class:'ld-name'},M.name);nm.appendChild(el('small',null,'line: '+M.target+(M.unit?' '+M.unit:'')+' a day or fewer'));row.appendChild(nm);
-        var W=96,H=40,mx=Math.max.apply(null,days.map(function(x){return x.value;}).concat([M.target]))||1,bw=W/days.length;
-        var s=sv('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img','aria-label':M.name+' by day: '+days.map(function(x){return dayLabel(x.day)+' '+x.value;}).join(', ')+'; line '+M.target});
-        days.forEach(function(x,i){var bh=Math.max(1.5,(x.value/mx)*(H-4));var r=sv('rect',{x:(i*bw+2).toFixed(1),y:(H-bh).toFixed(1),width:(bw-4).toFixed(1),height:bh.toFixed(1),rx:2,fill:x.value<=M.target?'var(--closer)':(i===days.length-1?'var(--over)':'var(--rail)')});
+        var W=96,H=40,mx=Math.max.apply(null,days.map(function(x){return x.value||0;}).concat([M.target]))||1,bw=W/days.length;
+        var s=sv('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img','aria-label':M.name+' by day: '+days.map(function(x){return dayLabel(x.day)+' '+(x.value==null?'no count':x.value);}).join(', ')+'; line '+M.target});
+        days.forEach(function(x,i){if(x.value==null)return;var bh=Math.max(1.5,(x.value/mx)*(H-4));var r=sv('rect',{x:(i*bw+2).toFixed(1),y:(H-bh).toFixed(1),width:(bw-4).toFixed(1),height:bh.toFixed(1),rx:2,fill:x.value<=M.target?'var(--closer)':'var(--over)',opacity:(x.value<=M.target||i===lastI)?1:.45});
           r.appendChild(sv('title',null,dayLabel(x.day)+': '+x.value+(M.unit?' '+M.unit:'')));s.appendChild(r);});
         var ty=H-(M.target/mx)*(H-4);s.appendChild(sv('line',{x1:0,y1:ty.toFixed(1),x2:W,y2:ty.toFixed(1),stroke:'var(--ink)','stroke-width':1.2,'stroke-dasharray':'3 3'}));row.appendChild(s);
-        var nu=el('div',{class:'ld-num'+(ok?' ok':'')},String(last.value));nu.appendChild(el('small',null,dayLabel(last.day)));row.appendChild(nu);LD.appendChild(row);});
-      LD.appendChild(el('div',{class:'ly-more'},'A change is tested, then it has to land. These three counts are where landing loses time. The rung is reached when all three are at or under their dashed line for 7 days in a row. Lines are drafts until confirmed.'));
+        var nu=el('div',{class:'ld-num'+(ok?' ok':'')},String(last.value));nu.appendChild(el('small',null,(M.unit?M.unit+' · ':'')+dayLabel(last.day)));row.appendChild(nu);LD.appendChild(row);});
+      LD.appendChild(el('div',{class:'ly-more'},'A change is tested, then it has to land. These three counts are where landing loses time. One bar a day, the same days in every row; orange is over the dashed line, green is at or under it. The third count is a floor: it misses a pass left stranded. The rung is reached when all three are at or under their dashed line for 7 days in a row. Lines are drafts until confirmed.'));
     }
     // Reviews by time span: five columns, short span to long (taller = longer span); filled = that review has been done.
     if(data.layers&&data.layers.layers&&data.layers.layers.length){

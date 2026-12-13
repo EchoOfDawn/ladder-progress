@@ -240,6 +240,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     s.appendChild(sv('text',{x:52,y:73,'text-anchor':'middle','font-size':10.5,fill:'var(--muted)'},(m.sample&&m.headLabel==='today'&&m.sample.headRuns!=null?'of '+m.sample.headRuns+' today':m.headLabel)));
     box.appendChild(s);
     if(m.met===true)box.appendChild(metMark());
+    if(m.alsoChanges)box.appendChild(el('div',{style:'font-size:11.5px;font-weight:650;text-align:center;color:var(--ink);margin-top:-2px',title:'Several changes can land in one merge'},m.alsoChanges.n+'+ changes'));
     var lab=el('div',{class:'g-label'});lab.appendChild(trendMark(m.trend,m.want,true));lab.appendChild(document.createTextNode(g.label));
     box.appendChild(lab);
     var gt=el('div',{class:'g-target',title:m.want==='up'?'Higher is better':'Lower is better'});var gg=el('span',{class:'g-good'});gg.appendChild(goodArrow(m.want,11));gg.appendChild(document.createTextNode(' '+(m.want==='up'?'higher':'lower')+' is better'));gt.appendChild(gg);gt.appendChild(el('span',{class:'g-sep'},' · '));var ov=m.want==='down'&&m.head!=null&&m.line!=null&&Math.max(0.015,Math.min(1,m.head/g.scale))>Math.min(1,m.line/g.scale);var un=m.want==='up'&&m.met!==true;gt.appendChild(el('span',{class:'g-goal'+(ov||un?' over':'')},(ov?'over limit ':un?'under goal ':'goal ')+g.target));box.appendChild(gt);

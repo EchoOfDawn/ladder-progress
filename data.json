@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec, 13:52 PT",
+ "updated": "13 Dec, 13:53 PT",
  "today": "2026-12-13",
  "layers": {
   "team": [
@@ -72,7 +72,7 @@
    "auditChecks": 2,
    "timerChecks": 3,
    "refusedLandings": 3,
-   "missedCause": "9 full main checks: 3 overnight (reruns and unknown retry history), 3 on the 110-minute timer (04:15, 06:47, 12:56), 2 from audits changes, 1 unknown retry history. No machine lost"
+   "missedCause": "9 full main checks: 3 overnight (reruns and unknown retry history), 3 owed because main had gone about two hours on skips alone (04:15, 06:47, 12:56), 2 from audits changes, 1 unknown retry history. No machine lost"
   },
   "parentNotLast": [
    {
@@ -325,7 +325,7 @@
    "landings": 0,
    "changes": 0,
    "idleMin": 28.8,
-   "spanMin": 40.1
+   "spanMin": 40.8
   },
   "pairs": [
    {
@@ -741,7 +741,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 17:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 2",
@@ -761,7 +761,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 06:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 9",
@@ -776,7 +776,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 15:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 7",
@@ -791,7 +791,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 07:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 4",
@@ -806,7 +806,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 8",
@@ -821,7 +821,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 1",
@@ -836,7 +836,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 3",
@@ -844,14 +844,14 @@
    "used": 12,
    "unused": 88,
    "fableUsed": null,
-   "hours": 126.2,
+   "hours": 126.1,
    "setBacks": null,
    "weekGonePct": 25,
    "projectedUsed": 48,
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 5",
@@ -866,7 +866,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 5",
@@ -881,7 +881,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 07:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 6",
@@ -896,7 +896,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 2",
@@ -911,7 +911,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:22",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 4",
@@ -926,7 +926,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:51",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 1",
@@ -941,7 +941,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 02:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   }
  ],
  "accountsExpired": [
@@ -1091,7 +1091,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "13:52"
+  "at": "13:53"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1835,7 +1835,7 @@
    "idle": {
     "hours": 13.9,
     "studio": {
-     "idle": 278,
+     "idle": 279,
      "out": 0,
      "waiting": 2,
      "empty": 276
@@ -1856,12 +1856,12 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 832
+    "dayMinutes": 833
    }
   }
  ],
  "quota": {
-  "at": "13:52",
+  "at": "13:53",
   "accounts": 14,
   "under25": 7,
   "over80": 1
@@ -2042,7 +2042,7 @@
   }
  ],
  "disk": {
-  "studioGb": 139.4,
+  "studioGb": 139.9,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -2218,9 +2218,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 56,
+   "change": 55,
    "main": 42,
-   "free": 22,
+   "free": 23,
    "gaps": {
     "n": 12,
     "target": 3,
@@ -2238,14 +2238,14 @@
      "n": 2,
      "total": 77
     },
-    "openMin": 14
+    "openMin": 15
    }
   },
   {
    "machine": "M5",
-   "change": 55,
+   "change": 56,
    "main": 0,
-   "free": 65,
+   "free": 64,
    "gaps": {
     "n": 18,
     "target": 3,

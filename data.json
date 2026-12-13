@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec, 13:09 PT",
+ "updated": "13 Dec, 13:11 PT",
  "today": "2026-12-13",
  "layers": {
   "team": [
@@ -72,7 +72,7 @@
    "auditChecks": 2,
    "timerChecks": 3,
    "refusedLandings": 3,
-   "missedCause": "eight full main checks by 11:22: three overnight (a rerun after a restart, one after unknown retry history that failed, and its rerun), two owed because main had gone 110 minutes with skips only (04:15, 06:47), one after unknown retry history (07:30), and two caused by an audits change; a third 110-minute check has been running since 12:56; no machine was lost"
+   "missedCause": "8 full main checks by 11:22: 3 overnight (reruns and unknown retry history), 2 on the 110-minute timer, 2 from audits changes, 1 unknown retry history; a third timer check running since 12:56. No machine lost"
   },
   "parentNotLast": [
    {
@@ -710,7 +710,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 2",
@@ -730,7 +730,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 05:59",
-   "readAgoMin": 2
+   "readAgoMin": 4
   },
   {
    "label": "Claude 9",
@@ -745,7 +745,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 7",
@@ -760,7 +760,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 07:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 4",
@@ -775,7 +775,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 12:59",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 8",
@@ -790,7 +790,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 1",
@@ -805,7 +805,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 2
+   "readAgoMin": 4
   },
   {
    "label": "Codex 3",
@@ -813,14 +813,14 @@
    "used": 12,
    "unused": 88,
    "fableUsed": null,
-   "hours": 126.9,
+   "hours": 126.8,
    "setBacks": null,
    "weekGonePct": 24,
    "projectedUsed": 49,
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 5",
@@ -835,7 +835,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 5",
@@ -850,7 +850,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 6",
@@ -865,7 +865,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 2",
@@ -880,7 +880,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:22",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Codex 4",
@@ -895,7 +895,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:51",
-   "readAgoMin": 2
+   "readAgoMin": 3
   },
   {
    "label": "Claude 1",
@@ -910,7 +910,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 2
+   "readAgoMin": 4
   }
  ],
  "accountsExpired": [
@@ -1060,7 +1060,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "13:09"
+  "at": "13:11"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1825,12 +1825,12 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 789
+    "dayMinutes": 791
    }
   }
  ],
  "quota": {
-  "at": "13:09",
+  "at": "13:11",
   "accounts": 14,
   "under25": 7,
   "over80": 1
@@ -2211,9 +2211,9 @@
   },
   {
    "machine": "M5",
-   "change": 66,
+   "change": 68,
    "main": 0,
-   "free": 54,
+   "free": 52,
    "gaps": {
     "n": 17,
     "target": 3,

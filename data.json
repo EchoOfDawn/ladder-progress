@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec, 18:36 PT",
+ "updated": "13 Dec, 18:47 PT",
  "today": "2026-12-13",
  "layers": {
   "team": [
@@ -13,9 +13,9 @@
     "label": "2 hours",
     "every": "every 2 hours",
     "n": null,
-    "last": "13 Dec 17:15",
-    "next": "13 Dec 19:13",
-    "finding": "The limit moved from the machines to the supply of changes ready to test. The faster machine alone lands a group about every 30 minutes with nothing lost since 13:22 and hand-offs of 3.7, 4.0, 5.4 and 4.9 minutes against an aim of 5, but the last three groups carried two changes each (4, 6, 1, 4, 2, 2 since 13:12; aim 4 or more). Seven small ladder items were handed to idle builders from 16:56; six are started and four are waiting for a test slot. One new fault class was found and ruled on within two minutes: a main check planned ahead recorded its pass late, moved the last passing commit backwards and cost the next landing its skip. Nine recurring losses now carry a number and an alarm.",
+    "last": "13 Dec 18:45",
+    "next": "13 Dec 21:13",
+    "finding": "The limit moved to the publish step. Every group is published through one machine; its update on Sunday evening stopped the line for 31.7 minutes although a group was ready. Two rules followed: the reading ten minutes before each landing now includes a publisher check, and the only publishing machine gets no update until a second publishing lane is proven. Ten small fixes were handed to builders from 17:00; four were screened; none had landed by 18:45. Changes per landing: middle 2.5 against an aim of four.",
     "prevents": "A fault of the moment going unseen for a day.",
     "count": "review 44 was the latest"
    },
@@ -77,7 +77,7 @@
     "squash-audit-inputs-unproved": 2,
     "landing-parent-not-last-green": 4
    },
-   "missedCause": "11 full main checks by 17:05: 3 overnight (reruns and unknown retry history), 4 by the two-hour timer (04:15, 06:47, 12:56 and one planned ahead at 16:13), 2 from audits changes, 1 unknown retry history, 1 at 17:02 because the planned check's late pass moved the last passing commit backwards. No machine lost"
+   "missedCause": "11 full main checks by 17:05: 3 overnight (reruns and unknown retry history), 4 by the two-hour timer (04:15, 06:41, 12:56 and one planned ahead at 16:13), 2 from audits changes, 1 unknown retry history, 1 at 17:02 because the planned check's late pass moved the last passing commit backwards. No machine lost"
   },
   "parentNotLast": [
    {
@@ -163,7 +163,7 @@
      },
      {
       "day": "2026-12-13",
-      "value": 866,
+      "value": 878,
       "complete": false
      }
     ]
@@ -330,7 +330,7 @@
    "landings": 8,
    "changes": 24,
    "idleMin": 102.5,
-   "spanMin": 323.8,
+   "spanMin": 335.8,
    "handoffs": [
     {
      "at": "13:22",
@@ -384,9 +384,11 @@
      "at": "18:03",
      "failed": false,
      "min": 31.7,
-     "open": false
+     "open": false,
+     "incident": "a group was ready, but the machine that publishes every group was mid-update and the publish step failed twice"
     }
    ],
+   "incidentMin": 31.7,
    "perLanding": [
     4,
     6,
@@ -430,12 +432,13 @@
  "alarms": [
   {
    "id": "A1",
-   "loss": "Machine free with nothing ready",
+   "loss": "Faster machine free between a result and the next start",
    "unit": "min, last hand-off",
    "alarmText": "aim 5, alarm at 10",
    "alarmAbove": 10,
-   "value": 31.7,
-   "alarm": true
+   "value": 6.1,
+   "detail": "last ordinary hand-off; 31.7 min more today were an incident, counted apart: a group was ready, but the machine that publishes every group was mid-update and the publish step failed twice",
+   "alarm": false
   },
   {
    "id": "A2",
@@ -449,7 +452,7 @@
   },
   {
    "id": "A3",
-   "loss": "Main checks our own rules caused today",
+   "loss": "Main checks today that nobody planned and a rule of ours started",
    "unit": "",
    "alarmText": "alarm at any nobody planned",
    "alarmAbove": 0,
@@ -459,9 +462,9 @@
    "extra": {
     "2026-12-13": 1
    },
-   "note": "1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused",
+   "note": "1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 11 that followed overnight reruns or unknown retry history",
    "value": 6,
-   "detail": "6 nobody planned: 3 by the two-hour timer, 2 by an audits change, 1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. 1 more was planned ahead and is not counted.",
+   "detail": "6 nobody planned: 3 by the two-hour timer, 2 by an audits change, 1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 11 that followed overnight reruns or unknown retry history. 1 more was planned ahead and is not counted.",
    "alarm": true
   },
   {
@@ -525,13 +528,13 @@
   },
   {
    "id": "A10",
-   "loss": "Times today a landing was refused the skip of its main check",
+   "loss": "Refusals today of a landing's skip of its main check (lines in the record; one landing can be refused more than once, and some were granted later)",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "note": "Not every refusal costs a main check: the main-check count is the row above",
    "value": 8,
-   "detail": "4 because the commit before it was not the last one recorded as passing; 2 because the test line no longer knew its earlier retries; 2 because an audits file changed. Not every refusal costs a main check: the main-check count is the row above",
+   "detail": "4 because the commit before it was not the last one recorded as passing; 2 because the test line no longer knew its earlier retries; 2 because an audits file changed. These lines belong to 4 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
    "alarm": true
   },
   {
@@ -540,9 +543,9 @@
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
-   "note": "The rule is deliberate (a replacement session does not receive them). What is being measured is the cost: each needs a resend by hand. The one timed so far: its sender was told 6.8 minutes after sending",
+   "note": "The rule is deliberate (a replacement session does not receive them). What is being measured is how soon the sender is told, so it can send again; the refusal log does not record that yet",
    "value": 3,
-   "detail": "distinct messages today; 5 on 11 Dec, 1 on 12 Dec. The rule is deliberate (a replacement session does not receive them). What is being measured is the cost: each needs a resend by hand. The one timed so far: its sender was told 6.8 minutes after sending",
+   "detail": "distinct messages today; 5 on 11 Dec, 1 on 12 Dec. The rule is deliberate (a replacement session does not receive them). What is being measured is how soon the sender is told, so it can send again; the refusal log does not record that yet",
    "alarm": true
   }
  ],
@@ -922,17 +925,17 @@
   {
    "label": "Claude 3",
    "kind": "Claude",
-   "used": 72,
-   "unused": 28,
+   "used": 73,
+   "unused": 27,
    "fableUsed": 77,
-   "hours": 47.4,
+   "hours": 47.2,
    "setBacks": null,
    "weekGonePct": 72,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Tue 18:00",
-   "readAgoMin": 5
+   "resets": "Tue 17:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 2",
@@ -940,7 +943,7 @@
    "used": 90,
    "unused": 10,
    "fableUsed": 7,
-   "hours": 59.4,
+   "hours": 59.2,
    "setBacks": [
     {
      "day": "Thu 10 Dec",
@@ -951,23 +954,23 @@
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Wed 05:59",
-   "readAgoMin": 5
+   "resets": "Wed 06:00",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 9",
    "kind": "Claude",
-   "used": 63,
-   "unused": 37,
-   "fableUsed": 64,
-   "hours": 69.4,
+   "used": 64,
+   "unused": 36,
+   "fableUsed": 65,
+   "hours": 69.2,
    "setBacks": null,
    "weekGonePct": 59,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Wed 16:00",
-   "readAgoMin": 3
+   "resets": "Wed 15:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 7",
@@ -975,29 +978,29 @@
    "used": 23,
    "unused": 77,
    "fableUsed": 0,
-   "hours": 85.4,
+   "hours": 85.2,
    "setBacks": null,
    "weekGonePct": 49,
    "projectedUsed": 47,
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 3
+   "readAgoMin": 2
   },
   {
    "label": "Claude 4",
    "kind": "Claude",
-   "used": 47,
-   "unused": 53,
+   "used": 48,
+   "unused": 52,
    "fableUsed": 73,
-   "hours": 90.4,
+   "hours": 90.2,
    "setBacks": null,
    "weekGonePct": 46,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Thu 13:00",
-   "readAgoMin": 3
+   "resets": "Thu 12:59",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 8",
@@ -1005,44 +1008,14 @@
    "used": 44,
    "unused": 56,
    "fableUsed": 6,
-   "hours": 112.4,
+   "hours": 112.2,
    "setBacks": null,
    "weekGonePct": 33,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 10:59",
-   "readAgoMin": 5
-  },
-  {
-   "label": "Codex 3",
-   "kind": "Codex",
-   "used": 14,
-   "unused": 86,
-   "fableUsed": null,
-   "hours": 121.4,
-   "setBacks": null,
-   "weekGonePct": 28,
-   "projectedUsed": 51,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Fri 20:01",
-   "readAgoMin": 3
-  },
-  {
-   "label": "Codex 5",
-   "kind": "Codex",
-   "used": 29,
-   "unused": 71,
-   "fableUsed": null,
-   "hours": 121.4,
-   "setBacks": null,
-   "weekGonePct": 28,
-   "projectedUsed": 100,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Fri 20:02",
-   "readAgoMin": 3
+   "readAgoMin": 2
   },
   {
    "label": "Codex 1",
@@ -1050,14 +1023,44 @@
    "used": 14,
    "unused": 86,
    "fableUsed": null,
-   "hours": 121.5,
+   "hours": 121.3,
    "setBacks": null,
    "weekGonePct": 28,
-   "projectedUsed": 51,
+   "projectedUsed": 50,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 3
+   "readAgoMin": 2
+  },
+  {
+   "label": "Codex 3",
+   "kind": "Codex",
+   "used": 14,
+   "unused": 86,
+   "fableUsed": null,
+   "hours": 121.2,
+   "setBacks": null,
+   "weekGonePct": 28,
+   "projectedUsed": 50,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 20:01",
+   "readAgoMin": 2
+  },
+  {
+   "label": "Codex 5",
+   "kind": "Codex",
+   "used": 30,
+   "unused": 70,
+   "fableUsed": null,
+   "hours": 121.2,
+   "setBacks": null,
+   "weekGonePct": 28,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 20:02",
+   "readAgoMin": 2
   },
   {
    "label": "Claude 5",
@@ -1065,14 +1068,14 @@
    "used": 49,
    "unused": 51,
    "fableUsed": 11,
-   "hours": 133.4,
+   "hours": 133.2,
    "setBacks": null,
    "weekGonePct": 21,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 07:59",
-   "readAgoMin": 5
+   "readAgoMin": 2
   },
   {
    "label": "Claude 6",
@@ -1080,14 +1083,14 @@
    "used": 0,
    "unused": 100,
    "fableUsed": 0,
-   "hours": 138.4,
+   "hours": 138.2,
    "setBacks": null,
    "weekGonePct": 18,
    "projectedUsed": 0,
    "atRisk": true,
    "fableFull": false,
-   "resets": "Sat 12:59",
-   "readAgoMin": 5
+   "resets": "Sat 13:00",
+   "readAgoMin": 2
   },
   {
    "label": "Codex 2",
@@ -1095,14 +1098,14 @@
    "used": 2,
    "unused": 98,
    "fableUsed": null,
-   "hours": 139.8,
+   "hours": 139.6,
    "setBacks": null,
    "weekGonePct": 17,
    "projectedUsed": 12,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 14:22",
-   "readAgoMin": 3
+   "readAgoMin": 2
   },
   {
    "label": "Codex 4",
@@ -1110,28 +1113,28 @@
    "used": 3,
    "unused": 97,
    "fableUsed": null,
-   "hours": 140.3,
+   "hours": 140.1,
    "setBacks": null,
    "weekGonePct": 17,
    "projectedUsed": 18,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 14:51",
-   "readAgoMin": 3
+   "readAgoMin": 2
   },
   {
    "label": "Claude 1",
    "kind": "Claude",
    "used": 4,
    "unused": 96,
-   "fableUsed": 4,
-   "hours": 152.4,
+   "fableUsed": 6,
+   "hours": 152.2,
    "setBacks": null,
    "weekGonePct": 9,
    "projectedUsed": 43,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Sun 03:00",
+   "resets": "Sun 02:59",
    "readAgoMin": 5
   }
  ],
@@ -1282,7 +1285,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "18:36"
+  "at": "18:47"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1290,7 +1293,7 @@
   "lastChecked": "13 Dec 17:47",
   "lastOutcome": "passed",
   "lastGreen": "13 Dec 17:47",
-  "hoursSinceGreen": 0.8
+  "hoursSinceGreen": 1.0
  },
  "credits": {
   "since": "02:28",
@@ -2024,12 +2027,12 @@
     }
    ],
    "idle": {
-    "hours": 18.6,
+    "hours": 18.8,
     "studio": {
-     "idle": 478,
+     "idle": 490,
      "out": 0,
      "waiting": 2,
-     "empty": 476
+     "empty": 488
     },
     "second": {
      "idle": 494,
@@ -2047,12 +2050,12 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 1116
+    "dayMinutes": 1127
    }
   }
  ],
  "quota": {
-  "at": "18:36",
+  "at": "18:47",
   "accounts": 14,
   "under25": 7,
   "over80": 1
@@ -2233,7 +2236,7 @@
   }
  ],
  "disk": {
-  "studioGb": 125.5,
+  "studioGb": 124.3,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -2418,8 +2421,8 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 61,
-   "free": 59,
+   "main": 49,
+   "free": 71,
    "gaps": {
     "n": 14,
     "target": 3,
@@ -2437,7 +2440,7 @@
      "n": 2,
      "total": 77
     },
-    "openMin": 48
+    "openMin": 60
    }
   },
   {
@@ -2474,7 +2477,7 @@
    "lines": [
     {
      "at": "18:35",
-     "text": "From the 18:03 landing to 18:35 no group could be published (31.7 minutes; the faster test machine stood idle). The machine that publishes every group was in the evening's first update round. The round first removed this agent from that machine's own list of agents, and then the new build made the publisher's identity check fail (it failed safe: nothing was pushed). A reviewed fix went into use at 18:35. The remaining update rounds are off for tonight. This time is counted as an incident, apart from ordinary hand-offs."
+     "text": "From the 18:03 landing to 18:35 no group could be published (31.7 minutes; the faster test machine stood idle). The machine that publishes every group was in the evening's first update round. The round first removed this agent from that machine's own list of agents, and then the new build made the publisher's identity check fail (it failed safe: nothing was pushed). A reviewed fix went into use at 18:31 and the waiting group started at 18:35. All update rounds on every machine are held until a review on Monday 14 Dec. This time is counted as an incident, apart from ordinary hand-offs."
     }
    ]
   },
@@ -2929,7 +2932,7 @@
    "chip": null,
    "chipFor": null,
    "met": false,
-   "reading": "4 of 14 accounts are on pace to end their week more than half unused; 0 of them reset within 24 hours. Next to reset: Claude 3, Tue 18:00, 28% unused. Weeks that ended in the last 7 days with time unused: 3",
+   "reading": "4 of 14 accounts are on pace to end their week more than half unused; 0 of them reset within 24 hours. Next to reset: Claude 3, Tue 17:59, 27% unused. Weeks that ended in the last 7 days with time unused: 3",
    "projection": "Unused account time cannot be carried over: what is not used by the reset is gone",
    "source": "the account pool",
    "want": "down",
@@ -3047,7 +3050,7 @@
    "head": 22,
    "headLabel": "yesterday",
    "caption": "refused",
-   "progress": 0.585,
+   "progress": 0.6,
    "chip": null,
    "met": false,
    "chipFor": null,
@@ -3855,10 +3858,10 @@
    "projection": "No day with none yet, so no date; the earliest possible is 20 Dec",
    "chip": null,
    "proj": null,
-   "worst": 53,
+   "worst": 55,
    "lastFull": 22,
    "today": 10,
-   "progress": 0.585,
+   "progress": 0.6,
    "head": 22,
    "headLabel": "yesterday",
    "caption": "refused",
@@ -3898,7 +3901,7 @@
     },
     {
      "day": "2026-12-07",
-     "value": 53,
+     "value": 55,
      "complete": true
     },
     {

@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec, 20:03 PT",
+ "updated": "13 Dec, 20:41 PT",
  "today": "2026-12-13",
  "layers": {
   "team": [
@@ -13,11 +13,11 @@
     "label": "2 hours",
     "every": "every 2 hours",
     "n": null,
-    "last": "13 Dec 18:45",
-    "next": "13 Dec 21:13",
-    "finding": "The limit moved to the publish step. Every group is published through one machine; its update on Sunday evening stopped the line for 31.7 minutes although a group was ready. Two rules followed: the reading ten minutes before each landing now includes a publisher check, and the only publishing machine gets no update until a second publishing lane is proven. Ten small fixes were handed to builders from 17:00; four were screened; none had landed by 18:45. Changes per landing: middle 2.5 against an aim of four.",
+    "last": "13 Dec 20:41",
+    "next": "13 Dec 23:13",
+    "finding": "The limit is the path from a green screen to a run on the faster test machine. Eight changes landed in three landings. A group of six failed in test: the failure led to a real defect being found in one member, in a test no screen had required. The faster machine then stood free 17 minutes while a single change was rebuilt, because no spare was ready. A rule made to prevent that (re-run every test that imports a changed module) selected 716 files for the next group, more than a full run; the Chief ruled an exception so an idle machine never waits for it. Five rulings came in under three minutes on the failed run, three before the failing assertion was read. Changes per landing: middle 2.5 against an aim of four. Three of ten small fixes handed to builders have landed.",
     "prevents": "A fault of the moment going unseen for a day.",
-    "count": "review 44 was the latest"
+    "count": "review 48 was the latest"
    },
    {
     "key": "day",
@@ -67,15 +67,15 @@
   "today": {
    "day": "2026-12-13",
    "granted": 22,
-   "refused": 8,
+   "refused": 9,
    "notAccepted": 1,
    "auditChecks": 2,
    "timerChecks": 5,
-   "refusedLandings": 4,
+   "refusedLandings": 5,
    "refusedByReason": {
     "retry-history-unknown": 2,
     "squash-audit-inputs-unproved": 2,
-    "landing-parent-not-last-green": 4
+    "landing-parent-not-last-green": 5
    },
    "missedCause": "11 full main checks by 17:05: 3 overnight (reruns and unknown retry history), 4 by the two-hour timer (04:15, 06:41, 12:56 and one planned ahead at 16:13), 2 from audits changes, 1 unknown retry history, 1 at 17:02 because the planned check's late pass moved the last passing commit backwards. No machine lost"
   },
@@ -94,7 +94,7 @@
    },
    {
     "day": "2026-12-13",
-    "versions": 4,
+    "versions": 5,
     "minutes": 90,
     "complete": false
    }
@@ -163,7 +163,7 @@
      },
      {
       "day": "2026-12-13",
-      "value": 945,
+      "value": 996,
       "complete": false
      }
     ]
@@ -204,18 +204,6 @@
    }
   ],
   "readiness": [
-   {
-    "day": "2026-12-13",
-    "at": "12:07",
-    "nextStartMin": 4.5,
-    "screened": "yes",
-    "note": null,
-    "discoverySec": null,
-    "changes": 1,
-    "ts": "2026-12-13T20:07:59.631Z",
-    "solo": null,
-    "publisher": null
-   },
    {
     "day": "2026-12-13",
     "at": "12:38",
@@ -329,7 +317,7 @@
     "at": "19:02",
     "nextStartMin": 11.1,
     "screened": "yes",
-    "note": null,
+    "note": "The next change read ready at the ten-minute mark, but was then refused at the publish check: its screen had run on an older version of the main line. A fallback change started 11.1 minutes after this landing.",
     "discoverySec": null,
     "changes": 6,
     "ts": "2026-12-14T03:02:38.998Z",
@@ -341,20 +329,32 @@
     "at": "19:40",
     "nextStartMin": 7.7,
     "screened": "no",
-    "note": null,
+    "note": "The next group was ready 2.7 minutes before this landing. It started 7.7 minutes after it with no wait for screens: the time went to moving it onto the new main line, checks and publishing. That group then failed in test.",
     "discoverySec": null,
     "changes": 1,
     "ts": "2026-12-14T03:40:37.664Z",
     "solo": null,
     "publisher": "yes"
+   },
+   {
+    "day": "2026-12-13",
+    "at": "20:38",
+    "nextStartMin": null,
+    "screened": "yes",
+    "note": "The next group was ready under an exception ruled at 20:23: its members' own tests, the type check and a fixture run were green; a wider screen of 716 files was still running as advice. No fallback change was ready.",
+    "discoverySec": null,
+    "changes": 1,
+    "ts": "2026-12-14T04:38:26.865Z",
+    "solo": "it changes which failures the test line may forgive, so it lands alone so a failure points at it",
+    "publisher": "yes"
    }
   ],
   "alone": {
    "since": "13:12",
-   "landings": 10,
-   "changes": 31,
-   "idleMin": 131.8,
-   "spanMin": 410.9,
+   "landings": 11,
+   "changes": 32,
+   "idleMin": 144.6,
+   "spanMin": 449.2,
    "handoffs": [
     {
      "at": "13:22",
@@ -426,12 +426,23 @@
     {
      "at": "19:55",
      "failed": true,
-     "min": 7.8,
+     "min": 17.0,
+     "open": false
+    },
+    {
+     "at": "20:38",
+     "failed": false,
+     "min": 3.3,
      "open": true
     }
    ],
    "incidentMin": 31.7,
-   "solo": [],
+   "solo": [
+    {
+     "at": "20:38",
+     "why": "it changes which failures the test line may forgive, so it lands alone so a failure points at it"
+    }
+   ],
    "perLanding": [
     4,
     6,
@@ -481,15 +492,15 @@
    "unit": "min, last hand-off",
    "alarmText": "aim 5, alarm at 10",
    "alarmAbove": 10,
-   "value": 7.8,
-   "detail": "still waiting",
-   "alarm": true
+   "value": 3.3,
+   "detail": "still waiting (an open wait alarms once past the aim of 5)",
+   "alarm": false
   },
   {
    "id": "A2",
    "loss": "Full runs lost to an intermittent failure today",
    "value": 2,
-   "asOf": "17:02 (12:53: cleanup failed after all 7 tests passed, reported fixed on main; 13:22: a real defect that shows only sometimes, first seen 5 Dec)",
+   "asOf": "20:20 (12:53: cleanup failed after all 7 tests passed, reported fixed on main; 13:22: a real defect that shows only sometimes, first seen 5 Dec. The 19:55 failed run is not counted here: reading its failure led to a defect being found in one member of the group; to be confirmed by the Chief)",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
@@ -502,14 +513,14 @@
    "alarmText": "alarm at any nobody planned",
    "alarmAbove": 0,
    "planned": {
-    "2026-12-13": 1
+    "2026-12-13": 2
    },
    "extra": {
     "2026-12-13": 1
    },
-   "note": "1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 11 that followed overnight reruns or unknown retry history",
-   "value": 7,
-   "detail": "7 nobody planned: 4 by the two-hour timer, 2 by an audits change, 1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 11 that followed overnight reruns or unknown retry history. 1 more was planned ahead and is not counted.",
+   "note": "1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 12 that followed overnight reruns or unknown retry history",
+   "value": 6,
+   "detail": "6 nobody planned: 3 by the two-hour timer, 2 by an audits change, 1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused. Not counted here: 4 more of today's 12 that followed overnight reruns or unknown retry history. 2 more was planned ahead and is not counted.",
    "alarm": true
   },
   {
@@ -578,8 +589,8 @@
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "note": "Not every refusal costs a main check: the main-check count is the row above",
-   "value": 8,
-   "detail": "4 because the commit before it was not the last one recorded as passing; 2 because the test line no longer knew its earlier retries; 2 because an audits file changed. These lines belong to 4 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
+   "value": 9,
+   "detail": "5 because the commit before it was not the last one recorded as passing; 2 because the test line no longer knew its earlier retries; 2 because an audits file changed. These lines belong to 5 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
    "alarm": true
   },
   {
@@ -595,7 +606,7 @@
   }
  ],
  "runLen": {
-  "runs": 27,
+  "runs": 28,
   "median": 26.0,
   "p90": 37.7,
   "longest": 45.6,
@@ -610,8 +621,8 @@
    },
    {
     "machine": "M5",
-    "runs": 23,
-    "median": 26.0,
+    "runs": 24,
+    "median": 25.8,
     "longest": 28.2
    }
   ]
@@ -684,7 +695,7 @@
   },
   {
    "day": "2026-12-13",
-   "passes": 27,
+   "passes": 28,
    "repeated": 0,
    "moved": 0,
    "held": 0,
@@ -693,8 +704,8 @@
   }
  ],
  "passMerge": {
-  "merged": 26,
-  "atOnce": 26,
+  "merged": 27,
+  "atOnce": 27,
   "waited": 0,
   "longest": 0,
   "waits": [],
@@ -904,11 +915,11 @@
   },
   {
    "day": "2026-12-13",
-   "merged": 26,
-   "runs": 32,
+   "merged": 27,
+   "runs": 33,
    "perRun": 0.8,
-   "changes": 28,
-   "delivered": 70,
+   "changes": 29,
+   "delivered": 71,
    "groups": 18,
    "complete": false
   }
@@ -961,8 +972,8 @@
   },
   {
    "day": "2026-12-13",
-   "runs": 23,
-   "middle": 26.0,
+   "runs": 24,
+   "middle": 25.8,
    "fastest": 24.2
   }
  ],
@@ -970,17 +981,17 @@
   {
    "label": "Claude 3",
    "kind": "Claude",
-   "used": 74,
-   "unused": 26,
-   "fableUsed": 78,
-   "hours": 45.9,
+   "used": 75,
+   "unused": 25,
+   "fableUsed": 80,
+   "hours": 45.3,
    "setBacks": null,
    "weekGonePct": 73,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Tue 17:59",
-   "readAgoMin": 2
+   "resets": "Tue 18:00",
+   "readAgoMin": 0
   },
   {
    "label": "Claude 2",
@@ -988,7 +999,7 @@
    "used": 90,
    "unused": 10,
    "fableUsed": 7,
-   "hours": 57.9,
+   "hours": 57.3,
    "setBacks": [
     {
      "day": "Thu 10 Dec",
@@ -999,53 +1010,53 @@
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Wed 05:59",
-   "readAgoMin": 2
+   "resets": "Wed 06:00",
+   "readAgoMin": 0
   },
   {
    "label": "Claude 9",
    "kind": "Claude",
-   "used": 67,
-   "unused": 33,
+   "used": 68,
+   "unused": 32,
    "fableUsed": 65,
-   "hours": 67.9,
+   "hours": 67.3,
    "setBacks": null,
    "weekGonePct": 60,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 15:59",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Claude 7",
    "kind": "Claude",
-   "used": 25,
-   "unused": 75,
-   "fableUsed": 3,
-   "hours": 83.9,
+   "used": 27,
+   "unused": 73,
+   "fableUsed": 5,
+   "hours": 83.3,
    "setBacks": null,
    "weekGonePct": 50,
-   "projectedUsed": 50,
+   "projectedUsed": 54,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Thu 08:00",
-   "readAgoMin": 2
+   "resets": "Thu 07:59",
+   "readAgoMin": 0
   },
   {
    "label": "Claude 4",
    "kind": "Claude",
-   "used": 49,
-   "unused": 51,
-   "fableUsed": 76,
-   "hours": 88.9,
+   "used": 51,
+   "unused": 49,
+   "fableUsed": 79,
+   "hours": 88.3,
    "setBacks": null,
    "weekGonePct": 47,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 12:59",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Claude 8",
@@ -1053,44 +1064,44 @@
    "used": 44,
    "unused": 56,
    "fableUsed": 6,
-   "hours": 110.9,
+   "hours": 110.3,
    "setBacks": null,
    "weekGonePct": 34,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Fri 10:59",
-   "readAgoMin": 2
+   "resets": "Fri 11:00",
+   "readAgoMin": 0
   },
   {
    "label": "Codex 1",
    "kind": "Codex",
-   "used": 16,
-   "unused": 84,
+   "used": 17,
+   "unused": 83,
    "fableUsed": null,
-   "hours": 120.0,
+   "hours": 119.4,
    "setBacks": null,
    "weekGonePct": 29,
-   "projectedUsed": 56,
+   "projectedUsed": 59,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:03",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Codex 3",
    "kind": "Codex",
-   "used": 14,
-   "unused": 86,
+   "used": 15,
+   "unused": 85,
    "fableUsed": null,
-   "hours": 120.0,
+   "hours": 119.3,
    "setBacks": null,
    "weekGonePct": 29,
-   "projectedUsed": 49,
-   "atRisk": true,
+   "projectedUsed": 52,
+   "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:01",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Codex 5",
@@ -1098,29 +1109,29 @@
    "used": 30,
    "unused": 70,
    "fableUsed": null,
-   "hours": 120.0,
+   "hours": 119.4,
    "setBacks": null,
    "weekGonePct": 29,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 20:02",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Claude 5",
    "kind": "Claude",
-   "used": 50,
-   "unused": 50,
+   "used": 51,
+   "unused": 49,
    "fableUsed": 11,
-   "hours": 131.9,
+   "hours": 131.3,
    "setBacks": null,
-   "weekGonePct": 21,
+   "weekGonePct": 22,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Claude 6",
@@ -1128,14 +1139,14 @@
    "used": 0,
    "unused": 100,
    "fableUsed": 0,
-   "hours": 136.9,
+   "hours": 136.3,
    "setBacks": null,
-   "weekGonePct": 18,
+   "weekGonePct": 19,
    "projectedUsed": 0,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 12:59",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Codex 2",
@@ -1143,14 +1154,14 @@
    "used": 2,
    "unused": 98,
    "fableUsed": null,
-   "hours": 138.3,
+   "hours": 137.7,
    "setBacks": null,
    "weekGonePct": 18,
    "projectedUsed": 11,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 14:22",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Codex 4",
@@ -1158,14 +1169,14 @@
    "used": 3,
    "unused": 97,
    "fableUsed": null,
-   "hours": 138.8,
+   "hours": 138.2,
    "setBacks": null,
-   "weekGonePct": 17,
+   "weekGonePct": 18,
    "projectedUsed": 17,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 14:51",
-   "readAgoMin": 2
+   "readAgoMin": 0
   },
   {
    "label": "Claude 1",
@@ -1173,14 +1184,14 @@
    "used": 5,
    "unused": 95,
    "fableUsed": 7,
-   "hours": 150.9,
+   "hours": 150.3,
    "setBacks": null,
-   "weekGonePct": 10,
-   "projectedUsed": 49,
+   "weekGonePct": 11,
+   "projectedUsed": 47,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 2
+   "readAgoMin": 0
   }
  ],
  "accountsExpired": [
@@ -1304,7 +1315,7 @@
    "expiredSoFar": 33,
    "resetsSoFar": 3,
    "knownSoFar": 3,
-   "projected": 50,
+   "projected": 46,
    "called": 6,
    "tooEarly": 0,
    "extraSoFar": 22,
@@ -1330,7 +1341,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "20:03"
+  "at": "20:41"
  },
  "holds": [],
  "holdsChecked": "11 Dec, 15:14",
@@ -1338,14 +1349,14 @@
   "lastChecked": "13 Dec 20:01",
   "lastOutcome": "passed",
   "lastGreen": "13 Dec 20:01",
-  "hoursSinceGreen": 0.0
+  "hoursSinceGreen": 0.7
  },
  "credits": {
   "since": "02:28",
   "firstMerge": "02:25",
-  "merges": 26,
+  "merges": 27,
   "skipped": 22,
-  "notSkipped": 4,
+  "notSkipped": 5,
   "fullChecks": 12,
   "periodic": {
    "today": 5,
@@ -1362,7 +1373,7 @@
   "blocking": false
  },
  "reruns": {
-  "passed": 27,
+  "passed": 28,
   "twice": 0,
   "extraRuns": 0
  },
@@ -1696,13 +1707,13 @@
    "iso": "2026-12-13",
    "day": "13 Dec",
    "partial": true,
-   "minutes": 1356,
-   "pct": 54,
+   "minutes": 1382,
+   "pct": 55,
    "parts": [
     {
      "k": "landed",
-     "pct": 54,
-     "minutes": 738
+     "pct": 55,
+     "minutes": 764
     },
     {
      "k": "main",
@@ -1711,7 +1722,7 @@
     },
     {
      "k": "recheck",
-     "pct": 31,
+     "pct": 30,
      "minutes": 421
     },
     {
@@ -1741,7 +1752,7 @@
     },
     {
      "k": "failed",
-     "pct": 10,
+     "pct": 9,
      "minutes": 130
     }
    ]
@@ -2050,17 +2061,17 @@
    "minutes": 491,
    "cut": 0,
    "cutMinutes": 0,
-   "merges": 26,
-   "perMerge": 18.9,
+   "merges": 27,
+   "perMerge": 18.2,
    "granted": 22,
-   "declined": 8,
+   "declined": 9,
    "baselineDeclined": 1,
    "reversed": 2,
-   "refusedMerges": 6,
+   "refusedMerges": 7,
    "reasons": [
     {
      "why": "the version the change landed on was not the last one a full check had passed",
-     "n": 4
+     "n": 5
     },
     {
      "why": "its check needed one test run again, and since a restart or a change of the machine in charge the test line no longer knew its earlier retries",
@@ -2072,18 +2083,18 @@
     }
    ],
    "idle": {
-    "hours": 20.1,
+    "hours": 20.7,
     "studio": {
-     "idle": 529,
+     "idle": 567,
      "out": 0,
      "waiting": 2,
-     "empty": 526
+     "empty": 564
     },
     "second": {
-     "idle": 523,
+     "idle": 536,
      "out": 67,
      "waiting": 37,
-     "empty": 419
+     "empty": 432
     }
    },
    "lost": {
@@ -2095,12 +2106,12 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 1203
+    "dayMinutes": 1241
    }
   }
  ],
  "quota": {
-  "at": "20:03",
+  "at": "20:41",
   "accounts": 14,
   "under25": 6,
   "over80": 1
@@ -2108,12 +2119,6 @@
  "queue": null,
  "gaps": {
   "rows": [
-   {
-    "at": "15:27",
-    "minutes": 4,
-    "over": true,
-    "open": false
-   },
    {
     "at": "15:57",
     "minutes": 4,
@@ -2155,15 +2160,21 @@
     "minutes": 8,
     "over": true,
     "open": false
+   },
+   {
+    "at": "20:38",
+    "minutes": 3,
+    "over": true,
+    "open": true
    }
   ],
   "target": 3
  },
  "retried": {
-  "today": 27,
-  "todayRetried": 3,
-  "all": 162,
-  "allRetried": 19,
+  "today": 28,
+  "todayRetried": 4,
+  "all": 163,
+  "allRetried": 20,
   "since": "9 Dec",
   "main": {
    "today": 11,
@@ -2281,23 +2292,19 @@
   }
  ],
  "disk": {
-  "studioGb": 126.2,
+  "studioGb": 123.7,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
  "declines": {
-  "merges": 26,
-  "declined": 8,
-  "afterMerge": 6,
+  "merges": 27,
+  "declined": 9,
+  "afterMerge": 7,
   "other": 0,
   "repeats": 2,
   "noBaseline": 0,
   "laterSkipped": 2,
   "rows": [
-   {
-    "at": "07:30",
-    "why": "its check needed one test run again, and since a restart or a change of the machine in charge the test line no longer knew its earlier retries"
-   },
    {
     "at": "07:30",
     "why": "its check needed one test run again, and since a restart or a change of the machine in charge the test line no longer knew its earlier retries"
@@ -2324,6 +2331,10 @@
    },
    {
     "at": "17:34",
+    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
+   },
+   {
+    "at": "20:41",
     "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
    }
   ]
@@ -2372,7 +2383,7 @@
    },
    {
     "day": "13 Dec",
-    "merges": 26,
+    "merges": 27,
     "overlapped": 2,
     "today": true,
     "ruled": true
@@ -2395,7 +2406,7 @@
  },
  "runSplit": {
   "day": "13 Dec",
-  "runs": 32,
+  "runs": 33,
   "failed": 5,
   "errored": 0,
   "stopped": 2
@@ -2458,7 +2469,7 @@
   },
   {
    "label": "20",
-   "merges": 0,
+   "merges": 1,
    "partial": true
   }
  ],
@@ -2469,12 +2480,12 @@
    "main": 37,
    "free": 83,
    "gaps": {
-    "n": 15,
+    "n": 16,
     "target": 3,
-    "over": 10,
-    "median": 11.1,
+    "over": 11,
+    "median": 11.3,
     "longest": 155,
-    "total": 525,
+    "total": 565,
     "change": {
      "n": 5,
      "over": 4,
@@ -2484,33 +2495,32 @@
     "install": {
      "n": 2,
      "total": 77
-    },
-    "openMin": 2
+    }
    }
   },
   {
    "machine": "M5",
-   "change": 59,
+   "change": 78,
    "main": 0,
-   "free": 61,
+   "free": 42,
    "gaps": {
-    "n": 28,
+    "n": 29,
     "target": 3,
-    "over": 26,
-    "median": 9.5,
+    "over": 27,
+    "median": 10.8,
     "longest": 89,
-    "total": 516,
+    "total": 533,
     "change": {
-     "n": 28,
-     "over": 26,
-     "median": 9.5,
+     "n": 29,
+     "over": 27,
+     "median": 10.8,
      "longest": 89
     },
     "install": {
      "n": 1,
      "total": 89
     },
-    "openMin": 8
+    "openMin": 3
    }
   }
  ],
@@ -2879,10 +2889,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 54,
+   "head": 55,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.415,
+   "progress": 0.434,
    "chip": null,
    "chipFor": null,
    "met": false
@@ -2898,7 +2908,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 1.0,
@@ -2971,14 +2981,14 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 4,
+   "head": 3,
    "headLabel": "of 14",
    "caption": "at risk",
    "progress": 0,
    "chip": null,
    "chipFor": null,
    "met": false,
-   "reading": "4 of 14 accounts are on pace to end their week more than half unused; 0 of them reset within 24 hours. Next to reset: Claude 3, Tue 17:59, 26% unused. Weeks that ended in the last 7 days with time unused: 3",
+   "reading": "3 of 14 accounts are on pace to end their week more than half unused; 0 of them reset within 24 hours. Next to reset: Claude 3, Tue 18:00, 25% unused. Weeks that ended in the last 7 days with time unused: 3",
    "projection": "Unused account time cannot be carried over: what is not used by the reset is gone",
    "source": "the account pool",
    "want": "down",
@@ -3035,7 +3045,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "progress": 1.0,
@@ -3117,7 +3127,7 @@
    "proj": null,
    "worst": 5,
    "lastFull": 29,
-   "today": 26,
+   "today": 27,
    "progress": 0.238,
    "head": 29,
    "headLabel": "yesterday",
@@ -3188,7 +3198,7 @@
     },
     {
      "day": "2026-12-13",
-     "value": 26,
+     "value": 27,
      "complete": false
     }
    ],
@@ -3214,9 +3224,9 @@
    },
    "worst": 66.0,
    "lastFull": 5.3,
-   "today": 15.6,
+   "today": 15.2,
    "progress": 1.0,
-   "head": 15.6,
+   "head": 15.2,
    "headLabel": "today",
    "caption": "% failed",
    "source": "the test line log",
@@ -3285,14 +3295,14 @@
     },
     {
      "day": "2026-12-13",
-     "value": 15.6,
+     "value": 15.2,
      "complete": false
     }
    ],
    "sample": {
-    "todayRuns": 32,
-    "todayValue": 15.6,
-    "headRuns": 32,
+    "todayRuns": 33,
+    "todayValue": 15.2,
+    "headRuns": 33,
     "min": 10
    },
    "companion": {
@@ -3476,9 +3486,9 @@
    "proj": null,
    "worst": 32.8,
    "lastFull": 24.6,
-   "today": 26.0,
+   "today": 25.8,
    "progress": 0.36,
-   "head": 26.0,
+   "head": 25.8,
    "headLabel": "today",
    "caption": "min",
    "source": "the test line log",
@@ -3547,7 +3557,7 @@
     },
     {
      "day": "2026-12-13",
-     "value": 26.0,
+     "value": 25.8,
      "complete": false
     }
    ]
@@ -3991,14 +4001,14 @@
    "lineText": "85% (draft)",
    "trend": "closer",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Getting closer: today so far 54%, the last two full days averaged 38%. Worst day 32%. Finish line 85% (draft).",
+   "summary": "Getting closer: today so far 55%, the last two full days averaged 38%. Worst day 32%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 32,
    "lastFull": 32,
-   "today": 54,
-   "progress": 0.415,
-   "head": 54,
+   "today": 55,
+   "progress": 0.434,
+   "head": 55,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
@@ -4026,7 +4036,7 @@
     },
     {
      "day": "2026-12-13",
-     "value": 54,
+     "value": 55,
      "complete": false
     }
    ]

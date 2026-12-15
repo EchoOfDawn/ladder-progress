@@ -553,6 +553,20 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
         c.appendChild(document.createTextNode('aim'));c.appendChild(goodArrow(GOOD[i][1],11));c.appendChild(document.createTextNode(GOOD[i][2]));n.insertBefore(c,f);break;}}});
     // Landing rung: three rows, each a small bar per day (last full days), a dashed line at the draft target, and the last full day's number.
     if(data.landing&&data.landing.measures){
+      (function(){var T=document.getElementById('landtop');if(!T||!data.busy)return;var g=null;data.busy.forEach(function(b){if(b.machine==='M5'&&b.gaps)g=b.gaps;});if(!g)return;var L=(g.list||[]).slice();var open=(g.openMin!=null);if(!L.length&&!open)return;
+        var col=function(v){return v<=5?'#1a7f3c':(v<=10?'#b7791f':'#c62828');};var last=open?g.openMin:L[L.length-1].min;
+        var bx=el('div',{style:'margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#d9dde3);border-radius:10px'});
+        var hd=el('div',{style:'display:flex;align-items:baseline;gap:10px;flex-wrap:wrap'});
+        hd.appendChild(el('span',{style:'font-size:2em;font-weight:800;font-variant-numeric:tabular-nums;color:'+col(last)},String(Math.round(last))+' min'));
+        hd.appendChild(el('span',{style:'font-weight:700'},'faster machine empty between runs'+(open?' (now, still empty)':' (latest)')));
+        hd.appendChild(el('span',{class:'dim'},'target 5 or less'));hd.appendChild(el('span',{style:'font-weight:700;color:'+((g.over10||0)?'#c62828':'#1a7f3c')},(g.over10||0)+' of '+L.length+' waits today over 10 min'));bx.appendChild(hd);
+        var mx=20;
+        var row=el('div',{style:'position:relative;display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:8px;border-bottom:1px solid var(--line,#d9dde3)'});
+        var add=function(v,t,o){var w=el('div',{style:'flex:1;max-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%'});w.appendChild(el('div',{title:t+': '+v+' min',style:'width:100%;border-radius:3px 3px 0 0;height:'+Math.max(3,Math.round(56*Math.min(v,mx)/mx))+'px;background:'+col(v)+(v>mx?';border-top:4px solid #5a0f0f':'')+(o?';opacity:.55;outline:1px dashed '+col(v):'')}));row.appendChild(w);};
+        L.forEach(function(x){add(x.min,x.at,false);});if(open)add(g.openMin,'now',true);
+        row.appendChild(el('div',{style:'position:absolute;left:0;right:0;bottom:14px;border-top:1px dashed #667;pointer-events:none'}));bx.appendChild(row);
+        bx.appendChild(el('div',{class:'ly-more'},'Each bar is one wait today: from the end of one test run to the start of the next. Dashed line: 5 minutes. A dark top means longer than 20 minutes. A wait is counted on the day it ends. '+L.length+' so far, '+(g.over5||0)+' over 5, '+(g.over10||0)+' over 10.'));
+        T.parentNode.insertBefore(bx,T);})();
       (function(){var T=document.getElementById('landtop');var rows=[];
         data.landing.measures.slice(0,2).forEach(function(M){var d=(M.days||[]).filter(function(x){return x.complete;});if(!d.length)return;var last=d[d.length-1];var vs=d.map(function(x){return x.value;});var tr=(d.length>=3&&last.value>=Math.max.apply(null,vs))?'further':(d.length>=3&&last.value<=Math.min.apply(null,vs))?'closer':'flat';rows.push({M:M,last:last,tr:tr});});
         if(!rows.length)return;T.hidden=false;T.style.display='block';

@@ -424,6 +424,19 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
           t2.appendChild(el('div',{style:'position:absolute;left:0;top:0;bottom:0;width:'+(x.passed/fm*100).toFixed(1)+'%;background:var(--data)'}));
           r2.appendChild(t2);r2.appendChild(el('span',{class:'num',style:'flex:0 0 62px;text-align:right;white-space:nowrap'},x.passed+' of '+x.ended));mw.appendChild(r2);});
         mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Runs of changes and checks of the main line together. The warning colour is runs that failed or ended without a result. Passes for each hour of the day: '+[fp,fl].filter(Boolean).map(function(x){return (x.partial?'so far today ':x.day+' ')+x.passedPerHour.toFixed(2);}).join(', ')+'. Trial runs and runs stopped part way are not counted. A pass is not a merge.'));}
+      // How long one landing takes on the one test machine: main-line pass to main-line pass (data.cycles).
+      var cy=data.cycles||[];
+      if(cy.length){var cm=Math.max.apply(null,cy.map(function(x){return x.total/x.landings;}).concat([1])),cp=[['change','var(--data)',1,'change run that passed'],['main','var(--data)',0.45,'main line check that passed'],['lost','var(--over)',1,'runs that did not pass'],['other','var(--muted)',0.45,'no finished run: waiting, cancelled or a planned stop']];
+        mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'Minutes of the one test machine for each landing'));
+        cy.forEach(function(x){var rc=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px'});
+          rc.appendChild(el('span',{class:'dim num',style:'flex:0 0 84px;white-space:nowrap'},x.at));
+          var tc=el('div',{style:'position:relative;display:flex;flex:1;min-width:0;height:12px;border-radius:6px;background:var(--track);overflow:hidden',role:'img','aria-label':'Stretch that ended '+x.at+': '+Math.round(x.total/x.landings)+' minutes for each landing, '+pl(x.landings,'landing')});
+          cp.forEach(function(p){var v=p[0]==='lost'?x.changeLost+x.mainLost:x[p[0]];tc.appendChild(el('div',{style:'height:100%;width:'+(v/x.landings/cm*100).toFixed(1)+'%;background:'+p[1]+';opacity:'+p[2]}));});
+          rc.appendChild(tc);rc.appendChild(el('span',{class:'num',style:'flex:0 0 34px;text-align:right'},String(Math.round(x.total/x.landings))));mw.appendChild(rc);});
+        var ck=el('div',{class:'dim',style:'display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:5px'});
+        cp.forEach(function(p){var c1=el('span',{style:'display:inline-flex;align-items:center;gap:5px'});c1.appendChild(el('span',{style:'width:10px;height:10px;border-radius:3px;background:'+p[1]+';opacity:'+p[2]}));c1.appendChild(el('span',null,p[3]));ck.appendChild(c1);});
+        mw.appendChild(ck);
+        mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Each row runs from one pass of the main line to the next, at the time shown, with at least one landing between. A landing can hold several changes.'));}
       // How close each full run came to the time limit of one integration part (data.limitRuns, data.limitMin).
       var lr=data.limitRuns||[],lm=data.limitMin;
       if(lr.length&&lm){var lx=Math.max.apply(null,lr.map(function(x){return x.min;}).concat([lm]))*1.06,ls=lr.filter(function(x){return x.stopped;}).length;

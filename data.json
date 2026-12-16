@@ -156,12 +156,12 @@
    "mainPassed": 3,
    "ended": 9,
    "passed": 5,
-   "hours": 7.37,
+   "hours": 7.38,
    "passedPerHour": 0.68,
    "merges": 2
   }
  ],
- "updated": "16 Dec, 07:22 PT",
+ "updated": "16 Dec, 07:23 PT",
  "limitRuns": [
   {
    "ts": "2026-12-16T01:37:13.511Z",
@@ -678,8 +678,8 @@
    "since": "13:12",
    "landings": 36,
    "changes": null,
-   "idleMin": 3034.2,
-   "spanMin": 3970.2,
+   "idleMin": 3034.9,
+   "spanMin": 3970.8,
    "handoffs": [
     {
      "at": "13:22",
@@ -912,7 +912,7 @@
     {
      "at": "17:57",
      "failed": false,
-     "min": 2245.2,
+     "min": 2245.9,
      "open": true
     }
    ],
@@ -1002,7 +1002,7 @@
    "id": "A2",
    "loss": "Full runs lost to an intermittent failure today",
    "value": 2,
-   "asOf": "05:22 Wed 16 Dec (01:42, a 10-second setup limit, about 41 minutes; 03:46, a display test that timed out during a main check, 44 minutes; both passed later on the same version). Tuesday closed at 3",
+   "asOf": "07:14 Wed 16 Dec (01:42, a 10-second setup limit, about 41 minutes; 03:46, a display test that timed out during a main check, 44 minutes; both passed later on the same version). Tuesday closed at 3",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
@@ -1029,7 +1029,7 @@
    "id": "A4",
    "loss": "Passing runs that did not merge within 10 min today",
    "value": 0,
-   "asOf": "05:22 Wed 16 Dec (the one change pass today merged 17 seconds later). Tuesday closed at 1",
+   "asOf": "07:14 Wed 16 Dec (both change passes today merged within 25 seconds). Tuesday closed at 1",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
@@ -1047,8 +1047,8 @@
   {
    "id": "A6",
    "loss": "Fixes the checker made to the last review",
-   "value": 14,
-   "asOf": "review 72 (9 larger, 5 smaller)",
+   "value": 12,
+   "asOf": "review 73 (5 larger, 7 smaller)",
    "unit": "",
    "alarmText": "alarm above 2",
    "alarmAbove": 2,
@@ -1518,7 +1518,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Claude 4",
@@ -1533,7 +1533,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Claude 8",
@@ -1563,7 +1563,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Claude 6",
@@ -1583,7 +1583,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 12:59",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Claude 1",
@@ -1598,7 +1598,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Codex 1",
@@ -1613,7 +1613,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Mon 14:28",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Codex 2",
@@ -1628,7 +1628,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 14:58",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Codex 3",
@@ -1643,7 +1643,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 15:21",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Codex 5",
@@ -1666,14 +1666,14 @@
    "used": 27,
    "unused": 73,
    "fableUsed": null,
-   "hours": 149.1,
+   "hours": 149.0,
    "setBacks": null,
    "weekGonePct": 11,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 12:25",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Codex 6",
@@ -1703,7 +1703,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 17:59",
-   "readAgoMin": 7
+   "readAgoMin": 8
   },
   {
    "label": "Claude 2",
@@ -1718,7 +1718,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 05:59",
-   "readAgoMin": 7
+   "readAgoMin": 8
   }
  ],
  "accountsExpired": [
@@ -1886,7 +1886,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "07:22"
+  "at": "07:23"
  },
  "holds": [
   {
@@ -2737,8 +2737,8 @@
      "empty": 78
     },
     "second": {
-     "idle": 442,
-     "out": 442,
+     "idle": 443,
+     "out": 443,
      "waiting": 0,
      "empty": 0,
      "outAllDay": true
@@ -2753,7 +2753,7 @@
     "episodes": 1,
     "failed": 1,
     "open": false,
-    "dayMinutes": 442
+    "dayMinutes": 443
    }
   }
  ],
@@ -2795,7 +2795,7 @@
   }
  ],
  "quota": {
-  "at": "07:22",
+  "at": "07:23",
   "accounts": 15,
   "under25": 7,
   "over80": 3
@@ -2967,7 +2967,7 @@
   }
  ],
  "disk": {
-  "studioGb": 57.1,
+  "studioGb": 57.0,
   "floorGb": 49.7,
   "alarmGb": 99.5
  },
@@ -3127,9 +3127,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 47,
+   "change": 48,
    "main": 38,
-   "free": 35,
+   "free": 34,
    "gaps": {
     "n": 9,
     "target": 3,

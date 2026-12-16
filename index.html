@@ -427,7 +427,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       mw.appendChild(ky);
       mw.appendChild(el('p',null,(mr.partial?'So far today':'On '+mr.day)+' the whole main line was tested again '+pl(mr.runs,'time')+', taking '+mr.minutes+' Studio minutes'+(mr.merges==null?'':' for '+pl(mr.merges,'merge')+(mr.perMerge==null?'':': about '+Math.round(mr.perMerge)+' minutes of re-testing for each merge'))+'.'));
       var rl=mc.filter(function(x){return x.releaseRuns>0;}).slice(-2);
-      if(rl.length)mw.appendChild(el('p',null,'Full checks of a version made by an automatic release: '+rl.map(function(x){return (x.partial?'so far today':'on '+x.day)+' '+pl(x.releaseRuns,'full check')+', '+fmt(x.releaseMinutes)+' minutes';}).join('; ')+'. A release follows a merge and changes only the version number and a note. A fix that skips most of these checks was installed on 16 December at 10:16. The next release is its first test.'));
+      if(rl.length)mw.appendChild(el('p',null,'Full checks of a version made by an automatic release: '+rl.map(function(x){return (x.partial?'so far today':'on '+x.day)+' '+pl(x.releaseRuns,'full check')+', '+fmt(x.releaseMinutes)+' minutes';}).join('; ')+'. A release follows a merge and changes only the version number and a note. A rule that should skip most of these checks was installed on 16 December at 10:16. The block on releases further down shows how it is doing.'));
       // Every full run that ended in the day, change runs and main checks together, and how many passed (data.fullRuns).
       allRunsBlock(mw,data);
       // How long one landing takes on the one test machine: main-line pass to main-line pass (data.cycles).
@@ -454,6 +454,19 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
           t1.appendChild(el('div',{style:'position:absolute;left:'+(lm/lx*100).toFixed(1)+'%;top:0;bottom:0;width:2px;background:var(--ink,currentColor)'}));
           r1.appendChild(t1);r1.appendChild(el('span',{class:'num',style:'flex:0 0 34px;text-align:right'},fmt(x.min)));mw.appendChild(r1);});
         mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Minutes of the slowest integration part, with the files run early, in each of the last '+lr.length+' full runs. '+(ls?pl(ls,'run')+' stopped by a part reaching the limit (in the warning colour). ':'')+'The line marks the limit of 60 minutes, installed on 16 December at 10:16. Runs before that had a limit of 45.'));}
+      // Was each release's full check skipped? (data.releaseChecks, hand-kept from the line log)
+      var rk=data.releaseChecks,rkr=rk&&(rk.rows||[]).slice(-6);
+      if(rkr&&rkr.length){var km=Math.max.apply(null,rkr.map(function(x){return x.min;}).concat([1]));
+        mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'Full checks of each release, minutes (0 is the aim)'));
+        mw.appendChild(el('div',{style:'font-size:14px;margin-top:3px'},'Skip rule since it was installed: '+rk.skipped+' of '+pl(rk.tries,'release')+' skipped'));
+        rkr.forEach(function(x){var r2=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px'});
+          r2.appendChild(el('span',{class:'dim num',style:'flex:0 0 84px;white-space:nowrap'},x.at));
+          var t2=el('div',{style:'position:relative;flex:1;min-width:0;height:12px;border-radius:6px;background:var(--track);overflow:hidden;display:flex',role:'img','aria-label':'Release of '+x.at+': '+pl(x.runs,'finished full check')+', '+fmt(x.min)+' minutes, '+fmt(x.lost)+' of them without a pass'});
+          t2.appendChild(el('div',{style:'height:100%;width:'+((x.min-x.lost)/km*100).toFixed(1)+'%;background:var(--data)'}));
+          t2.appendChild(el('div',{style:'height:100%;width:'+(x.lost/km*100).toFixed(1)+'%;background:var(--further)'}));
+          r2.appendChild(t2);r2.appendChild(el('span',{class:'num',style:'flex:0 0 44px;text-align:right'},fmt(x.min)+(x.open?'+':'')));mw.appendChild(r2);});
+        mw.appendChild(lg([[Math.round(rkr.reduce(function(a,x){return a+x.min-x.lost;},0)),'var(--data)','minutes in checks that passed'],[Math.round(rkr.reduce(function(a,x){return a+x.lost;},0)),'var(--further)','minutes in checks without a pass']]));
+        mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},rk.text));}
       var rw=(data.releaseWaits||[]).slice(-6);
       if(rw.length){var rm=Math.max.apply(null,rw.map(function(x){return x.registryMin;}).concat([1]));
         mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'Waiting for the public package registry after each merge, minutes'));

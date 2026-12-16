@@ -413,6 +413,17 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       mw.appendChild(el('p',null,(mr.partial?'So far today':'On '+mr.day)+' the whole main line was tested again '+pl(mr.runs,'time')+', taking '+mr.minutes+' Studio minutes'+(mr.merges==null?'':' for '+pl(mr.merges,'merge')+(mr.perMerge==null?'':': about '+Math.round(mr.perMerge)+' minutes of re-testing for each merge'))+'.'));
       var rl=mc.filter(function(x){return x.releaseRuns>0;}).slice(-2);
       if(rl.length)mw.appendChild(el('p',null,'Full checks of a version made by an automatic release: '+rl.map(function(x){return (x.partial?'so far today':'on '+x.day)+' '+pl(x.releaseRuns,'full check')+', '+fmt(x.releaseMinutes)+' minutes';}).join('; ')+'. A release follows a merge and changes only the version number and a note. A fix meant to skip these checks is waiting to be merged.'));
+      // Every full run that ended in the day, change runs and main checks together, and how many passed (data.fullRuns).
+      var fr=(data.fullRuns||[]).slice(-7);
+      if(fr.length){var fm=Math.max.apply(null,fr.map(function(x){return x.ended;}).concat([1])),fl=fr[fr.length-1],fp=fr.length>1?fr[fr.length-2]:null;
+        mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'Full runs that ended each day, and how many passed'));
+        fr.forEach(function(x){var r2=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px'});
+          r2.appendChild(el('span',{class:'dim num',style:'flex:0 0 84px;white-space:nowrap'},x.partial?'today so far':x.day));
+          var t2=el('div',{style:'position:relative;flex:1;min-width:0;height:12px;border-radius:6px;background:var(--track);overflow:hidden',role:'img','aria-label':x.day+': '+x.passed+' of '+x.ended+' full runs passed'});
+          t2.appendChild(el('div',{style:'position:absolute;left:0;top:0;bottom:0;width:'+(x.ended/fm*100).toFixed(1)+'%;background:var(--over)'}));
+          t2.appendChild(el('div',{style:'position:absolute;left:0;top:0;bottom:0;width:'+(x.passed/fm*100).toFixed(1)+'%;background:var(--data)'}));
+          r2.appendChild(t2);r2.appendChild(el('span',{class:'num',style:'flex:0 0 62px;text-align:right;white-space:nowrap'},x.passed+' of '+x.ended));mw.appendChild(r2);});
+        mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Runs of changes and checks of the main line together. The warning colour is runs that failed or ended without a result. Passes for each hour of the day: '+[fp,fl].filter(Boolean).map(function(x){return (x.partial?'so far today ':x.day+' ')+x.passedPerHour.toFixed(2);}).join(', ')+'. Trial runs and runs stopped part way are not counted. A pass is not a merge.'));}
       // How close each full run came to the time limit of one integration part (data.limitRuns, data.limitMin).
       var lr=data.limitRuns||[],lm=data.limitMin;
       if(lr.length&&lm){var lx=Math.max.apply(null,lr.map(function(x){return x.min;}).concat([lm]))*1.06,ls=lr.filter(function(x){return x.stopped;}).length;

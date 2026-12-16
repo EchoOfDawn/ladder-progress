@@ -413,6 +413,17 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
       mw.appendChild(el('p',null,(mr.partial?'So far today':'On '+mr.day)+' the whole main line was tested again '+pl(mr.runs,'time')+', taking '+mr.minutes+' Studio minutes'+(mr.merges==null?'':' for '+pl(mr.merges,'merge')+(mr.perMerge==null?'':': about '+Math.round(mr.perMerge)+' minutes of re-testing for each merge'))+'.'));
       var rl=mc.filter(function(x){return x.releaseRuns>0;}).slice(-2);
       if(rl.length)mw.appendChild(el('p',null,'Full checks of a version made by an automatic release: '+rl.map(function(x){return (x.partial?'so far today':'on '+x.day)+' '+pl(x.releaseRuns,'full check')+', '+fmt(x.releaseMinutes)+' minutes';}).join('; ')+'. A release follows a merge and changes only the version number and a note. A fix meant to skip these checks is waiting to be merged.'));
+      // How close each full run came to the time limit of one integration part (data.limitRuns, data.limitMin).
+      var lr=data.limitRuns||[],lm=data.limitMin;
+      if(lr.length&&lm){var lx=Math.max.apply(null,lr.map(function(x){return x.min;}).concat([lm]))*1.06,ls=lr.filter(function(x){return x.stopped;}).length;
+        mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'How close each full run came to the '+lm+'-minute limit'));
+        lr.forEach(function(x){var r1=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px'});
+          r1.appendChild(el('span',{class:'dim num',style:'flex:0 0 84px;white-space:nowrap'},x.at));
+          var t1=el('div',{style:'position:relative;flex:1;min-width:0;height:12px;border-radius:6px;background:var(--track);overflow:hidden',role:'img','aria-label':'Run of '+x.at+': slowest integration part '+fmt(x.min)+' minutes'+(x.stopped?', stopped by the limit':'')});
+          t1.appendChild(el('div',{style:'position:absolute;left:0;top:0;bottom:0;width:'+(x.min/lx*100).toFixed(1)+'%;background:'+(x.stopped?'var(--over)':'var(--data)')}));
+          t1.appendChild(el('div',{style:'position:absolute;left:'+(lm/lx*100).toFixed(1)+'%;top:0;bottom:0;width:2px;background:var(--ink,currentColor)'}));
+          r1.appendChild(t1);r1.appendChild(el('span',{class:'num',style:'flex:0 0 34px;text-align:right'},fmt(x.min)));mw.appendChild(r1);});
+        mw.appendChild(el('div',{class:'dim',style:'font-size:12px;margin-top:4px'},'Minutes of the slowest integration part, with the files run early, in each of the last '+lr.length+' full runs. '+(ls?pl(ls,'run')+' stopped by a part reaching the limit (in the warning colour). ':'')+'The line marks the limit. A longer limit has merged and is not installed yet.'));}
       var rw=(data.releaseWaits||[]).slice(-6);
       if(rw.length){var rm=Math.max.apply(null,rw.map(function(x){return x.registryMin;}).concat([1]));
         mw.appendChild(el('div',{style:'font-size:13px;font-weight:600;margin-top:10px'},'Waiting for the public package registry after each merge, minutes'));

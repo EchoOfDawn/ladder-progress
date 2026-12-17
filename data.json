@@ -394,12 +394,12 @@
    "mainPassed": 3,
    "ended": 7,
    "passed": 5,
-   "hours": 7.4,
-   "passedPerHour": 0.68,
+   "hours": 7.49,
+   "passedPerHour": 0.67,
    "merges": 2
   }
  ],
- "updated": "17 Dec, 07:24 PT",
+ "updated": "17 Dec, 07:29 PT",
  "limitRuns": [
   {
    "ts": "2026-12-16T21:03:49.537Z",
@@ -584,10 +584,10 @@
     "key": "day",
     "label": "Day",
     "every": "once a day",
-    "n": 4,
-    "last": "16 Dec 05:36",
-    "next": "17 Dec, morning",
-    "finding": "Tuesday: 4 merges holding nineteen changes, and 6 of 10 full runs of changes did not pass. One test machine carried the whole line. A planned copy off the other machine held it for 539 minutes, and eight full runs that gave no pass took 336 more. Only 176 minutes of testing became merges. The lesson: before a machine is taken out, raise the known limits of the one that stays. Two models wrote this one.",
+    "n": 5,
+    "last": "17 Dec 07:29",
+    "next": "18 Dec, morning",
+    "finding": "Wednesday: 7 merges holding 25 changes, against 4 and 19 on Tuesday. Nine of 24 full runs did not pass and cost 412 minutes. From 16:25 the next change was usually not ready when the one test machine came free: waits ran from 19 to 85 minutes, against 9 at most before. The lesson: have the next change ready, with disk space, before the machine is free.",
     "prevents": "The same fault being rediscovered every two hours and never named as one fault."
    },
    {
@@ -910,8 +910,8 @@
    "since": "13:12",
    "landings": 43,
    "changes": null,
-   "idleMin": 4476.0,
-   "spanMin": 5412.0,
+   "idleMin": 4481.0,
+   "spanMin": 5417.0,
    "handoffs": [
     {
      "at": "13:22",
@@ -1144,7 +1144,7 @@
     {
      "at": "17:57",
      "failed": false,
-     "min": 3687.1,
+     "min": 3692.1,
      "open": true
     }
    ],
@@ -1737,14 +1737,14 @@
    "used": 94,
    "unused": 6,
    "fableUsed": 99,
-   "hours": 0.6,
+   "hours": 0.5,
    "setBacks": null,
    "weekGonePct": 100,
    "projectedUsed": 94,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 4",
@@ -1752,14 +1752,14 @@
    "used": 100,
    "unused": 0,
    "fableUsed": 90,
-   "hours": 5.6,
+   "hours": 5.5,
    "setBacks": null,
    "weekGonePct": 97,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 8",
@@ -1767,14 +1767,14 @@
    "used": 95,
    "unused": 5,
    "fableUsed": 32,
-   "hours": 27.6,
+   "hours": 27.5,
    "setBacks": null,
    "weekGonePct": 84,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 5",
@@ -1782,14 +1782,14 @@
    "used": 67,
    "unused": 33,
    "fableUsed": 12,
-   "hours": 48.6,
+   "hours": 48.5,
    "setBacks": null,
    "weekGonePct": 71,
    "projectedUsed": 94,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 6",
@@ -1797,7 +1797,7 @@
    "used": 55,
    "unused": 45,
    "fableUsed": 52,
-   "hours": 53.6,
+   "hours": 53.5,
    "setBacks": [
     {
      "day": "Tue 15 Dec",
@@ -1809,7 +1809,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 1",
@@ -1817,14 +1817,14 @@
    "used": 39,
    "unused": 61,
    "fableUsed": 14,
-   "hours": 67.6,
+   "hours": 67.5,
    "setBacks": null,
    "weekGonePct": 60,
    "projectedUsed": 65,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Codex 2",
@@ -1832,14 +1832,14 @@
    "used": 15,
    "unused": 85,
    "fableUsed": null,
-   "hours": 103.6,
+   "hours": 103.5,
    "setBacks": null,
    "weekGonePct": 38,
    "projectedUsed": 39,
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 14:58",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Codex 3",
@@ -1847,14 +1847,14 @@
    "used": 12,
    "unused": 88,
    "fableUsed": null,
-   "hours": 104.0,
+   "hours": 103.9,
    "setBacks": null,
    "weekGonePct": 38,
    "projectedUsed": 31,
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 15:21",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Codex 5",
@@ -1869,22 +1869,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Mon 15:21",
-   "readAgoMin": 9
-  },
-  {
-   "label": "Codex 4",
-   "kind": "Codex",
-   "used": 27,
-   "unused": 73,
-   "fableUsed": null,
-   "hours": 125.0,
-   "setBacks": null,
-   "weekGonePct": 26,
-   "projectedUsed": 100,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Tue 12:25",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Codex 6",
@@ -1892,14 +1877,29 @@
    "used": 11,
    "unused": 89,
    "fableUsed": null,
-   "hours": 124.6,
+   "hours": 124.5,
    "setBacks": null,
    "weekGonePct": 26,
-   "projectedUsed": 43,
+   "projectedUsed": 42,
    "atRisk": true,
    "fableFull": false,
    "resets": "Tue 11:58",
-   "readAgoMin": 9
+   "readAgoMin": 14
+  },
+  {
+   "label": "Codex 4",
+   "kind": "Codex",
+   "used": 27,
+   "unused": 73,
+   "fableUsed": null,
+   "hours": 124.9,
+   "setBacks": null,
+   "weekGonePct": 26,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Tue 12:25",
+   "readAgoMin": 14
   },
   {
    "label": "Claude 3",
@@ -1907,14 +1907,14 @@
    "used": 5,
    "unused": 95,
    "fableUsed": 0,
-   "hours": 130.6,
+   "hours": 130.5,
    "setBacks": null,
    "weekGonePct": 22,
    "projectedUsed": 22,
    "atRisk": true,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   },
   {
    "label": "Claude 2",
@@ -1922,14 +1922,29 @@
    "used": 2,
    "unused": 98,
    "fableUsed": 0,
-   "hours": 142.6,
+   "hours": 142.5,
    "setBacks": null,
    "weekGonePct": 15,
    "projectedUsed": 13,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 06:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
+  },
+  {
+   "label": "Claude 9",
+   "kind": "Claude",
+   "used": 18,
+   "unused": 82,
+   "fableUsed": 0,
+   "hours": 152.5,
+   "setBacks": null,
+   "weekGonePct": 9,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Wed 16:00",
+   "readAgoMin": 14
   },
   {
    "label": "Codex 1",
@@ -1944,22 +1959,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 15:20",
-   "readAgoMin": 9
-  },
-  {
-   "label": "Claude 9",
-   "kind": "Claude",
-   "used": 18,
-   "unused": 82,
-   "fableUsed": 0,
-   "hours": 152.6,
-   "setBacks": null,
-   "weekGonePct": 9,
-   "projectedUsed": 100,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Wed 16:00",
-   "readAgoMin": 9
+   "readAgoMin": 14
   }
  ],
  "accountsExpired": [
@@ -2135,7 +2135,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "07:24"
+  "at": "07:29"
  },
  "holds": [
   {
@@ -2154,7 +2154,7 @@
   "lastChecked": "17 Dec 06:42",
   "lastOutcome": "passed",
   "lastGreen": "17 Dec 06:42",
-  "hoursSinceGreen": 0.7
+  "hoursSinceGreen": 0.8
  },
  "credits": {
   "since": "04:22",
@@ -2987,16 +2987,16 @@
    "refusedMerges": 0,
    "reasons": [],
    "idle": {
-    "hours": 7.4,
+    "hours": 7.5,
     "studio": {
-     "idle": 199,
+     "idle": 204,
      "out": 0,
      "waiting": 0,
-     "empty": 199
+     "empty": 204
     },
     "second": {
-     "idle": 444,
-     "out": 444,
+     "idle": 449,
+     "out": 449,
      "waiting": 0,
      "empty": 0,
      "outAllDay": true
@@ -3011,7 +3011,7 @@
     "episodes": 0,
     "failed": 0,
     "open": false,
-    "dayMinutes": 444
+    "dayMinutes": 449
    }
   }
  ],
@@ -3151,7 +3151,7 @@
   ]
  },
  "quota": {
-  "at": "07:24",
+  "at": "07:29",
   "accounts": 15,
   "under25": 8,
   "over80": 3
@@ -3167,7 +3167,7 @@
    },
    {
     "at": "05:34",
-    "minutes": 110,
+    "minutes": 115,
     "over": true,
     "open": true
    }
@@ -3431,7 +3431,7 @@
  "diskParts": null,
  "sinceMerge": {
   "at": "Thu 05:34",
-  "min": 110,
+  "min": 115,
   "rows": [
    {
     "at": "05:34",
@@ -3453,7 +3453,7 @@
    },
    {
     "at": "06:42",
-    "min": 42,
+    "min": 47,
     "k": "No run",
     "c": "free"
    }
@@ -3659,9 +3659,9 @@
  "busy": [
   {
    "machine": "Studio",
-   "change": 10,
+   "change": 5,
    "main": 36,
-   "free": 74,
+   "free": 79,
    "gaps": {
     "n": 6,
     "target": 3,
@@ -3699,7 +3699,7 @@
     ],
     "over5": 4,
     "over10": 4,
-    "openMin": 42
+    "openMin": 47
    }
   },
   {
@@ -5005,9 +5005,9 @@
     ],
     "split": {
      "withRun": 87.9,
-     "withoutRun": 95.5,
+     "withoutRun": 94.6,
      "withHours": 22.3,
-     "withoutHours": 9.1
+     "withoutHours": 9.2
     }
    }
   },

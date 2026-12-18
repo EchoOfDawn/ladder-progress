@@ -394,12 +394,12 @@
    "mainPassed": 4,
    "ended": 9,
    "passed": 7,
-   "hours": 19.39,
-   "passedPerHour": 0.36,
+   "hours": 21.38,
+   "passedPerHour": 0.33,
    "merges": 3
   }
  ],
- "updated": "17 Dec, 19:23 PT",
+ "updated": "17 Dec, 21:23 PT",
  "limitRuns": [
   {
    "ts": "2026-12-16T22:42:30.337Z",
@@ -574,11 +574,11 @@
     "label": "2 hours",
     "every": "every 2 hours",
     "n": null,
-    "last": "17 Dec 19:13",
-    "next": "17 Dec 21:13",
-    "finding": "From 17:13 to 19:13 the test machine ran nothing: no change was tested, no check of main ran and nothing merged. No change has been ready since the release at 14:37. A second design for copying the new main version to the second machine was sent back after one review, and preparation has been set aside since 17:26 until a trust question is settled. A change to the scheduler, so that the next change is prepared while one is being tested, was written and sent back once. The disk is 3.3 GiB short and shrinking while idle.",
+    "last": "17 Dec 21:13",
+    "next": "17 Dec 23:13",
+    "finding": "From 19:13 to 21:13 the test machine again ran nothing and nothing merged, but for a different reason: 113 of the 120 minutes were work on a route, against 13 in the two hours before. The trust question was withdrawn at 19:20 as not needed. A new route, preparing the change on the second machine alone from published code, was designed, reviewed once and corrected in 89 minutes, and stopped before its first trial run because the trial could not be shown to be sealed off. That is the third route today to stop at or near that point. No change has been ready since 14:37. The disk is 3.3 GiB short.",
     "prevents": "A fault of the moment going unseen for a day.",
-    "count": "review 91 was the latest"
+    "count": "review 92 was the latest"
    },
    {
     "key": "day",
@@ -936,8 +936,8 @@
    "since": "13:12",
    "landings": 44,
    "changes": null,
-   "idleMin": 5195.0,
-   "spanMin": 6130.9,
+   "idleMin": 5314.8,
+   "spanMin": 6250.8,
    "handoffs": [
     {
      "at": "13:22",
@@ -1170,7 +1170,7 @@
     {
      "at": "17:57",
      "failed": false,
-     "min": 4406.0,
+     "min": 4525.9,
      "open": true
     }
    ],
@@ -1268,7 +1268,7 @@
    "id": "A2",
    "loss": "Full runs lost to an intermittent failure today",
    "value": 2,
-   "asOf": "19:13 Thu 17 Dec (01:08, a test that stopped because a lock was busy; 02:51, a test that could not remove its own folder: 80 minutes together, neither in a file the change touches; none lost since; at 16:44 a check of main passed after one test was retried). Wednesday closed at 7",
+   "asOf": "21:13 Thu 17 Dec (01:08, a test that stopped because a lock was busy; 02:51, a test that could not remove its own folder: 80 minutes together, neither in a file the change touches; none lost since; at 16:44 a check of main passed after one test was retried). Wednesday closed at 7",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
@@ -1295,7 +1295,7 @@
    "id": "A4",
    "loss": "Passing runs that did not merge within 10 min today",
    "value": 0,
-   "asOf": "19:13 Thu 17 Dec (all three changes that passed today merged within a minute). Wednesday closed at 0",
+   "asOf": "21:13 Thu 17 Dec (all three changes that passed today merged within a minute). Wednesday closed at 0",
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
@@ -1313,8 +1313,8 @@
   {
    "id": "A6",
    "loss": "Fixes the checker made to the last review",
-   "value": 17,
-   "asOf": "review 90 (4 larger, 13 smaller)",
+   "value": 19,
+   "asOf": "review 91 (3 larger, 16 smaller)",
    "unit": "",
    "alarmText": "alarm above 2",
    "alarmAbove": 2,
@@ -1764,24 +1764,24 @@
    "used": 97,
    "unused": 3,
    "fableUsed": 33,
-   "hours": 15.6,
+   "hours": 13.6,
    "setBacks": null,
-   "weekGonePct": 91,
+   "weekGonePct": 92,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 8
+   "readAgoMin": 7
   },
   {
    "label": "Claude 5",
    "kind": "Claude",
-   "used": 86,
-   "unused": 14,
-   "fableUsed": 32,
-   "hours": 36.6,
+   "used": 88,
+   "unused": 12,
+   "fableUsed": 34,
+   "hours": 34.6,
    "setBacks": null,
-   "weekGonePct": 78,
+   "weekGonePct": 79,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
@@ -1793,16 +1793,16 @@
    "kind": "Claude",
    "used": 71,
    "unused": 29,
-   "fableUsed": 79,
-   "hours": 41.6,
+   "fableUsed": 80,
+   "hours": 39.6,
    "setBacks": [
     {
      "day": "Tue 15 Dec",
      "before": 53
     }
    ],
-   "weekGonePct": 75,
-   "projectedUsed": 94,
+   "weekGonePct": 76,
+   "projectedUsed": 93,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
@@ -1811,13 +1811,13 @@
   {
    "label": "Claude 1",
    "kind": "Claude",
-   "used": 45,
-   "unused": 55,
-   "fableUsed": 26,
-   "hours": 55.6,
+   "used": 46,
+   "unused": 54,
+   "fableUsed": 27,
+   "hours": 53.6,
    "setBacks": null,
-   "weekGonePct": 67,
-   "projectedUsed": 67,
+   "weekGonePct": 68,
+   "projectedUsed": 68,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
@@ -1826,13 +1826,13 @@
   {
    "label": "Codex 2",
    "kind": "Codex",
-   "used": 30,
-   "unused": 70,
+   "used": 34,
+   "unused": 66,
    "fableUsed": null,
-   "hours": 91.6,
+   "hours": 89.6,
    "setBacks": null,
-   "weekGonePct": 45,
-   "projectedUsed": 66,
+   "weekGonePct": 47,
+   "projectedUsed": 73,
    "atRisk": false,
    "fableFull": false,
    "resets": "Mon 14:58",
@@ -1844,10 +1844,10 @@
    "used": 16,
    "unused": 84,
    "fableUsed": null,
-   "hours": 92.0,
+   "hours": 90.0,
    "setBacks": null,
-   "weekGonePct": 45,
-   "projectedUsed": 35,
+   "weekGonePct": 46,
+   "projectedUsed": 34,
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 15:21",
@@ -1856,17 +1856,17 @@
   {
    "label": "Codex 5",
    "kind": "Codex",
-   "used": 28,
-   "unused": 72,
+   "used": 29,
+   "unused": 71,
    "fableUsed": null,
-   "hours": 92.0,
+   "hours": 90.0,
    "setBacks": null,
-   "weekGonePct": 45,
+   "weekGonePct": 46,
    "projectedUsed": 62,
    "atRisk": false,
    "fableFull": false,
    "resets": "Mon 15:21",
-   "readAgoMin": 8
+   "readAgoMin": 7
   },
   {
    "label": "Codex 4",
@@ -1874,10 +1874,10 @@
    "used": 27,
    "unused": 73,
    "fableUsed": null,
-   "hours": 113.0,
+   "hours": 111.0,
    "setBacks": null,
-   "weekGonePct": 33,
-   "projectedUsed": 83,
+   "weekGonePct": 34,
+   "projectedUsed": 80,
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 12:25",
@@ -1886,13 +1886,13 @@
   {
    "label": "Codex 6",
    "kind": "Codex",
-   "used": 15,
-   "unused": 85,
+   "used": 16,
+   "unused": 84,
    "fableUsed": null,
-   "hours": 112.6,
+   "hours": 110.6,
    "setBacks": null,
-   "weekGonePct": 33,
-   "projectedUsed": 45,
+   "weekGonePct": 34,
+   "projectedUsed": 47,
    "atRisk": true,
    "fableFull": false,
    "resets": "Tue 11:58",
@@ -1901,13 +1901,13 @@
   {
    "label": "Claude 3",
    "kind": "Claude",
-   "used": 8,
-   "unused": 92,
+   "used": 9,
+   "unused": 91,
    "fableUsed": 0,
-   "hours": 118.6,
+   "hours": 116.6,
    "setBacks": null,
-   "weekGonePct": 29,
-   "projectedUsed": 27,
+   "weekGonePct": 31,
+   "projectedUsed": 29,
    "atRisk": true,
    "fableFull": false,
    "resets": "Tue 18:00",
@@ -1916,13 +1916,13 @@
   {
    "label": "Claude 2",
    "kind": "Claude",
-   "used": 7,
-   "unused": 93,
+   "used": 8,
+   "unused": 92,
    "fableUsed": 0,
-   "hours": 130.6,
+   "hours": 128.6,
    "setBacks": null,
-   "weekGonePct": 22,
-   "projectedUsed": 31,
+   "weekGonePct": 23,
+   "projectedUsed": 34,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 06:00",
@@ -1931,12 +1931,12 @@
   {
    "label": "Codex 1",
    "kind": "Codex",
-   "used": 54,
-   "unused": 46,
+   "used": 57,
+   "unused": 43,
    "fableUsed": null,
-   "hours": 140.0,
+   "hours": 138.0,
    "setBacks": null,
-   "weekGonePct": 17,
+   "weekGonePct": 18,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
@@ -1946,12 +1946,12 @@
   {
    "label": "Claude 9",
    "kind": "Claude",
-   "used": 28,
-   "unused": 72,
+   "used": 29,
+   "unused": 71,
    "fableUsed": 0,
-   "hours": 140.6,
+   "hours": 138.6,
    "setBacks": null,
-   "weekGonePct": 16,
+   "weekGonePct": 17,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
@@ -1961,17 +1961,17 @@
   {
    "label": "Claude 7",
    "kind": "Claude",
-   "used": 15,
-   "unused": 85,
-   "fableUsed": 12,
-   "hours": 156.6,
+   "used": 19,
+   "unused": 81,
+   "fableUsed": 14,
+   "hours": 154.6,
    "setBacks": null,
-   "weekGonePct": 7,
+   "weekGonePct": 8,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 8
+   "readAgoMin": 7
   },
   {
    "label": "Claude 4",
@@ -1979,9 +1979,9 @@
    "used": 0,
    "unused": 100,
    "fableUsed": 0,
-   "hours": 161.6,
+   "hours": 159.6,
    "setBacks": null,
-   "weekGonePct": 4,
+   "weekGonePct": 5,
    "projectedUsed": 0,
    "atRisk": false,
    "fableFull": false,
@@ -2178,7 +2178,7 @@
   "machinesRead": 1,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "19:23"
+  "at": "21:23"
  },
  "holds": [
   {
@@ -2188,7 +2188,7 @@
    ],
    "since": "2026-12-14",
    "auto": true,
-   "detail": "The M5 has not passed a full test run for 73.4 hours (last pass 14 Dec 17:56). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
+   "detail": "The M5 has not passed a full test run for 75.4 hours (last pass 14 Dec 17:56). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
    "releases": "The M5 passes a full run"
   },
   {
@@ -2198,7 +2198,7 @@
    ],
    "since": "2026-12-17",
    "auto": true,
-   "detail": "The Studio has not passed a full test run for 2.6 hours (last pass 17 Dec 16:44). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
+   "detail": "The Studio has not passed a full test run for 4.6 hours (last pass 17 Dec 16:44). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
    "releases": "The Studio passes a full run"
   }
  ],
@@ -2207,7 +2207,7 @@
   "lastChecked": "17 Dec 16:44",
   "lastOutcome": "passed",
   "lastGreen": "17 Dec 16:44",
-  "hoursSinceGreen": 2.6
+  "hoursSinceGreen": 4.6
  },
  "credits": {
   "since": "04:22",
@@ -3040,16 +3040,16 @@
    "refusedMerges": 0,
    "reasons": [],
    "idle": {
-    "hours": 19.4,
+    "hours": 21.4,
     "studio": {
-     "idle": 833,
+     "idle": 953,
      "out": 0,
      "waiting": 0,
-     "empty": 833
+     "empty": 953
     },
     "second": {
-     "idle": 1163,
-     "out": 1163,
+     "idle": 1283,
+     "out": 1283,
      "waiting": 0,
      "empty": 0,
      "outAllDay": true
@@ -3064,7 +3064,7 @@
     "episodes": 0,
     "failed": 0,
     "open": false,
-    "dayMinutes": 1163
+    "dayMinutes": 1283
    }
   }
  ],
@@ -3204,7 +3204,7 @@
   ]
  },
  "quota": {
-  "at": "19:23",
+  "at": "21:23",
   "accounts": 15,
   "under25": 6,
   "over80": 2
@@ -3226,7 +3226,7 @@
    },
    {
     "at": "14:17",
-    "minutes": 305,
+    "minutes": 425,
     "over": true,
     "open": true
    }
@@ -3382,7 +3382,7 @@
   }
  ],
  "disk": {
-  "studioGib": 28.2,
+  "studioGib": 30.0,
   "refuseGib": 20.0,
   "startGib": 28.0,
   "alarmGib": 32.0,
@@ -3541,16 +3541,37 @@
    {
     "at": "18:30",
     "pct": 0
+   },
+   {
+    "at": "19:00",
+    "pct": 0
+   },
+   {
+    "at": "19:30",
+    "pct": 0
+   },
+   {
+    "at": "20:00",
+    "pct": 1
+   },
+   {
+    "at": "20:30",
+    "pct": 0
    }
   ]
  },
  "waitParts": {
   "from": "14:37",
-  "to": "19:13",
+  "to": "21:13",
   "rows": [
    {
-    "k": "Preparation set aside until a trust question is settled: no way to copy the new main version is approved",
-    "min": 101.8,
+    "k": "Preparation set aside until a trust question was settled (it was withdrawn at 19:20 as not needed)",
+    "min": 108.7,
+    "bad": 1
+   },
+   {
+    "k": "A new route, preparing the change on the second machine alone: designed, reviewed once, corrected, then stopped before its first trial run",
+    "min": 89.4,
     "bad": 1
    },
    {
@@ -3569,6 +3590,11 @@
     "bad": 1
    },
    {
+    "k": "Looking for other work the test machine could run: none could start",
+    "min": 18.7,
+    "bad": 1
+   },
+   {
     "k": "Preparing the next change: stopped, because the second machine did not have the new main version",
     "min": 17.0,
     "bad": 1
@@ -3581,6 +3607,11 @@
    {
     "k": "Designing a step that brings the second machine up to date",
     "min": 12.8,
+    "bad": 1
+   },
+   {
+    "k": "The safety check designed on the new basis: sent back after one review",
+    "min": 5.1,
     "bad": 1
    },
    {
@@ -3599,14 +3630,14 @@
     "bad": 0
    }
   ],
-  "title": "Latest wait on the test machine, from 14:37, still open at 19:13",
-  "foot": "Each minute is counted once. The machine was also short of the disk space it needs to start, the whole time: 3.3 GiB short at 19:05, and losing about 1 GiB an hour while idle. The wait before this one ran from 06:42 to 13:33 and was 411 minutes long.",
+  "title": "Latest wait on the test machine, from 14:37, still open at 21:13",
+  "foot": "Each minute is counted once. The machine was also short of the disk space it needs to start, the whole time: 3.3 GiB short at 21:06, after a low of 5.4 GiB short at 20:56. The wait before this one ran from 06:42 to 13:33 and was 411 minutes long.",
   "ready": {
    "count": 0,
-   "text": "Changes ready to test at 19:13: none. None has been ready since the release at 14:37, which is 276 minutes."
+   "text": "Changes ready to test at 21:13: none. None has been ready since the release at 14:37, which is 396 minutes. The second machine has been without the new main version for the same 396 minutes."
   },
   "today": {
-   "title": "What the free minutes waited for today, 00:10 to 19:13",
+   "title": "What the free minutes waited for today, 00:10 to 21:13",
    "foot": "Each minute is counted once, under the last thing that was missing. The first row is what the records leave over, and includes recovery after two failed runs. Read by hand at each review.",
    "rows": [
     {
@@ -3615,8 +3646,13 @@
      "bad": 1
     },
     {
-     "k": "Preparation set aside until a trust question is settled",
-     "min": 101.8,
+     "k": "Preparation set aside until a trust question was settled (withdrawn at 19:20 as not needed)",
+     "min": 108.7,
+     "bad": 1
+    },
+    {
+     "k": "A new route, preparing the change on the second machine alone: designed, reviewed once, corrected, then stopped before its first trial run",
+     "min": 89.4,
      "bad": 1
     },
     {
@@ -3660,6 +3696,11 @@
      "bad": 1
     },
     {
+     "k": "Looking for other work the test machine could run: none could start",
+     "min": 18.7,
+     "bad": 1
+    },
+    {
      "k": "The publishing script stopped on a word in the title of a passed test",
      "min": 14.2,
      "bad": 1
@@ -3685,6 +3726,11 @@
      "bad": 1
     },
     {
+     "k": "The safety check designed on the new basis: sent back after one review",
+     "min": 5.1,
+     "bad": 1
+    },
+    {
      "k": "A one-off admission program, needed because that stop made the pull request late",
      "min": 5.0,
      "bad": 1
@@ -3698,7 +3744,7 @@
   }
  },
  "mergeWin": {
-  "asOf": "19:23 Thu 17 Dec",
+  "asOf": "21:23 Thu 17 Dec",
   "rows": [
    {
     "k": "last 1 h",
@@ -3714,26 +3760,26 @@
    },
    {
     "k": "last 6 h",
-    "now": 1,
-    "before": 0,
+    "now": 0,
+    "before": 1,
     "b": "the period before"
    },
    {
     "k": "last 12 h",
     "now": 1,
-    "before": 4,
+    "before": 3,
     "b": "the period before"
    },
    {
     "k": "last 24 h",
-    "now": 5,
-    "before": 6,
+    "now": 4,
+    "before": 7,
     "b": "the period before"
    },
    {
-    "k": "today to 19:23",
+    "k": "today to 21:23",
     "now": 3,
-    "before": 5,
+    "before": 6,
     "b": "yesterday, same time"
    }
   ],
@@ -3748,7 +3794,7 @@
  "diskParts": null,
  "sinceMerge": {
   "at": "Thu 14:17",
-  "min": 305,
+  "min": 425,
   "rows": [
    {
     "at": "14:17",
@@ -3770,7 +3816,7 @@
    },
    {
     "at": "16:45",
-    "min": 158,
+    "min": 278,
     "k": "No run",
     "c": "free"
    }
@@ -3913,11 +3959,6 @@
  },
  "pace": [
   {
-   "label": "20",
-   "merges": 0,
-   "partial": false
-  },
-  {
    "label": "22",
    "merges": 1,
    "partial": false
@@ -3970,6 +4011,11 @@
   {
    "label": "18",
    "merges": 0,
+   "partial": false
+  },
+  {
+   "label": "20",
+   "merges": 0,
    "partial": true
   }
  ],
@@ -4020,7 +4066,7 @@
     ],
     "over5": 5,
     "over10": 5,
-    "openMin": 158
+    "openMin": 278
    }
   },
   {
@@ -4627,10 +4673,10 @@
    "measures": [
     "ladder_refused"
    ],
-   "head": 4,
+   "head": 5,
    "headLabel": "so far today",
    "caption": "refused",
-   "progress": 0.927,
+   "progress": 0.909,
    "chip": null,
    "met": false,
    "chipFor": null,
@@ -5326,9 +5372,9 @@
     ],
     "split": {
      "withRun": 85.7,
-     "withoutRun": 45.2,
+     "withoutRun": 41.3,
      "withHours": 23.7,
-     "withoutHours": 19.7
+     "withoutHours": 21.7
     }
    }
   },
@@ -5657,9 +5703,9 @@
    "proj": null,
    "worst": 55,
    "lastFull": 1,
-   "today": 4,
-   "progress": 0.927,
-   "head": 4,
+   "today": 5,
+   "progress": 0.909,
+   "head": 5,
    "headLabel": "so far today",
    "caption": "refused",
    "source": "the message log",
@@ -5748,7 +5794,7 @@
     },
     {
      "day": "2026-12-17",
-     "value": 4,
+     "value": 5,
      "complete": false
     }
    ]

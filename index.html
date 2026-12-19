@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ladder progress</title>
+<script>if(/[?&]detail=1/.test(location.search))document.documentElement.classList.add('detail');</script>
 <style>
 :root{
   --bg:#f3f5f8; --card:#ffffff; --ink:#141b24; --muted:#5a6676; --rule:#dde2e9; --grid:#eceff4;
@@ -167,11 +168,37 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   .g-label{gap:4px}
 }
 @media (max-width:374px){.g-target .g-good,.g-target .g-goal{white-space:normal}}
+
+html:not(.detail) #detailwrap{display:none}
+html,body{overflow-x:hidden}
+#glance{display:grid;gap:10px;margin-top:6px}
+.gl{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.gl-l{font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gl-big{font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.gl-big small{font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
+.gl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gl-two .gl-big{font-size:32px}
+.gl-bar{height:12px;border-radius:6px;background:var(--track);overflow:hidden;margin-top:8px}
+.gl-bar i{display:block;height:100%;border-radius:6px}
+.gl-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gl-good{background:var(--closer-bg);color:var(--closer)}.gl-bad{background:var(--further-bg);color:var(--further)}.gl-mid{background:var(--flat-bg);color:var(--flat)}
+.gl-days{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:22px;position:relative;touch-action:pan-y}
+.gl-days b{flex:1;border-radius:3px 3px 0 0;min-height:2px;background:var(--data)}
+.gl-days b.td{opacity:.55}
+.gl-tip{font-size:12px;color:var(--muted);min-height:17px;margin-top:4px;font-variant-numeric:tabular-nums}
+.gl-row{display:grid;grid-template-columns:22px 112px 1fr 26px;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--grid)}
+.gl-row:first-of-type{border-top:0}
+.gl-n{width:22px;height:22px;border-radius:50%;background:var(--flat-bg);color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gl-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-ic{font-size:18px;font-weight:700;text-align:center}
+.gl-more{display:block;text-align:center;padding:12px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--data);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
+  <section id="glance" aria-label="The numbers that matter"></section>
+  <div id="detailwrap">
   <div class="tally" id="tally" role="group" aria-label="How the nine measures on this screen are moving"></div>
   <div class="which" id="which"></div>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
@@ -187,6 +214,7 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
   <div class="grp" id="layers-h" hidden>Reviews, by time span</div>
   <section class="layers" id="layers" aria-label="Reviews by time span" hidden></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
+  </div>
 </main>
 <script>
 (function(){
@@ -708,6 +736,54 @@ details.about p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink)}
     go(true);
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far, except that the failing-runs rate leads with yesterday until 10 runs have finished today. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});
+})();
+</script>
+<script>
+(function(){
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function fmtDay(s){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var p=s.split('-');return (+p[2])+' '+m[+p[1]-1];}
+  var detail=document.documentElement.classList.contains('detail');
+  fetch('data.json?g='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var G=document.getElementById('glance');var M=d.measures||{};
+    function tag(ok,mid){var t=el('span','gl-tag '+(ok?'gl-good':(mid?'gl-mid':'gl-bad')),ok?'on goal':(mid?'close':'off goal'));return t;}
+    function days(card,m,goal,unit){
+      var pts=(m.points||[]).slice(-14);var mx=Math.max.apply(null,pts.map(function(p){return p.value||0;}).concat([goal||0,1]));
+      var w=el('div','gl-days');w.setAttribute('role','img');w.setAttribute('aria-label','One bar per day, last '+pts.length+' days');
+      var tip=el('div','gl-tip','One bar per day. The pale bar is today so far.');
+      pts.forEach(function(p){var b=el('b',p.complete?'':'td');var v=p.value||0;b.style.height=Math.max(2,Math.round(70*v/mx))+'px';
+        var good=m.want==='up'?v>=goal:v<=goal;b.style.background=good?'var(--closer)':'var(--data)';
+        var say=function(){tip.textContent=fmtDay(p.day)+(p.complete?'':' (so far)')+': '+v+(unit||'');};
+        b.addEventListener('pointerenter',say);b.addEventListener('pointerdown',say);w.appendChild(b);});
+      if(goal){var g=el('div');g.style.cssText='position:absolute;left:0;right:0;border-top:2px dashed var(--muted);bottom:'+Math.round(70*goal/mx)+'px';var gt=el('span',null,'goal '+goal);gt.style.cssText='position:absolute;right:0;top:2px;font-size:11px;color:var(--muted);background:var(--card);padding-left:4px';g.appendChild(gt);w.appendChild(g);}
+      card.appendChild(w);card.appendChild(tip);
+    }
+    // 1. merges
+    var m=M.merges;if(m){var c=el('div','gl');var l=el('div','gl-l');l.appendChild(el('span',null,'Changes merged today'));l.appendChild(tag(m.today>=m.line,false));c.appendChild(l);
+      var b=el('div','gl-big',String(m.today));b.appendChild(el('small',null,'goal '+m.line+' a day'));c.appendChild(b);
+      var br=el('div','gl-bar');var i=el('i');i.style.width=Math.min(100,Math.round(100*m.today/m.line))+'%';i.style.background=m.today>=m.line?'var(--closer)':'var(--data)';br.appendChild(i);c.appendChild(br);
+      days(c,m,m.line,' merged');G.appendChild(c);}
+    // 2. limit now
+    var ln=d.layers&&d.layers.limitNow;if(ln){var c2=el('div','gl');var l2=el('div','gl-l');l2.appendChild(el('span',null,'Slowest step right now'));l2.appendChild(tag(ln.value<=ln.goal,false));c2.appendChild(l2);
+      var n2=el('div',null,ln.what);n2.style.cssText='font-weight:700;font-size:17px;margin-top:2px';c2.appendChild(n2);
+      var b2=el('div','gl-big',String(ln.value));b2.appendChild(el('small',null,ln.unit+' · goal '+ln.goal));c2.appendChild(b2);
+      
+      c2.appendChild(el('div','gl-tip','Measured '+ln.asOf+' PT'));G.appendChild(c2);}
+    // 3. two small tiles
+    var two=el('div','gl-two');
+    [['run_min_m5','Full test run',' min','goal under '],['failed_pct','Test runs failing','%','limit ']].forEach(function(x){var q=M[x[0]];if(!q)return;var v=q.today!=null?q.today:q.lastFull;var ok=v<=q.line;var mid=!ok&&v<=q.line*1.25;
+      var c3=el('div','gl');var l3=el('div','gl-l');l3.appendChild(el('span',null,x[1]));c3.appendChild(l3);
+      var b3=el('div','gl-big',String(v));b3.appendChild(el('small',null,x[2].trim()));c3.appendChild(b3);
+      var f=el('div',null);f.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)';f.appendChild(el('span',null,x[3]+q.line+x[2]));f.appendChild(tag(ok,mid));c3.appendChild(f);two.appendChild(c3);});
+    G.appendChild(two);
+    // 4. six steps
+    if(d.rungs){var c4=el('div','gl');var l4=el('div','gl-l');l4.appendChild(el('span',null,'Six steps to a steady pipeline'));l4.appendChild(el('span',null,'bar = how close'));c4.appendChild(l4);
+      d.rungs.forEach(function(r){var row=el('div','gl-row');row.appendChild(el('span','gl-n',String(r.n)));row.appendChild(el('span','gl-name',r.short));
+        var col=r.met?'var(--closer)':(r.trend==='further'?'var(--further)':(r.trend==='closer'?'var(--closer)':'var(--data)'));
+        var br=el('div','gl-bar');br.style.marginTop='0';var i=el('i');i.style.width=Math.max(3,Math.round(100*(r.progress||0)))+'%';i.style.background=r.met?'var(--closer)':'var(--data)';br.appendChild(i);row.appendChild(br);
+        var ic=el('span','gl-ic',r.met?'✓':(r.trend==='further'?'↓':(r.trend==='closer'?'↑':'→')));ic.style.color=col;ic.title=r.met?'done':(r.trend==='further'?'getting worse':(r.trend==='closer'?'getting better':'not moving'));row.appendChild(ic);c4.appendChild(row);});
+      var k=el('div','gl-tip','✓ done · ↑ better · → not moving · ↓ worse');c4.appendChild(k);G.appendChild(c4);}
+    var a=el('a','gl-more',detail?'Hide the detail':'Show all the detail');a.href=detail?location.pathname:(location.pathname+'?detail=1');G.appendChild(a);
+  }).catch(function(){});
 })();
 </script>
 </body>

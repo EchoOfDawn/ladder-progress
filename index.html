@@ -192,6 +192,37 @@ html,body{overflow-x:hidden}
 .gl-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gl-ic{font-size:18px;font-weight:700;text-align:center}
 .gl-more{display:block;text-align:center;padding:12px;border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--data);font-weight:600;text-decoration:none}
+
+#glance{display:grid;gap:12px;margin-top:8px}
+.v{--num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px 14px 12px;position:relative;overflow:hidden}
+.v:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--st)}
+.v.bad{--st:var(--further);--stbg:var(--further-bg)}.v.warn{--st:var(--hold);--stbg:var(--hold-bg)}.v.good{--st:var(--closer);--stbg:var(--closer-bg)}
+.v-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-left:4px}
+.v-lab{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.v-pill{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--stbg);color:var(--st);white-space:nowrap}
+.v-pair{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 2px 4px}
+.v-now{font-family:var(--num);font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.v-now small{font-size:18px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+.v-goal{text-align:center;border:3px solid var(--closer);border-radius:14px;padding:4px 12px 6px;min-width:96px;background:var(--closer-bg)}
+.v-goal span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--closer)}
+.v-goal b{font-family:var(--num);font-size:30px;font-weight:800;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.v-goal b small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+.v svg{display:block;width:100%;height:auto;margin-top:6px}
+.v-tip{font-size:13px;color:var(--muted);min-height:18px;margin:4px 0 0 4px;font-variant-numeric:tabular-nums}
+.v-what{font-size:19px;font-weight:800;margin:4px 0 0 4px;line-height:1.2}
+.v2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.v2{grid-template-columns:1fr 1fr}}
+.st-row{display:grid;grid-template-columns:30px 1fr 34px;align-items:center;gap:10px;padding:9px 0 9px 4px;border-top:1px solid var(--grid)}
+.st-n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:800;font-size:15px;background:var(--flat-bg)}
+.st-mid b{display:flex;justify-content:space-between;font-size:16px;font-weight:800}
+.st-mid b i{font-style:normal;font-family:var(--num);font-variant-numeric:tabular-nums}
+.st-bar{height:14px;border-radius:7px;background:var(--track);overflow:hidden;margin-top:4px}
+.st-bar u{display:block;height:100%;border-radius:7px}
+.st-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800}
+.st-key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;font-weight:700;color:var(--muted);margin:8px 0 0 4px}
+.st-key span{display:inline-flex;align-items:center;gap:5px}
+.st-key i{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px}
+.gl-more{display:block;text-align:center;padding:14px;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--data);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -740,50 +771,69 @@ html,body{overflow-x:hidden}
 </script>
 <script>
 (function(){
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-  function fmtDay(s){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var p=s.split('-');return (+p[2])+' '+m[+p[1]-1];}
   var detail=document.documentElement.classList.contains('detail');
+  function day(s){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var p=s.split('-');return (+p[2])+' '+m[+p[1]-1];}
+  function n1(v){return (Math.round(v*10)/10).toString();}
+  var IC={good:'✓',warn:'!',bad:'✕'};
+  function card(cls,label,pill){var c=document.createElement('div');c.className='v '+cls;c.innerHTML='<div class="v-top"><span class="v-lab">'+label+'</span><span class="v-pill">'+IC[cls]+' '+pill+'</span></div>';return c;}
+  function add(c,h){var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)c.appendChild(d.firstChild);}
+  function goalBox(t,u,pre){return '<div class="v-goal"><span>'+(pre||'GOAL')+'</span><b>'+t+(u?'<small>'+u+'</small>':'')+'</b></div>';}
+  function tips(c,tip,sel){Array.prototype.forEach.call(c.querySelectorAll(sel),function(b){var f=function(){tip.textContent=b.getAttribute('data-t');};b.addEventListener('pointerenter',f);b.addEventListener('pointerdown',f);});}
+  // half-dial: value toward goal, with a tick for where the day should be by now
+  function dial(v,goal,exp,cls){var R=120,L=Math.PI*R,f=Math.min(1,v/goal);var a=Math.PI*(1-Math.min(1,exp/goal));var x1=150+(R-22)*Math.cos(a),y1=150-(R-22)*Math.sin(a),x2=150+(R+22)*Math.cos(a),y2=150-(R+22)*Math.sin(a);var lx=150+(R+40)*Math.cos(a),ly=150-(R+40)*Math.sin(a);
+    return '<svg viewBox="0 0 300 178" role="img" aria-label="'+v+' of '+goal+'">'
+    +'<path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="var(--track)" stroke-width="28" stroke-linecap="round"/>'
+    +'<path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="var(--st)" stroke-width="28" stroke-linecap="round" stroke-dasharray="'+(L*f)+' '+L+'"/>'
+    +'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>'
+    +'<text x="150" y="132" text-anchor="middle" font-size="84" font-weight="800" fill="var(--ink)" style="font-family:var(--num);letter-spacing:-2px">'+v+'</text>'
+    +'<text x="150" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted)">merged today</text>'
+    +'<text x="30" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">0</text>'
+    +'<text x="270" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="var(--closer)">'+goal+'</text></svg>';}
+  // bars per day with the goal drawn in
+  function bars(pts,goal,unit){var W=340,H=150,pad=6,top=26,base=H-20;var mx=Math.max.apply(null,pts.map(function(p){return p.value||0;}).concat([goal]))*1.02;var bw=(W-pad*2)/pts.length;var best=0;pts.forEach(function(p,i){if((p.value||0)>(pts[best].value||0))best=i;});
+    var gy=base-(base-top)*goal/mx;var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="One bar per day against the goal">';
+    s+='<rect x="0" y="'+top+'" width="'+W+'" height="'+(gy-top)+'" fill="var(--closer-bg)" opacity=".6"/>';
+    pts.forEach(function(p,i){var v=p.value||0;var h=Math.max(2,(base-top)*v/mx);var x=pad+i*bw+1;var ok=v>=goal;
+      s+='<rect class="hit" data-t="'+day(p.day)+(p.complete?'':' (so far)')+': '+v+unit+'" x="'+x+'" y="'+(base-h)+'" width="'+(bw-2)+'" height="'+h+'" rx="4" fill="'+(ok?'var(--closer)':'var(--data)')+'"'+(p.complete?'':' opacity=".55" stroke="var(--data)" stroke-dasharray="4 3"')+'/>';
+      if(i===pts.length-1||i===best)s+='<text x="'+(x+(bw-2)/2)+'" y="'+(base-h-5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">'+v+'</text>';});
+    s+='<line x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--closer)" stroke-width="3" stroke-dasharray="8 5"/>';
+    s+='<rect x="0" y="'+(gy-11)+'" width="86" height="22" rx="11" fill="var(--closer)"/><text x="43" y="'+(gy+5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">GOAL '+goal+'</text>';
+    s+='<text x="'+pad+'" y="'+(H-4)+'" font-size="12" font-weight="700" fill="var(--muted)">'+day(pts[0].day)+'</text><text x="'+(W-pad)+'" y="'+(H-4)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)">today</text></svg>';return s;}
+  // bullet: where the number sits against its goal zone (lower is better)
+  function bullet(v,goal,unit){var W=340,mx=Math.max(v,goal)*1.18,gx=W*goal/mx,vx=W*v/mx;
+    return '<svg viewBox="0 0 '+W+' 50" role="img" aria-label="'+v+unit+' against a goal of '+goal+unit+'">'
+    +'<rect x="0" y="16" width="'+W+'" height="20" rx="10" fill="var(--further-bg)"/><rect x="0" y="16" width="'+gx+'" height="20" rx="10" fill="var(--closer)" opacity=".85"/>'
+    +'<line x1="'+gx+'" x2="'+gx+'" y1="8" y2="44" stroke="var(--closer)" stroke-width="4"/>'
+    +'<circle cx="'+Math.min(W-12,Math.max(12,vx))+'" cy="26" r="12" fill="var(--st)" stroke="var(--card)" stroke-width="3"/>'+'</svg>';}
+  // trend line with the goal zone shaded
+  function trend(pts,goal,unit){pts=pts.filter(function(p){return p.value!=null;});if(pts.length<2)return '';var W=340,H=96,top=10,base=H-18;var mx=Math.max.apply(null,pts.map(function(p){return p.value;}).concat([goal]))*1.08;var X=function(i){return 8+i*(W-16)/(pts.length-1);},Y=function(v){return base-(base-top)*v/mx;};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last '+pts.length+' days against the goal">';
+    s+='<rect x="0" y="'+Y(goal)+'" width="'+W+'" height="'+(base-Y(goal))+'" fill="var(--closer-bg)"/><line x1="0" x2="'+W+'" y1="'+Y(goal)+'" y2="'+Y(goal)+'" stroke="var(--closer)" stroke-width="3" stroke-dasharray="8 5"/>';
+    s+='<polyline fill="none" stroke="var(--data)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(function(p,i){return X(i)+','+Y(p.value);}).join(' ')+'"/>';
+    pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle class="hit" data-t="'+day(p.day)+(p.complete?'':' (so far)')+': '+p.value+unit+'" cx="'+X(i)+'" cy="'+Y(p.value)+'" r="'+(last?7:5)+'" fill="'+(p.value<=goal?'var(--closer)':'var(--data)')+'" stroke="var(--card)" stroke-width="2"/>';});
+    s+='<text x="'+(W/2)+'" y="'+(Y(goal)+14)+'" text-anchor="middle" font-size="12" font-weight="800" fill="var(--closer)">GOAL ZONE</text>';
+    s+='<text x="8" y="'+(H-3)+'" font-size="12" font-weight="700" fill="var(--muted)">'+day(pts[0].day)+'</text><text x="'+(W-8)+'" y="'+(H-3)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)">today</text></svg>';return s;}
+  function lower(label,v,goal,unit,goalTxt,pts,what,tr){var r=v/goal;var cls=r<=1?'good':(r<=1.25?'warn':'bad');var pill=r<=1?'on goal':(r>=1.95?Math.round(r)+'× the goal':Math.round((r-1)*100)+'% over');
+    var c=card(cls,label,pill);if(what)add(c,'<div class="v-what">'+what+'</div>');
+    add(c,'<div class="v-pair"><div class="v-now">'+n1(v)+'<small>'+unit.trim()+'</small></div>'+goalBox(String(goal),unit.trim(),'GOAL: UNDER')+'</div>');
+    add(c,bullet(n1(v),goal,''));if(tr){var T={closer:['\u2198 getting better','var(--closer)'],further:['\u2197 getting worse','var(--further)'],flat:['\u2192 not moving','var(--flat)']}[tr];if(T)add(c,'<div style="font-size:16px;font-weight:800;margin:4px 0 0 4px;color:'+T[1]+'">'+T[0]+'</div>');}if(pts){add(c,trend(pts.slice(-14),goal,unit));add(c,'<div class="v-tip">Touch a point for its day.</div>');tips(c,c.querySelector('.v-tip'),'.hit');}return c;}
   fetch('data.json?g='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var G=document.getElementById('glance');var M=d.measures||{};
-    function tag(ok,mid){var t=el('span','gl-tag '+(ok?'gl-good':(mid?'gl-mid':'gl-bad')),ok?'on goal':(mid?'close':'off goal'));return t;}
-    function days(card,m,goal,unit){
-      var pts=(m.points||[]).slice(-14);var mx=Math.max.apply(null,pts.map(function(p){return p.value||0;}).concat([goal||0,1]));
-      var w=el('div','gl-days');w.setAttribute('role','img');w.setAttribute('aria-label','One bar per day, last '+pts.length+' days');
-      var tip=el('div','gl-tip','One bar per day. The pale bar is today so far.');
-      pts.forEach(function(p){var b=el('b',p.complete?'':'td');var v=p.value||0;b.style.height=Math.max(2,Math.round(70*v/mx))+'px';
-        var good=m.want==='up'?v>=goal:v<=goal;b.style.background=good?'var(--closer)':'var(--data)';
-        var say=function(){tip.textContent=fmtDay(p.day)+(p.complete?'':' (so far)')+': '+v+(unit||'');};
-        b.addEventListener('pointerenter',say);b.addEventListener('pointerdown',say);w.appendChild(b);});
-      if(goal){var g=el('div');g.style.cssText='position:absolute;left:0;right:0;border-top:2px dashed var(--muted);bottom:'+Math.round(70*goal/mx)+'px';var gt=el('span',null,'goal '+goal);gt.style.cssText='position:absolute;right:0;top:2px;font-size:11px;color:var(--muted);background:var(--card);padding-left:4px';g.appendChild(gt);w.appendChild(g);}
-      card.appendChild(w);card.appendChild(tip);
-    }
-    // 1. merges
-    var m=M.merges;if(m){var c=el('div','gl');var l=el('div','gl-l');l.appendChild(el('span',null,'Changes merged today'));l.appendChild(tag(m.today>=m.line,false));c.appendChild(l);
-      var b=el('div','gl-big',String(m.today));b.appendChild(el('small',null,'goal '+m.line+' a day'));c.appendChild(b);
-      var br=el('div','gl-bar');var i=el('i');i.style.width=Math.min(100,Math.round(100*m.today/m.line))+'%';i.style.background=m.today>=m.line?'var(--closer)':'var(--data)';br.appendChild(i);c.appendChild(br);
-      days(c,m,m.line,' merged');G.appendChild(c);}
-    // 2. limit now
-    var ln=d.layers&&d.layers.limitNow;if(ln){var c2=el('div','gl');var l2=el('div','gl-l');l2.appendChild(el('span',null,'Slowest step right now'));l2.appendChild(tag(ln.value<=ln.goal,false));c2.appendChild(l2);
-      var n2=el('div',null,ln.what);n2.style.cssText='font-weight:700;font-size:17px;margin-top:2px';c2.appendChild(n2);
-      var b2=el('div','gl-big',String(ln.value));b2.appendChild(el('small',null,ln.unit+' · goal '+ln.goal));c2.appendChild(b2);
-      
-      c2.appendChild(el('div','gl-tip','Measured '+ln.asOf+' PT'));G.appendChild(c2);}
-    // 3. two small tiles
-    var two=el('div','gl-two');
-    [['run_min_m5','Full test run',' min','goal under '],['failed_pct','Test runs failing','%','limit ']].forEach(function(x){var q=M[x[0]];if(!q)return;var v=q.today!=null?q.today:q.lastFull;var ok=v<=q.line;var mid=!ok&&v<=q.line*1.25;
-      var c3=el('div','gl');var l3=el('div','gl-l');l3.appendChild(el('span',null,x[1]));c3.appendChild(l3);
-      var b3=el('div','gl-big',String(v));b3.appendChild(el('small',null,x[2].trim()));c3.appendChild(b3);
-      var f=el('div',null);f.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)';f.appendChild(el('span',null,x[3]+q.line+x[2]));f.appendChild(tag(ok,mid));c3.appendChild(f);two.appendChild(c3);});
+    var m=M.merges;if(m){var hm=/(\d\d):(\d\d)/.exec(d.updated||'');var frac=hm?(+hm[1]+(+hm[2])/60)/24:1;var exp=m.line*frac;var cls=m.today>=exp?'good':(m.today>=exp*0.7?'warn':'bad');
+      var c=card(cls,'Changes merged today',Math.round(100*m.today/m.line)+'% of goal');
+      add(c,dial(m.today,m.line,exp,cls));add(c,'<div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;margin:2px 0 8px"><span style="display:inline-block;width:5px;height:20px;border-radius:3px;background:var(--ink)"></span>should be at '+Math.round(exp)+' by now</div>');add(c,bars((m.points||[]).slice(-14),m.line,' merged'));add(c,'<div class="v-tip">Touch a bar for its day. Dashed bar: today so far.</div>');tips(c,c.querySelector('.v-tip'),'.hit');G.appendChild(c);}
+    var ln=d.layers&&d.layers.limitNow;if(ln){var c2=lower('Slowest step right now',ln.value,ln.goal,' '+ln.unit,String(ln.goal),null,ln.what);add(c2,'<div class="v-tip">Measured '+ln.asOf+' PT</div>');G.appendChild(c2);}
+    var two=document.createElement('div');two.className='v2';
+    var q=M.run_min_m5;if(q){two.appendChild(lower('Full test run',q.today!=null?q.today:q.lastFull,q.line,' min','under '+q.line,q.points,null,q.trend));}
+    q=M.failed_pct;if(q){two.appendChild(lower('Test runs failing',q.today!=null?q.today:q.lastFull,q.line,'%','under '+q.line,q.points,null,q.trend));}
     G.appendChild(two);
-    // 4. six steps
-    if(d.rungs){var c4=el('div','gl');var l4=el('div','gl-l');l4.appendChild(el('span',null,'Six steps to a steady pipeline'));l4.appendChild(el('span',null,'bar = how close'));c4.appendChild(l4);
-      d.rungs.forEach(function(r){var row=el('div','gl-row');row.appendChild(el('span','gl-n',String(r.n)));row.appendChild(el('span','gl-name',r.short));
-        var col=r.met?'var(--closer)':(r.trend==='further'?'var(--further)':(r.trend==='closer'?'var(--closer)':'var(--data)'));
-        var br=el('div','gl-bar');br.style.marginTop='0';var i=el('i');i.style.width=Math.max(3,Math.round(100*(r.progress||0)))+'%';i.style.background=r.met?'var(--closer)':'var(--data)';br.appendChild(i);row.appendChild(br);
-        var ic=el('span','gl-ic',r.met?'✓':(r.trend==='further'?'↓':(r.trend==='closer'?'↑':'→')));ic.style.color=col;ic.title=r.met?'done':(r.trend==='further'?'getting worse':(r.trend==='closer'?'getting better':'not moving'));row.appendChild(ic);c4.appendChild(row);});
-      var k=el('div','gl-tip','✓ done · ↑ better · → not moving · ↓ worse');c4.appendChild(k);G.appendChild(c4);}
-    var a=el('a','gl-more',detail?'Hide the detail':'Show all the detail');a.href=detail?location.pathname:(location.pathname+'?detail=1');G.appendChild(a);
-  }).catch(function(){});
+    if(d.rungs){var c4=document.createElement('div');c4.className='v';c4.style.setProperty('--st','var(--data)');var h='<div class="v-top"><span class="v-lab">Six steps to a steady pipeline</span></div>';
+      d.rungs.forEach(function(r){var k=r.met?'good':(r.trend==='further'?'bad':(r.trend==='closer'?'up':'flat'));var col={good:'var(--closer)',bad:'var(--further)',up:'var(--closer)',flat:'var(--flat)'}[k];var ic={good:'✓',bad:'↓',up:'↑',flat:'→'}[k];var pc=Math.round(100*(r.progress||0));
+        h+='<div class="st-row"><span class="st-n">'+r.n+'</span><div class="st-mid"><b><span>'+r.short+'</span><i>'+pc+'%</i></b><div class="st-bar"><u style="width:'+Math.max(3,pc)+'%;background:'+col+'"></u></div></div><span class="st-ic" style="background:'+col+'">'+ic+'</span></div>';});
+      h+='<div class="st-key"><span><i style="background:var(--closer)">✓</i>done</span><span><i style="background:var(--closer)">↑</i>getting better</span><span><i style="background:var(--flat)">→</i>not moving</span><span><i style="background:var(--further)">↓</i>getting worse</span></div>';
+      add(c4,h);G.appendChild(c4);}
+    var a=document.createElement('a');a.className='gl-more';a.textContent=detail?'Hide the detail':'Show all the detail';a.href=detail?location.pathname:(location.pathname+'?detail=1');G.appendChild(a);
+  }).catch(function(e){console.error(e);});
 })();
 </script>
 </body>

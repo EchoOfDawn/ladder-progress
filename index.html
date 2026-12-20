@@ -869,7 +869,7 @@ html,body{overflow-x:hidden}
       var W=300,H=118,top=18,base=H-20,n=ds.length,slot=W/Math.max(n,4),bw=Math.min(34,slot-8);
       var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+', by day"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" stroke="#9aa3ad" stroke-width="1"/>';
       ds.forEach(function(x,i){var cx=slot*(i+.5)+(n<4?(W-slot*n)/2:0),bh=Math.max(x.value?3:0,(base-top)*x.value/mx),y=base-bh;
-        var tip=dl(x.day)+(x.complete?'':' so far')+': '+x.value+(x.stopped!=null?' ('+x.stopped+' stopped part-way, '+x.rerun+' finished passes rerun)':'');
+        var tip=dl(x.day)+(x.complete?'':' so far')+': '+x.value+(x.stopped!=null?' ('+x.stopped+' stopped part-way, '+x.rerun+' finished passes rerun; moved by our own release commit alone '+x.byRelease+', by another change '+x.byChange+(x.unknown?', not known '+x.unknown:'')+')':'');
         g+='<rect class="b" data-tip="'+esc(tip)+'" x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(x.complete?'#5b6b7d':'#c2410c')+'"'+(x.complete?'':' fill-opacity=".85"')+'><title>'+esc(tip)+'</title></rect>';
         g+='<text x="'+cx+'" y="'+(y-4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+x.value+'</text>';
         g+='<text x="'+cx+'" y="'+(H-5)+'" text-anchor="middle" font-size="10.5" fill="#6b7280">'+(x.complete?dl(x.day):'today')+'</text>';});

@@ -224,12 +224,30 @@ html,body{overflow-x:hidden}
 .st-key i{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px}
 .gl-more{display:block;text-align:center;padding:14px;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--data);font-weight:700;text-decoration:none}
 </style>
+<style>
+#repeats{margin:14px 14px 6px}
+#repeats h2{font-size:17px;margin:0 0 2px;font-weight:750}
+#repeats .rp-sub{font-size:13px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:6px}
+#repeats .rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+#repeats .rp{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+#repeats .rp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#repeats .rp-name{font-size:14px;font-weight:700;line-height:1.25}
+#repeats .rp-now{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
+#repeats .rp-now small{display:block;font-size:11px;font-weight:600;color:var(--muted);text-align:right;margin-top:2px}
+#repeats .rp svg{display:block;width:100%;height:auto;margin-top:6px}
+#repeats .rp-sub svg{flex:0 0 14px;width:14px;height:14px}
+#repeats .rp svg rect.b{cursor:pointer}
+#repeats details{font-size:12.5px;color:var(--muted);margin-top:4px}
+#repeats details summary{cursor:pointer;color:#1d4ed8;list-style:none}
+#repeats .rp-tip{font-size:12.5px;min-height:17px;color:var(--ink);font-weight:600;margin-top:2px}
+</style>
 </head>
 <body>
 <main>
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
   <section id="glance" aria-label="The numbers that matter"></section>
   <div id="detailwrap">
+  <section id="repeats" aria-label="Mistakes that repeat, counted per day"></section>
   <div class="tally" id="tally" role="group" aria-label="How the nine measures on this screen are moving"></div>
   <div class="which" id="which"></div>
   <section class="gauges" id="gauges" aria-label="Whole pipeline"></section>
@@ -834,6 +852,33 @@ html,body{overflow-x:hidden}
       add(c4,h);G.appendChild(c4);}
     var a=document.createElement('a');a.className='gl-more';a.textContent=detail?'Hide the detail':'Show all the detail';a.href=detail?location.pathname:(location.pathname+'?detail=1');G.appendChild(a);
   }).catch(function(e){console.error(e);});
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('repeats');if(!box)return;
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function dl(d){var p=d.split('-');return (+p[2])+' '+M[+p[1]-1];}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  fetch('data.json?r='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var R=d.repeats;if(!R||!R.measures)return;
+    var h='<h2>Mistakes that repeat</h2><p class="rp-sub"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="#1a7f3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4"/></svg>Counted each day. Lower is better; the aim for each is none.</p><div class="rp-grid">';
+    R.measures.forEach(function(m){
+      var ds=m.days||[];if(!ds.length)return;var last=ds[ds.length-1],prev=ds.length>1?ds[ds.length-2]:null;
+      var mx=Math.max.apply(null,ds.map(function(x){return x.value;}).concat([1]));
+      var W=300,H=118,top=18,base=H-20,n=ds.length,slot=W/Math.max(n,4),bw=Math.min(34,slot-8);
+      var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(m.name)+', by day"><line x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'" stroke="#9aa3ad" stroke-width="1"/>';
+      ds.forEach(function(x,i){var cx=slot*(i+.5)+(n<4?(W-slot*n)/2:0),bh=Math.max(x.value?3:0,(base-top)*x.value/mx),y=base-bh;
+        var tip=dl(x.day)+(x.complete?'':' so far')+': '+x.value+(x.stopped!=null?' ('+x.stopped+' stopped part-way, '+x.rerun+' finished passes rerun)':'');
+        g+='<rect class="b" data-tip="'+esc(tip)+'" x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+(x.complete?'#5b6b7d':'#c2410c')+'"'+(x.complete?'':' fill-opacity=".85"')+'><title>'+esc(tip)+'</title></rect>';
+        g+='<text x="'+cx+'" y="'+(y-4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+x.value+'</text>';
+        g+='<text x="'+cx+'" y="'+(H-5)+'" text-anchor="middle" font-size="10.5" fill="#6b7280">'+(x.complete?dl(x.day):'today')+'</text>';});
+      g+='</svg>';
+      h+='<div class="rp"><div class="rp-top"><span class="rp-name">'+esc(m.name)+'</span><span class="rp-now">'+last.value+'<small>today so far'+(prev?' · '+prev.value+' the day before':'')+'</small></span></div>'+g+'<div class="rp-tip" aria-live="polite"></div><details><summary>What this counts</summary>'+esc(m.note)+'</details></div>';
+    });
+    box.innerHTML=h+'</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.rp'),function(c){var t=c.querySelector('.rp-tip');Array.prototype.forEach.call(c.querySelectorAll('rect.b'),function(b){var f=function(){t.textContent=b.getAttribute('data-tip');};b.addEventListener('mouseenter',f);b.addEventListener('click',f);b.addEventListener('touchstart',f,{passive:true});});});
+  }).catch(function(){});
 })();
 </script>
 </body>

@@ -908,6 +908,14 @@ html,body{overflow-x:hidden}
       var bp=tot?Math.round((SP.B||0)/tot*100):0;
       if(!spHead){h+='<h2 style="margin-top:16px">Why did the test lane stand empty?</h2><p class="rp-sub">Lower is better for every part; the aim is no empty minutes while a change is ready.</p>';spHead=true;}
       h+='<p class="rp-sub" style="margin-top:10px"><b>'+SP.window+'</b></p><div class="rp"><div class="rp-top"><span class="rp-name">Empty minutes</span><span class="rp-now"><b>'+bp+'%</b><small>of '+Math.round(tot)+' empty minutes: a tested change was waiting</small></span></div><div style="display:flex;border-radius:6px;overflow:hidden;margin:14px 0 8px">'+bar+'</div>'+leg+'<details><summary>What this counts</summary><p>'+SP.note+'</p></details></div>';}});
+    var LN=R.supply&&R.supply.lane;
+    if(LN&&LN.length){var lp=[['passed','in runs that passed','#1a7f3c'],['failed','in runs that failed','#c62f2f'],['thrown','in runs thrown away','#b26a00'],['running','in a run still going','#257de0'],['empty','empty','#c9d1dc']];
+      h+='<h2 style="margin-top:16px">Where did the test lane\u2019s two hours go?</h2><p class="rp-sub">More green is better; the aim is no red and no grey.</p>';
+      LN.forEach(function(L){var tot=0;lp.forEach(function(q){tot+=(L[q[0]]||0);});var bar='',leg='';
+        lp.forEach(function(q){var v=L[q[0]]||0,pc=tot?Math.round(v/tot*100):0;if(!v)return;
+          bar+='<div title="'+Math.round(v)+' min '+q[1]+' ('+pc+'%)" style="flex:'+v+' 1 0;background:'+q[2]+';height:34px;border-right:2px solid #fff;display:flex;align-items:center;justify-content:center;color:'+(q[0]==='empty'?'#1c2430':'#fff')+';font-weight:700;font-size:13px;overflow:hidden">'+(pc>=8?Math.round(v):'')+'</div>';
+          leg+='<div style="display:flex;gap:8px;align-items:baseline;margin-top:6px"><span style="flex:0 0 12px;height:12px;border-radius:3px;background:'+q[2]+';display:inline-block"></span><span><b>'+Math.round(v)+' min</b> '+q[1]+'</span></div>';});
+        h+='<p class="rp-sub" style="margin-top:10px"><b>'+esc(L.window)+'</b></p><div class="rp"><div class="rp-top"><span class="rp-name">Lane minutes</span><span class="rp-now"><b>'+L.merged+'</b><small>changes merged in these two hours</small></span></div><div style="display:flex;border-radius:6px;overflow:hidden;margin:14px 0 8px">'+bar+'</div>'+leg+(L.note?'<details><summary>What this counts</summary><p>'+esc(L.note)+'</p></details>':'')+'</div>';});}
     box.innerHTML=h;
     Array.prototype.forEach.call(box.querySelectorAll('.rp'),function(c){var t=c.querySelector('.rp-tip');Array.prototype.forEach.call(c.querySelectorAll('rect.b'),function(b){var f=function(){t.textContent=b.getAttribute('data-tip');};b.addEventListener('mouseenter',f);b.addEventListener('click',f);b.addEventListener('touchstart',f,{passive:true});});});
   }).catch(function(){});

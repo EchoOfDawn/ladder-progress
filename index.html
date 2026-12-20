@@ -909,8 +909,8 @@ html,body{overflow-x:hidden}
       if(!spHead){h+='<h2 style="margin-top:16px">Why did the test lane stand empty?</h2><p class="rp-sub">Lower is better for every part; the aim is no empty minutes while a change is ready.</p>';spHead=true;}
       h+='<p class="rp-sub" style="margin-top:10px"><b>'+SP.window+'</b></p><div class="rp"><div class="rp-top"><span class="rp-name">Empty minutes</span><span class="rp-now"><b>'+bp+'%</b><small>of '+Math.round(tot)+' empty minutes: a tested change was waiting</small></span></div><div style="display:flex;border-radius:6px;overflow:hidden;margin:14px 0 8px">'+bar+'</div>'+leg+'<details><summary>What this counts</summary><p>'+SP.note+'</p></details></div>';}});
     var LN=R.supply&&R.supply.lane;
-    if(LN&&LN.length){var lp=[['passed','in runs that passed','#1a7f3c'],['failed','in runs that failed','#c62f2f'],['thrown','in runs thrown away','#b26a00'],['running','in a run still going','#257de0'],['empty','empty','#c9d1dc']];
-      h+='<h2 style="margin-top:16px">Where did the test lane\u2019s two hours go?</h2><p class="rp-sub">More green is better; the aim is no red and no grey.</p>';
+    if(LN&&LN.length){var lp=[['passed','in runs that passed','#1a7f3c'],['failed','in runs that failed','#c62f2f'],['thrown','in runs thrown away','#b26a00'],['running','in a run still going','#257de0'],['held','empty on a hold of our own, with a change admitted and waiting','#7a4fc0'],['empty','empty','#c9d1dc']];
+      h+='<h2 style="margin-top:16px">Where did the test lane\u2019s two hours go?</h2><p class="rp-sub">More green is better; the aim is no red, no violet and no grey.</p>';
       LN.forEach(function(L){var tot=0;lp.forEach(function(q){tot+=(L[q[0]]||0);});var bar='',leg='';
         lp.forEach(function(q){var v=L[q[0]]||0,pc=tot?Math.round(v/tot*100):0;if(!v)return;
           bar+='<div title="'+Math.round(v)+' min '+q[1]+' ('+pc+'%)" style="flex:'+v+' 1 0;background:'+q[2]+';height:34px;border-right:2px solid #fff;display:flex;align-items:center;justify-content:center;color:'+(q[0]==='empty'?'#1c2430':'#fff')+';font-weight:700;font-size:13px;overflow:hidden">'+(pc>=8?Math.round(v):'')+'</div>';

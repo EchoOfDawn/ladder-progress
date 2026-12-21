@@ -1,6 +1,6 @@
 {
  "repeats": {
-  "asOf": "21 Dec 08:26",
+  "asOf": "21 Dec 08:27",
   "measures": [
    {
     "key": "withdrawn",
@@ -1318,7 +1318,7 @@
       "b": 4.04
      }
     ],
-    "note": "These are estimates from a model made on Monday 21 December, not measurements. None of the two-machine rates has been measured. They hold only under two conditions: the second machine is available for this work, and enough changes are waiting in the queue. The second machine must also finish by its turn: in a separate check using 41 real run lengths of the lane machine, a helper fixed at 19 minutes missed its turn in 13 of 41 cases where every run passed. In the model the lane machine keeps testing the next change in the queue while the second machine starts on one further back: three changes back at 50 minutes a run, two at 35, one at 19. The lane machine takes about 19 minutes a run and 15 seconds are allowed for each landing. If an earlier change fails, the later one is tested again on the code that actually landed, and one fresh check is allowed when the second machine reports a failure. Failures are assumed to be independent. The first machine's 50 minutes comes from its checks of the main version; 35 and 19 minutes are targets. The goal of 106 merged changes a day needs about 4.4 landings an hour. Measured for comparison: the lane landed 5 changes in the two hours to 07:13 on Monday, which is 2.5 an hour. The two rented-machine rows assume a rented machine that runs most of the test files in 7 to 9 minutes, with 89 files that it cannot run taking 281 seconds elsewhere. Three things limit these two rows: the earlier fast runs on a rented machine were not clean; the split of 89 files is a past scenario only, and today's list assigns 224 files to the other machine, so these two rows would come out lower today; and one clean measurement of one full run on a rented machine is ordered and has not yet been made. No rented machine does counted work."
+    "note": "These are estimates from a model made on Monday 21 December, not measurements. None of the two-machine rates has been measured. They hold only under two conditions: the second machine is available for this work, and enough changes are waiting in the queue. The second machine must also finish by its turn: in a separate check using 41 real run lengths of the lane machine, a helper fixed at 19 minutes missed its turn in 13 of 41 cases where every run passed. In the model the lane machine keeps testing the next change in the queue while the second machine starts on one further back: three changes back at 50 minutes a run, two at 35, one at 19. The lane machine takes about 19 minutes a run and 15 seconds are allowed for each landing. If an earlier change fails, the later one is tested again on the code that actually landed, and one fresh check is allowed when the second machine reports a failure. Failures are assumed to be independent. The first machine's 50 minutes comes from its checks of the main version; 35 and 19 minutes are targets. The goal of 106 merged changes a day needs about 4.4 landings an hour. Measured for comparison: the lane landed 5 changes in the two hours to 07:13 on Monday, which is 2.5 an hour. The two rented-machine rows assume a rented machine that runs most of the test files in 7 to 9 minutes, with 89 files that it cannot run taking 281 seconds elsewhere. Three things limit these two rows: the earlier fast runs on a rented machine were not clean; the split of 89 files is a past scenario only, and today's list assigns 224 files to the other machine, which these two rows do not yet reflect; and one clean measurement of one full run on a rented machine is ordered and has not yet been made. No rented machine does counted work."
    }
   }
  },
@@ -1717,12 +1717,12 @@
    "mainPassed": 10,
    "ended": 35,
    "passed": 30,
-   "hours": 8.43,
-   "passedPerHour": 3.56,
+   "hours": 8.44,
+   "passedPerHour": 3.55,
    "merges": 19
   }
  ],
- "updated": "21 Dec, 08:25 PT",
+ "updated": "21 Dec, 08:26 PT",
  "limitRuns": [
   {
    "ts": "2026-12-21T01:25:37.174Z",
@@ -2698,7 +2698,7 @@
    "landings": 169,
    "changes": null,
    "idleMin": 7126.6,
-   "spanMin": 11233.8,
+   "spanMin": 11234.5,
    "handoffs": [
     {
      "at": "13:22",
@@ -4804,7 +4804,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 2",
@@ -4834,7 +4834,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 7",
@@ -4849,7 +4849,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 4",
@@ -4864,7 +4864,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 8",
@@ -4879,7 +4879,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 5",
@@ -4894,7 +4894,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 6",
@@ -4909,7 +4909,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Codex 1",
@@ -4947,14 +4947,14 @@
    "used": 27,
    "unused": 73,
    "fableUsed": null,
-   "hours": 125.6,
+   "hours": 125.5,
    "setBacks": null,
    "weekGonePct": 25,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:59",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Codex 5",
@@ -4969,7 +4969,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:58",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Codex 6",
@@ -4984,7 +4984,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:58",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Codex 4",
@@ -4999,7 +4999,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 16:54",
-   "readAgoMin": 19
+   "readAgoMin": 20
   },
   {
    "label": "Claude 1",
@@ -5014,7 +5014,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 20
+   "readAgoMin": 21
   }
  ],
  "accountsExpired": [
@@ -5249,7 +5249,7 @@
   "machinesRead": 2,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "08:25"
+  "at": "08:26"
  },
  "holds": [
   {
@@ -6146,7 +6146,7 @@
     "episodes": 0,
     "failed": 0,
     "open": false,
-    "dayMinutes": 505
+    "dayMinutes": 506
    }
   }
  ],
@@ -6286,7 +6286,7 @@
   ]
  },
  "quota": {
-  "at": "08:25",
+  "at": "08:26",
   "accounts": 15,
   "under25": 3,
   "over80": 4
@@ -6494,7 +6494,7 @@
   }
  ],
  "disk": {
-  "studioGib": 63.1,
+  "studioGib": 62.9,
   "refuseGib": 20.0,
   "startGib": 28.0,
   "alarmGib": 32.0,
@@ -6599,7 +6599,7 @@
    {
     "k": "last 24 h",
     "now": 45,
-    "before": 59,
+    "before": 58,
     "b": "the period before"
    },
    {
@@ -6620,7 +6620,7 @@
  "diskParts": null,
  "sinceMerge": {
   "at": "Mon 07:56",
-  "min": 29,
+  "min": 30,
   "rows": [
    {
     "at": "07:56",
@@ -8437,7 +8437,7 @@
      }
     ],
     "split": {
-     "withRun": 63.3,
+     "withRun": 63.4,
      "withoutRun": 5.4,
      "withHours": 27.3,
      "withoutHours": 5.2

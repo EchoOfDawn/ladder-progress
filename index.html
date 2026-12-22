@@ -1040,6 +1040,10 @@ html,body{overflow-x:hidden}
     if(SR&&SR.days){var rm=1;SR.days.forEach(function(q){if(q.min>rm)rm=q.min;});var rb='';
       SR.days.forEach(function(q){rb+='<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px"><span style="width:84px">'+esc(q.d)+'</span><span style="flex:1"><span style="display:inline-block;height:14px;border-radius:3px;background:#c0392b;width:'+(q.min>0?Math.max(2,Math.round(q.min/rm*100)):0)+'%"></span></span><b>'+q.min+' min</b></div>';});
       h+='<h2 style="margin-top:16px">Lane time lost to slow reads</h2><p class="rp-sub">'+esc(SR.asOf)+'. Goal: none.</p><div class="rp"><div style="font-size:13px;margin-bottom:6px"><b style="font-size:26px;color:#c0392b">'+SR.minutes+' min</b> on Monday, under one minute on the three days before</div>'+rb+'<details style="margin-top:6px"><summary>What this shows</summary><p style="font-size:13px">'+esc(SR.note)+'</p></details></div>';}
+    var IN=R.supply&&R.supply.installs;
+    if(IN&&IN.days){var im=1;IN.days.forEach(function(q){if(q.min>im)im=q.min;});var ib='';
+      IN.days.forEach(function(q){ib+='<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px"><span style="width:84px">'+esc(q.d)+'</span><span style="flex:1"><span style="display:inline-block;height:14px;border-radius:3px;background:#1f8a70;width:'+(q.min>0?Math.max(2,Math.round(q.min/im*100)):0)+'%"></span></span><b>'+q.n+' installs, '+q.min+' min</b></div>';});
+      h+='<h2 style="margin-top:16px">Installs on the lane machine</h2><p class="rp-sub">'+esc(IN.asOf)+'. Goal: none.</p><div class="rp">'+ib+'<details style="margin-top:6px"><summary>What this shows</summary><p style="font-size:13px">'+esc(IN.note)+'</p></details></div>';}
     box.innerHTML=h;
     Array.prototype.forEach.call(box.querySelectorAll('.rp'),function(c){var t=c.querySelector('.rp-tip');Array.prototype.forEach.call(c.querySelectorAll('rect.b'),function(b){var f=function(){t.textContent=b.getAttribute('data-tip');};b.addEventListener('mouseenter',f);b.addEventListener('click',f);b.addEventListener('touchstart',f,{passive:true});});});
   }).catch(function(){});

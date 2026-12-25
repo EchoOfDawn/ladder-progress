@@ -1,6 +1,6 @@
 {
  "repeats": {
-  "asOf": "25 Dec 13:42",
+  "asOf": "25 Dec 15:48",
   "measures": [
    {
     "key": "withdrawn",
@@ -260,7 +260,7 @@
     {
      "day": "2026-12-25",
      "short": 5,
-     "full": 70,
+     "full": 81,
      "shortFailed": 0,
      "fullFailed": 3,
      "complete": false
@@ -1481,6 +1481,22 @@
       null,
       null
      ]
+    },
+    {
+     "window": "25 Dec 13:13",
+     "landings": 10,
+     "two": 10,
+     "one": 0,
+     "emptyNoPublished": 0,
+     "issuedToPublished": null,
+     "reserveMinutes": [],
+     "screenedWaiting": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
     }
    ],
    "split": {
@@ -1493,6 +1509,16 @@
    },
    "splitNow": null,
    "lane": [
+    {
+     "window": "13:13 to 15:13 on Friday 25 Dec",
+     "merged": 10,
+     "passed": 93.1,
+     "failed": 10.5,
+     "running": 3.9,
+     "held": 0,
+     "empty": 12.5,
+     "note": "The lane is the faster machine. Ten of the eleven finished runs passed and one failed; 22 changes landed in 10 pull requests. The 12.5 minutes without a run: 2 minutes 12 seconds for a restart of the lane machine, 5 minutes 19 seconds for the install and nine hand-overs of 19 to 69 seconds."
+    },
     {
      "window": "11:13 to 13:13 on Friday 25 Dec",
      "merged": 10,
@@ -2322,9 +2348,13 @@
      {
       "t": "13:13",
       "n": 1
+     },
+     {
+      "t": "15:13",
+      "n": 1
      }
     ],
-    "note": "Changes that were published, admitted and waiting to be tested at the end of each two hours, not counting the one running. At 09:13 the one waiting was held by a rule of our own; at 11:13 the two waited behind a machine that was out of reach; at 13:13 seven waited behind a machine that was working, with full runs taking about 26 minutes each. At 15:13 six waited; the lane machine was nearly out of battery charge and the first machine was testing a seventh. At 17:13 seven waited behind one run on the lane machine, which was back on mains power. At 19:13 nine waited behind one run; two published changes were not yet admitted, held back by a counting error of our own that was corrected by 19:37. At 21:13 eight waited behind one run; an update of all three machines was booked for 21:38 to 22:08 and the lane machine took no new start from 21:12. At 23:13 five waited (four admitted changes and one that had failed earlier and returned by itself; it was taken out two minutes later) and no run was going: the lane machine was held for a trial of running two tests at once. At 01:13 on Monday two waited and one was running. At 03:13 on Monday one waited and one was running; at 02:43 none waited. At 05:13 on Monday five waited and one was running. At 07:13 on Monday ten waited and one was running. At 09:13 on Monday nine waited and one was running. At 11:13 on Monday nine waited and one was running. At 13:13 on Monday nine waited and one was running. At 15:13 on Monday nine waited and one was running. At 17:13 on Monday eight waited and one had just finished. At 19:13 on Monday five waited and one was running. At 21:13 on Monday seven waited and one was running. At 23:13 on Monday twelve waited and one was running. At 01:13 on Tuesday seven waited, one was running and two had passed and not landed. At 03:13 on Tuesday eleven waited and one was running. At 05:13 on Tuesday ten waited and one was running. At 07:13 on Tuesday six waited, one was running and one had passed and not landed. At 09:13 on Tuesday none waited, one was running and two had passed and not landed. At 11:13 on Tuesday none waited and one was running. At 13:13 on Tuesday none waited and none was running. At 15:13 on Tuesday one waited, one was running and one had passed and not landed. At 17:13 on Tuesday none waited and one was running. At 19:13 on Tuesday one waited and one was running. At 21:13 on Tuesday none waited and none was running. At 23:13 on Tuesday one waited and one was running. At 01:13 on Wednesday one waited and one was running. At 03:13 on Wednesday one waited and one was running. At 05:13 on Wednesday none waited and none was running. At 07:13 on Wednesday none waited and one was running. At 09:13 on Wednesday none waited. At 11:13 on Wednesday none waited. At 13:13 on Wednesday one waited. At 15:13 on Wednesday one waited. At 17:13 on Wednesday three waited. At 19:13 on Wednesday three waited. At 21:13 on Wednesday none waited. At 23:13 on Wednesday none waited. At 01:13 on Thursday none waited. At 03:13 on Thursday two waited. At 05:13 on Thursday one waited. At 07:13 on Thursday none waited. At 09:13 on Thursday none waited. At 11:13 on Thursday none waited. At 13:13 on Thursday none waited. At 15:13 on Thursday none waited. At 17:13 on Thursday two waited, both open behind the running one. At 19:13 on Thursday one waited, open behind the running one. At 21:13 on Thursday two waited, both open behind the running one. At 23:13 on Thursday one waited, open behind the running one. At 01:13 on Friday none waited for about three minutes, then one. At 03:13 on Friday none waited behind the running one. At 05:13 on Friday none waited behind the running one. At 07:13 on Friday none waited behind the running one. At 09:13 on Friday none waited behind the running one. At 11:13 on Friday none waited behind the running one. At 13:13 on Friday one waited behind the running one."
+    "note": "Changes that were published, admitted and waiting to be tested at the end of each two hours, not counting the one running. At 09:13 the one waiting was held by a rule of our own; at 11:13 the two waited behind a machine that was out of reach; at 13:13 seven waited behind a machine that was working, with full runs taking about 26 minutes each. At 15:13 six waited; the lane machine was nearly out of battery charge and the first machine was testing a seventh. At 17:13 seven waited behind one run on the lane machine, which was back on mains power. At 19:13 nine waited behind one run; two published changes were not yet admitted, held back by a counting error of our own that was corrected by 19:37. At 21:13 eight waited behind one run; an update of all three machines was booked for 21:38 to 22:08 and the lane machine took no new start from 21:12. At 23:13 five waited (four admitted changes and one that had failed earlier and returned by itself; it was taken out two minutes later) and no run was going: the lane machine was held for a trial of running two tests at once. At 01:13 on Monday two waited and one was running. At 03:13 on Monday one waited and one was running; at 02:43 none waited. At 05:13 on Monday five waited and one was running. At 07:13 on Monday ten waited and one was running. At 09:13 on Monday nine waited and one was running. At 11:13 on Monday nine waited and one was running. At 13:13 on Monday nine waited and one was running. At 15:13 on Monday nine waited and one was running. At 17:13 on Monday eight waited and one had just finished. At 19:13 on Monday five waited and one was running. At 21:13 on Monday seven waited and one was running. At 23:13 on Monday twelve waited and one was running. At 01:13 on Tuesday seven waited, one was running and two had passed and not landed. At 03:13 on Tuesday eleven waited and one was running. At 05:13 on Tuesday ten waited and one was running. At 07:13 on Tuesday six waited, one was running and one had passed and not landed. At 09:13 on Tuesday none waited, one was running and two had passed and not landed. At 11:13 on Tuesday none waited and one was running. At 13:13 on Tuesday none waited and none was running. At 15:13 on Tuesday one waited, one was running and one had passed and not landed. At 17:13 on Tuesday none waited and one was running. At 19:13 on Tuesday one waited and one was running. At 21:13 on Tuesday none waited and none was running. At 23:13 on Tuesday one waited and one was running. At 01:13 on Wednesday one waited and one was running. At 03:13 on Wednesday one waited and one was running. At 05:13 on Wednesday none waited and none was running. At 07:13 on Wednesday none waited and one was running. At 09:13 on Wednesday none waited. At 11:13 on Wednesday none waited. At 13:13 on Wednesday one waited. At 15:13 on Wednesday one waited. At 17:13 on Wednesday three waited. At 19:13 on Wednesday three waited. At 21:13 on Wednesday none waited. At 23:13 on Wednesday none waited. At 01:13 on Thursday none waited. At 03:13 on Thursday two waited. At 05:13 on Thursday one waited. At 07:13 on Thursday none waited. At 09:13 on Thursday none waited. At 11:13 on Thursday none waited. At 13:13 on Thursday none waited. At 15:13 on Thursday none waited. At 17:13 on Thursday two waited, both open behind the running one. At 19:13 on Thursday one waited, open behind the running one. At 21:13 on Thursday two waited, both open behind the running one. At 23:13 on Thursday one waited, open behind the running one. At 01:13 on Friday none waited for about three minutes, then one. At 03:13 on Friday none waited behind the running one. At 05:13 on Friday none waited behind the running one. At 07:13 on Friday none waited behind the running one. At 09:13 on Friday none waited behind the running one. At 11:13 on Friday none waited behind the running one. At 13:13 on Friday one waited behind the running one. At 15:13 on Friday one waited behind the running one."
    },
    "perLanding": {
     "aim": 23,
@@ -2658,6 +2688,11 @@
      {
       "t": "11:13",
       "min": 12,
+      "n": 10
+     },
+     {
+      "t": "13:13",
+      "min": 9,
       "n": 10
      }
     ],
@@ -3121,6 +3156,11 @@
       "t": "11:13",
       "p": 10,
       "f": 1
+     },
+     {
+      "t": "13:13",
+      "p": 10,
+      "f": 1
      }
     ],
     "note": "Every full test run of a change that ended in the two-hour window, on either machine; short runs and checks of the main version are not counted. Each row is named by the start of its window. A failed run costs the lane as many minutes as a passed one and lands nothing. Of the thirteen failed runs on Sunday, six failed on a fault in the change (03:34, 06:27, 14:54, the two of 22:42 and 23:05, which were unaltered changes that had failed before, and 23:34), and seven failed on tests that were not the change's doing as far as shown. The row for 23:13 runs to 01:13 on Monday; its second failed run (00:35 on Monday) also failed on a fault in the change. The row for 01:13 is Monday's 01:13 to 03:13; its one failed run failed on a fault in the change. The row for 03:13 on Monday: of its two failed runs one failed on a known fault in a test and one on a fault in the change; a short run that passed and a run thrown away are not counted. The row for 05:13 on Monday: five full runs passed and none failed; one of the five passed and did not land. The row for 07:13 on Monday: five full runs passed and one failed, on a test not related to its change. The row for 09:13 on Monday: four full runs passed and none failed. The row for 11:13 on Monday: four full runs passed and none failed; one more was thrown away and is not counted as a failure. The row for 13:13 on Monday: six full runs passed and none failed; the hand-over of one of the six was refused and it landed just after 15:13 without a second test. The row for 15:13 on Monday: three full runs passed and none failed; three attempts were thrown away when the main version moved and are not counted as failed. The row for 17:13 on Monday: three full runs passed and none failed; two attempts were thrown away when the main version moved and are not counted as failed. The row for 19:13 on Monday: three full runs passed and one failed on a fault of the change itself; two attempts ended on a conflict before their tests and are not counted as failed. The row for 21:13 on Monday: two full runs passed and none failed. The row for 23:13 on Monday: four full runs passed and one failed. The row for 01:13 on Tuesday: three full runs passed and two failed. The row for 03:13 on Tuesday: five full runs passed and none failed. The row for 05:13 on Tuesday: five full runs passed and none failed. The row for 07:13 on Tuesday: five full runs passed and none failed. The row for 09:13 on Tuesday: two full runs passed and none failed. The row for 11:13 on Tuesday: no full run."
@@ -3523,6 +3563,12 @@
       "main": 34,
       "change": 0,
       "free": 76
+     },
+     {
+      "t": "13:13",
+      "main": 0,
+      "change": 0,
+      "free": 55
      }
     ],
     "note": "The first machine's 120 minutes in each two-hour window, from the test line's own log. Each row is named by the start of its window. Grey: checks of the main version, which land nothing but confirm that the main version still passes. Blue: full test runs of changes; the two on Sunday both failed. Light: no run. The light part is not the same as idle: restarts, updates and holds of our own are inside it. A check of main still going at the end of a window is counted as a check of main. No change of Sunday has landed on a pass of this machine; every landing was tested on the lane machine."
@@ -3764,6 +3810,10 @@
      },
      {
       "t": "11:13",
+      "min": 0
+     },
+     {
+      "t": "13:13",
       "min": 0
      }
     ],
@@ -4055,7 +4105,7 @@
     "note": "Each bar is one check of the main version on the first machine, named by the time it began, from the test line's own log: minutes from its start to its end. A check lands nothing; it confirms that the main version still passes all tests after changes have landed. Red: the check ended with no result. The one that began at 22:31 on Sunday ran into its time limit: every unit test file had passed, one lost status message caused the whole set to be run again, and the time ran out. A check that began at 09:39 on Sunday and stopped after 8 minutes on a set-up step is left out. While a check runs, the first machine tests no change."
    },
    "unpublished": {
-    "asOf": "13:13 on Friday 25 Dec",
+    "asOf": "15:13 on Friday 25 Dec",
     "total": 13,
     "stale": 0,
     "stages": [
@@ -4091,22 +4141,6 @@
     "could": 1.5,
     "points": [
      {
-      "t": "09:13",
-      "n": 3
-     },
-     {
-      "t": "09:43",
-      "n": 4
-     },
-     {
-      "t": "10:13",
-      "n": 3
-     },
-     {
-      "t": "10:43",
-      "n": 1
-     },
-     {
       "t": "11:13",
       "n": 3
      },
@@ -4121,6 +4155,22 @@
      {
       "t": "12:43",
       "n": 3
+     },
+     {
+      "t": "13:13",
+      "n": 2
+     },
+     {
+      "t": "13:43",
+      "n": 3
+     },
+     {
+      "t": "14:13",
+      "n": 2
+     },
+     {
+      "t": "14:43",
+      "n": 2
      }
     ],
     "note": "Each bar is one half hour on Monday, named by its start: the number of changes published for the test lane in it, from the code host. The line marks what the one lane can take in half an hour, about one and a half, which is thirty minutes divided by the length of a full run with its hand-over. Bars below the line empty the queue behind the lane; bars above it fill the queue. Twenty changes were published in the four hours from 03:13 against about twelve the lane could take, and ten were waiting at 07:13."
@@ -4593,7 +4643,7 @@
     "note": "Minutes in the last 24 hours, from the test line's own records. The grey band is everything those records do not show: our other work, other projects on the same machine, and idle time. No record splits it further yet."
    },
    "kiss": {
-    "asOf": "11:13 to 13:13 on Friday 25 Dec",
+    "asOf": "13:13 to 15:13 on Friday 25 Dec",
     "handedBack": 0,
     "lateDrafts": 0,
     "openFindings": 0,
@@ -4618,13 +4668,13 @@
     "note": "From this evening every change is checked once against our own principles before its full test run, and every draft opens with three lines: the harm it removes, the smallest change that removes it, and what was left out. Handed back = drafts returned unread for missing those lines. Late drafts = drafts at a fourth version or more. Open findings = points the check raised that are neither fixed nor answered. The check counts cover the changes published in the two hours, each counted once. A check that could not run is shown as not checked yet, never as passed."
    },
    "credit": {
-    "asOf": "11:13 to 13:13 on Friday 25 Dec",
-    "run": 1,
-    "spared": 3,
+    "asOf": "13:13 to 15:13 on Friday 25 Dec",
+    "run": 0,
+    "spared": 2,
     "note": "After every landing the main version used to be tested again in full on the first machine. A landing whose files are exactly what was already tested counts as that proof. Run = full re-checks that still ran in the two hours. Accepted = landings counted as that proof, from the test line's own log. This does not say how many re-checks would otherwise have run."
    },
    "stale": {
-    "asOf": "19 to 23 Dec, the lane machine, counted at 13:13 on Friday",
+    "asOf": "19 to 23 Dec, the lane machine, counted at 15:13 on Friday",
     "days": [
      {
       "d": "Sat 19 Dec",
@@ -4986,20 +5036,20 @@
    "day": "25 Dec",
    "partial": true,
    "known": true,
-   "change": 79,
+   "change": 90,
    "changeBad": 3,
    "main": 4,
    "mainBad": 0,
    "failures": 3,
    "noResult": 0,
-   "ended": 83,
+   "ended": 94,
    "bad": 3,
-   "timed": 83,
-   "minutes": 866,
+   "timed": 94,
+   "minutes": 972,
    "badMinutes": 30,
-   "passedUnder10": 63,
+   "passedUnder10": 73,
    "noStart": 0,
-   "badPct": 3.6
+   "badPct": 3.2
   }
  ],
  "fullRuns": [
@@ -5091,18 +5141,18 @@
    "iso": "2026-12-25",
    "day": "25 Dec",
    "partial": true,
-   "change": 79,
-   "changePassed": 76,
+   "change": 90,
+   "changePassed": 87,
    "main": 4,
    "mainPassed": 4,
-   "ended": 83,
-   "passed": 80,
-   "hours": 13.71,
-   "passedPerHour": 5.84,
-   "merges": 75
+   "ended": 94,
+   "passed": 91,
+   "hours": 15.79,
+   "passedPerHour": 5.76,
+   "merges": 86
   }
  ],
- "updated": "25 Dec, 13:42 PT",
+ "updated": "25 Dec, 15:47 PT",
  "limitRuns": [
   {
    "ts": "2026-12-24T10:10:11.869Z",
@@ -5277,11 +5327,11 @@
     "label": "2 hours",
     "every": "every 2 hours",
     "n": null,
-    "last": "25 Dec 13:13",
-    "next": "25 Dec 15:13",
-    "finding": "From 11:13 to 13:13 on Friday 20 changes landed in 10 pull requests, two a landing. The daily floor of 106 was passed at about 11:50. The lane machine ran tests for 110.3 of its 120 minutes. One run failed, the second of the day. The 9.7 minutes without a run hold an install, which took the lane 3 minutes 54 seconds, against 7 minutes 31 seconds for the one before. In the last 24 hours 227 changes landed; that is a rolling figure, not a day.",
+    "last": "25 Dec 15:13",
+    "next": "25 Dec 17:13",
+    "finding": "From 13:13 to 15:13 on Friday 22 changes landed in 10 pull requests. The lane machine ran tests for 107.5 of its 120 minutes. One run failed, the third of the day; none of the three came from a combination of changes. The 12.5 minutes without a run hold a restart of the lane machine (2 minutes 12 seconds) and an install (5 minutes 19 seconds). In the last 24 hours 229 changes landed; that is a rolling figure, not a day.",
     "prevents": "A fault of the moment going unseen for a day.",
-    "count": "review 184 was the latest"
+    "count": "review 185 was the latest"
    },
    {
     "key": "day",
@@ -5326,19 +5376,14 @@
   ],
   "stacked": null,
   "limitNow": {
-   "trend": "closer",
+   "trend": "further",
    "what": "Lane minutes without a test run",
-   "value": 9.7,
+   "value": 12.5,
    "goal": 10,
    "unit": "min",
-   "asOf": "25 Dec 13:13",
+   "asOf": "25 Dec 15:13",
    "basis": "minutes of each two-hour window in which the lane machine ran no test, from the test line's own log",
    "points": [
-    {
-     "t": "05:13",
-     "v": 15.4,
-     "k": "window"
-    },
     {
      "t": "07:13",
      "v": 9.9,
@@ -5353,6 +5398,11 @@
      "t": "11:13",
      "v": 9.7,
      "k": "window"
+    },
+    {
+     "t": "13:13",
+     "v": 12.5,
+     "k": "window"
     }
    ],
    "head": "Is the next change ready when a test run ends?",
@@ -5364,20 +5414,20 @@
   "finish": "all three under their line, 7 days in a row",
   "today": {
    "day": "2026-12-25",
-   "granted": 8,
-   "refused": 121,
+   "granted": 9,
+   "refused": 143,
    "notAccepted": 0,
    "auditChecks": 0,
    "timerChecks": 4,
    "timerChecksIdle": 4,
-   "refusedLandings": 117,
+   "refusedLandings": 139,
    "refusedByReason": {
-    "equal-tree-credit-cap-reached": 9,
-    "release-parent-not-eligible": 62,
+    "equal-tree-credit-cap-reached": 14,
+    "release-parent-not-eligible": 74,
     "landing-parent-not-last-green": 4,
     "signed-import-proof-missing": 2,
     "record-verifier-mismatch": 4,
-    "independent-baseline-missing": 38,
+    "independent-baseline-missing": 43,
     "record-short-run": 2
    },
    "perLandingCredit": [
@@ -6136,6 +6186,144 @@
      "outcome": "credited",
      "detail": "granted 13:22",
      "reason": null
+    },
+    {
+     "at": "13:43",
+     "outcome": "credited",
+     "detail": "granted 13:43",
+     "reason": null
+    },
+    {
+     "at": "13:46",
+     "outcome": "refused",
+     "detail": "refused 13:46",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "13:55",
+     "outcome": "refused",
+     "detail": "refused 13:55",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "13:59",
+     "outcome": "refused",
+     "detail": "refused 13:59",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:07",
+     "outcome": "refused",
+     "detail": "refused 14:07",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "14:11",
+     "outcome": "refused",
+     "detail": "refused 14:11",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:16",
+     "outcome": "refused",
+     "detail": "refused 14:16",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "14:20",
+     "outcome": "refused",
+     "detail": "refused 14:20",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:27",
+     "outcome": "refused",
+     "detail": "refused 14:27",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "14:30",
+     "outcome": "refused",
+     "detail": "refused 14:30",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:40",
+     "outcome": "refused",
+     "detail": "refused 14:40",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:46",
+     "outcome": "refused",
+     "detail": "refused 14:46",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "14:50",
+     "outcome": "refused",
+     "detail": "refused 14:50",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "14:56",
+     "outcome": "refused",
+     "detail": "refused 14:56",
+     "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "15:00",
+     "outcome": "refused",
+     "detail": "refused 15:00",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "15:11",
+     "outcome": "refused",
+     "detail": "refused 15:11",
+     "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "15:15",
+     "outcome": "refused",
+     "detail": "refused 15:15",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "15:21",
+     "outcome": "refused",
+     "detail": "refused 15:21",
+     "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "15:25",
+     "outcome": "refused",
+     "detail": "refused 15:25",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "15:32",
+     "outcome": "refused",
+     "detail": "refused 15:32",
+     "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "15:36",
+     "outcome": "refused",
+     "detail": "refused 15:36",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "15:41",
+     "outcome": "refused",
+     "detail": "refused 15:41",
+     "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "15:45",
+     "outcome": "refused",
+     "detail": "refused 15:45",
+     "reason": "release-parent-not-eligible"
     }
    ],
    "timerForced": [
@@ -6628,6 +6816,72 @@
      "total": 1.1,
      "notReady": null,
      "readyWaiting": null
+    },
+    {
+     "from": "13:52",
+     "total": 2.2,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:04",
+     "total": 0.4,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:14",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:23",
+     "total": 0.4,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:33",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:43",
+     "total": 0.7,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "14:53",
+     "total": 5.3,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "15:08",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "15:18",
+     "total": 0.7,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "15:28",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "15:38",
+     "total": 0.4,
+     "notReady": null,
+     "readyWaiting": null
     }
    ]
   },
@@ -6781,7 +7035,7 @@
      },
      {
       "day": "2026-12-25",
-      "value": 62,
+      "value": 66,
       "complete": false
      }
     ],
@@ -6871,160 +7125,6 @@
   "readiness": [
    {
     "day": "2026-12-25",
-    "at": "11:18",
-    "nextStartMin": 0.0,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T19:18:31.631Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "11:29",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T19:29:02.419Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "11:40",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T19:40:03.887Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "11:50",
-    "nextStartMin": 0.4,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T19:50:31.733Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "12:01",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T20:01:27.168Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "12:22",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T20:22:39.167Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "12:33",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T20:33:12.768Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "12:43",
-    "nextStartMin": 0.0,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T20:43:46.398Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "12:54",
-    "nextStartMin": 3.5,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T20:54:39.775Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "13:08",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T21:08:34.452Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
-    "at": "13:19",
-    "nextStartMin": 0.1,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T21:19:22.253Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-25",
     "at": "13:40",
     "nextStartMin": 0.8,
     "screened": "not on record",
@@ -7036,14 +7136,168 @@
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "13:52",
+    "nextStartMin": 1.8,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T21:52:47.630Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:04",
+    "nextStartMin": 0.0,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:04:33.548Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:14",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:14:29.721Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:24",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:24:18.924Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:34",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:34:13.173Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:44",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:44:16.181Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "14:54",
+    "nextStartMin": 4.6,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T22:54:30.751Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "15:09",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T23:09:03.407Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "15:19",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T23:19:13.329Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "15:29",
+    "nextStartMin": 0.1,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T23:29:12.053Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "15:39",
+    "nextStartMin": 0.0,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T23:39:18.241Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
    }
   ],
   "alone": {
    "since": "13:12",
-   "landings": 398,
+   "landings": 409,
    "changes": null,
-   "idleMin": 9658.2,
-   "spanMin": 17310.3,
+   "idleMin": 9670.3,
+   "spanMin": 17435.8,
    "handoffs": [
     {
      "at": "11:07",
@@ -10098,11 +10352,88 @@
      "failed": false,
      "min": 0.8,
      "open": false
+    },
+    {
+     "at": "13:52",
+     "failed": false,
+     "min": 1.8,
+     "open": false
+    },
+    {
+     "at": "14:04",
+     "failed": false,
+     "min": 0.0,
+     "open": false
+    },
+    {
+     "at": "14:14",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "14:24",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "14:34",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "14:44",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "14:54",
+     "failed": false,
+     "min": 4.6,
+     "open": false
+    },
+    {
+     "at": "15:09",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "15:19",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "15:29",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "15:39",
+     "failed": false,
+     "min": 0.0,
+     "open": false
     }
    ],
    "incidentMin": 0,
    "solo": [],
    "perLanding": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
     null,
     null,
     null,
@@ -10530,7 +10861,7 @@
    "unit": "min, last hand-off",
    "alarmText": "aim 5, alarm at 10",
    "alarmAbove": 10,
-   "value": 0.8,
+   "value": 0.0,
    "detail": "last ordinary hand-off; the wait after 42 failed runs, counted apart: 0.1 and 3.3 and 3.9 and 4.6 and 0.0 and 0.0 and 0.0 and 0.0 and 0.1 and 0.1 and 0.0 and 0.0 and 0.1 and 0.0 and 106.9 and 0.0 and 3.0 and 11.1 and 0.0 and 0.0 and 17.0 and 0.0 and 0.0 and 6.3 and 1.0 and 0.3 and 0.5 and 0.0 and 0.0 and 0.0 and 0.1 and 0.2 and 2.7 and 0.5 and 0.2 and 22.2 and 13.3 and 1.0 and 0.1 and 0.8 and 0.4 and 0.3 min",
    "alarm": false
   },
@@ -10583,8 +10914,8 @@
   {
    "id": "A6",
    "loss": "Fixes the checker made to the last review",
-   "value": 16,
-   "asOf": "review 184 (2 larger, 14 smaller)",
+   "value": 17,
+   "asOf": "review 185 (5 larger, 12 smaller)",
    "unit": "",
    "alarmText": "alarm above 2",
    "alarmAbove": 2,
@@ -10627,8 +10958,8 @@
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "note": "Not every refusal costs a main check: the main-check count is the row above",
-   "value": 121,
-   "detail": "62 because release parent not eligible; 38 because independent baseline missing; 9 because equal tree credit cap reached; 4 because the commit before it was not the last one recorded as passing; 4 because record verifier mismatch; 2 because signed import proof missing; 2 because record short run. These lines belong to 117 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
+   "value": 143,
+   "detail": "74 because release parent not eligible; 43 because independent baseline missing; 14 because equal tree credit cap reached; 4 because the commit before it was not the last one recorded as passing; 4 because record verifier mismatch; 2 because signed import proof missing; 2 because record short run. These lines belong to 139 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
    "alarm": true
   },
   {
@@ -10654,12 +10985,12 @@
   }
  ],
  "runLen": {
-  "runs": 71,
-  "median": 9.6,
+  "runs": 82,
+  "median": 9.5,
   "p90": 10.1,
   "longest": 23.8,
   "goal": 10,
-  "ceiling": 210,
+  "ceiling": 212,
   "byMachine": [
    {
     "machine": "Studio",
@@ -10669,9 +11000,9 @@
    },
    {
     "machine": "M5",
-    "runs": 70,
-    "median": 9.6,
-    "longest": 10.4
+    "runs": 81,
+    "median": 9.5,
+    "longest": 10.6
    }
   ]
  },
@@ -10757,7 +11088,7 @@
   },
   {
    "day": "2026-12-25",
-   "passes": 76,
+   "passes": 87,
    "repeated": 1,
    "moved": 1,
    "held": 0,
@@ -10766,8 +11097,8 @@
   }
  ],
  "passMerge": {
-  "merged": 71,
-  "atOnce": 70,
+  "merged": 82,
+  "atOnce": 81,
   "waited": 1,
   "longest": 20,
   "waits": [
@@ -11104,10 +11435,10 @@
   },
   {
    "day": "2026-12-25",
-   "merged": 75,
-   "runs": 79,
-   "perRun": 0.9,
-   "changes": 123,
+   "merged": 86,
+   "runs": 90,
+   "perRun": 1.0,
+   "changes": 146,
    "delivered": null,
    "groups": 0,
    "complete": false
@@ -11161,7 +11492,7 @@
   },
   {
    "day": "2026-12-25",
-   "runs": 75,
+   "runs": 86,
    "middle": 9.5,
    "fastest": 1.6
   }
@@ -11170,72 +11501,42 @@
   {
    "label": "Claude 5",
    "kind": "Claude",
-   "used": 9,
-   "unused": 91,
-   "fableUsed": 4,
-   "hours": 18.3,
+   "used": 15,
+   "unused": 85,
+   "fableUsed": 6,
+   "hours": 16.2,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 65
     }
    ],
-   "weekGonePct": 89,
-   "projectedUsed": 10,
+   "weekGonePct": 90,
+   "projectedUsed": 17,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 2
+   "readAgoMin": 6
   },
   {
    "label": "Claude 6",
    "kind": "Claude",
-   "used": 4,
-   "unused": 96,
+   "used": 7,
+   "unused": 93,
    "fableUsed": 0,
-   "hours": 23.3,
+   "hours": 21.2,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 62
     }
    ],
-   "weekGonePct": 86,
-   "projectedUsed": 5,
+   "weekGonePct": 87,
+   "projectedUsed": 8,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 2
-  },
-  {
-   "label": "Codex 1",
-   "kind": "Codex",
-   "used": 82,
-   "unused": 18,
-   "fableUsed": null,
-   "hours": 24.3,
-   "setBacks": null,
-   "weekGonePct": 86,
-   "projectedUsed": 96,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Sat 14:00",
-   "readAgoMin": 2
-  },
-  {
-   "label": "Codex 2",
-   "kind": "Codex",
-   "used": 100,
-   "unused": 0,
-   "fableUsed": null,
-   "hours": 24.3,
-   "setBacks": null,
-   "weekGonePct": 86,
-   "projectedUsed": 100,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Sat 14:00",
-   "readAgoMin": 2
+   "readAgoMin": 5
   },
   {
    "label": "Codex 3",
@@ -11243,79 +11544,34 @@
    "used": 99,
    "unused": 1,
    "fableUsed": null,
-   "hours": 24.3,
+   "hours": 22.2,
    "setBacks": null,
-   "weekGonePct": 86,
+   "weekGonePct": 87,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:59",
-   "readAgoMin": 2
-  },
-  {
-   "label": "Codex 5",
-   "kind": "Codex",
-   "used": 86,
-   "unused": 14,
-   "fableUsed": null,
-   "hours": 24.3,
-   "setBacks": null,
-   "weekGonePct": 86,
-   "projectedUsed": 100,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Sat 13:58",
-   "readAgoMin": 2
-  },
-  {
-   "label": "Codex 6",
-   "kind": "Codex",
-   "used": 77,
-   "unused": 23,
-   "fableUsed": null,
-   "hours": 24.3,
-   "setBacks": null,
-   "weekGonePct": 86,
-   "projectedUsed": 90,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Sat 13:58",
-   "readAgoMin": 2
-  },
-  {
-   "label": "Codex 4",
-   "kind": "Codex",
-   "used": 77,
-   "unused": 23,
-   "fableUsed": null,
-   "hours": 27.2,
-   "setBacks": null,
-   "weekGonePct": 84,
-   "projectedUsed": 92,
-   "atRisk": false,
-   "fableFull": false,
-   "resets": "Sat 16:54",
-   "readAgoMin": 2
+   "readAgoMin": 239
   },
   {
    "label": "Claude 1",
    "kind": "Claude",
-   "used": 9,
-   "unused": 91,
+   "used": 11,
+   "unused": 89,
    "fableUsed": 0,
-   "hours": 37.3,
+   "hours": 35.2,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 53
     }
    ],
-   "weekGonePct": 78,
-   "projectedUsed": 12,
+   "weekGonePct": 79,
+   "projectedUsed": 14,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 2
+   "readAgoMin": 6
   },
   {
    "label": "Claude 10",
@@ -11323,14 +11579,14 @@
    "used": 1,
    "unused": 99,
    "fableUsed": null,
-   "hours": 73.2,
+   "hours": 70.7,
    "setBacks": null,
-   "weekGonePct": 56,
+   "weekGonePct": 58,
    "projectedUsed": 2,
    "atRisk": true,
    "fableFull": false,
-   "resets": "Mon 14:53",
-   "readAgoMin": 49
+   "resets": "Mon 14:27",
+   "readAgoMin": 20
   },
   {
    "label": "Claude 3",
@@ -11338,29 +11594,29 @@
    "used": 37,
    "unused": 63,
    "fableUsed": 16,
-   "hours": 100.3,
+   "hours": 98.2,
    "setBacks": null,
-   "weekGonePct": 40,
-   "projectedUsed": 92,
+   "weekGonePct": 42,
+   "projectedUsed": 89,
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 2
+   "readAgoMin": 6
   },
   {
    "label": "Claude 2",
    "kind": "Claude",
-   "used": 15,
-   "unused": 85,
+   "used": 16,
+   "unused": 84,
    "fableUsed": 0,
-   "hours": 112.3,
+   "hours": 110.2,
    "setBacks": null,
-   "weekGonePct": 33,
-   "projectedUsed": 45,
+   "weekGonePct": 34,
+   "projectedUsed": 47,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 06:00",
-   "readAgoMin": 2
+   "readAgoMin": 6
   },
   {
    "label": "Claude 9",
@@ -11368,14 +11624,14 @@
    "used": 0,
    "unused": 100,
    "fableUsed": 0,
-   "hours": 122.3,
+   "hours": 120.2,
    "setBacks": null,
-   "weekGonePct": 27,
+   "weekGonePct": 28,
    "projectedUsed": 0,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 2
+   "readAgoMin": 5
   },
   {
    "label": "Claude 7",
@@ -11383,14 +11639,14 @@
    "used": 2,
    "unused": 98,
    "fableUsed": 0,
-   "hours": 138.3,
+   "hours": 136.2,
    "setBacks": null,
-   "weekGonePct": 18,
+   "weekGonePct": 19,
    "projectedUsed": 11,
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 2
+   "readAgoMin": 5
   },
   {
    "label": "Claude 4",
@@ -11398,29 +11654,104 @@
    "used": 1,
    "unused": 99,
    "fableUsed": 0,
-   "hours": 143.3,
+   "hours": 141.2,
    "setBacks": null,
-   "weekGonePct": 15,
-   "projectedUsed": 7,
-   "atRisk": false,
+   "weekGonePct": 16,
+   "projectedUsed": 6,
+   "atRisk": true,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 6
   },
   {
    "label": "Claude 8",
    "kind": "Claude",
-   "used": 3,
-   "unused": 97,
+   "used": 4,
+   "unused": 96,
    "fableUsed": 0,
-   "hours": 165.3,
+   "hours": 163.2,
+   "setBacks": null,
+   "weekGonePct": 3,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 11:00",
+   "readAgoMin": 5
+  },
+  {
+   "label": "Codex 1",
+   "kind": "Codex",
+   "used": 1,
+   "unused": 99,
+   "fableUsed": null,
+   "hours": 167.0,
+   "setBacks": null,
+   "weekGonePct": 2,
+   "projectedUsed": 50,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 14:49",
+   "readAgoMin": 6
+  },
+  {
+   "label": "Codex 2",
+   "kind": "Codex",
+   "used": 1,
+   "unused": 99,
+   "fableUsed": null,
+   "hours": 167.2,
+   "setBacks": null,
+   "weekGonePct": 2,
+   "projectedUsed": 50,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 15:01",
+   "readAgoMin": 6
+  },
+  {
+   "label": "Codex 4",
+   "kind": "Codex",
+   "used": 0,
+   "unused": 100,
+   "fableUsed": null,
+   "hours": 167.1,
+   "setBacks": null,
+   "weekGonePct": 2,
+   "projectedUsed": 0,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 14:51",
+   "readAgoMin": 6
+  },
+  {
+   "label": "Codex 5",
+   "kind": "Codex",
+   "used": 2,
+   "unused": 98,
+   "fableUsed": null,
+   "hours": 167.0,
    "setBacks": null,
    "weekGonePct": 2,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
-   "resets": "Fri 11:00",
-   "readAgoMin": 2
+   "resets": "Fri 14:48",
+   "readAgoMin": 5
+  },
+  {
+   "label": "Codex 6",
+   "kind": "Codex",
+   "used": 2,
+   "unused": 98,
+   "fableUsed": null,
+   "hours": 167.0,
+   "setBacks": null,
+   "weekGonePct": 2,
+   "projectedUsed": 100,
+   "atRisk": false,
+   "fableFull": false,
+   "resets": "Fri 14:49",
+   "readAgoMin": 5
   }
  ],
  "accountsExpired": [
@@ -11614,7 +11945,7 @@
      "expired": 0,
      "extra": 0,
      "known": 0,
-     "resets": 0,
+     "resets": 6,
      "late": 0
     },
     "worst": {
@@ -11677,22 +12008,33 @@
   "machinesRead": 2,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "13:42"
+  "at": "15:47"
  },
- "holds": [],
+ "holds": [
+  {
+   "short": "Studio: no pass since 12:50",
+   "rungs": [
+    5
+   ],
+   "since": "2026-12-25",
+   "auto": true,
+   "detail": "The Studio has not passed a full test run for 2.9 hours (last pass 25 Dec 12:50). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
+   "releases": "The Studio passes a full run"
+  }
+ ],
  "holdsChecked": "11 Dec, 15:14",
  "mainLine": {
   "lastChecked": "25 Dec 12:50",
   "lastOutcome": "passed",
   "lastGreen": "25 Dec 12:50",
-  "hoursSinceGreen": 0.9
+  "hoursSinceGreen": 2.9
  },
  "credits": {
   "since": "04:48",
   "firstMerge": "04:45",
-  "merges": 48,
-  "skipped": 8,
-  "notSkipped": 40,
+  "merges": 59,
+  "skipped": 9,
+  "notSkipped": 50,
   "fullChecks": 4,
   "periodic": {
    "today": 4,
@@ -11700,8 +12042,8 @@
   }
  },
  "memory": {
-  "count": 4,
-  "minutes": 8,
+  "count": 6,
+  "minutes": 15,
   "openMinutes": null,
   "openSince": null,
   "openDay": null,
@@ -11720,14 +12062,14 @@
   ],
   "blocking": false,
   "secondSplit": {
-   "pauses": 5,
-   "minutes": 8,
-   "duringRun": 7,
-   "free": 1
+   "pauses": 7,
+   "minutes": 15,
+   "duringRun": 13,
+   "free": 2
   }
  },
  "reruns": {
-  "passed": 75,
+  "passed": 86,
   "twice": 1,
   "extraRuns": 1
  },
@@ -12061,13 +12403,13 @@
    "iso": "2026-12-25",
    "day": "25 Dec",
    "partial": true,
-   "minutes": 858,
-   "pct": 80,
+   "minutes": 964,
+   "pct": 82,
    "parts": [
     {
      "k": "landed",
-     "pct": 80,
-     "minutes": 683
+     "pct": 82,
+     "minutes": 788
     },
     {
      "k": "main",
@@ -12076,7 +12418,7 @@
     },
     {
      "k": "recheck",
-     "pct": 15,
+     "pct": 13,
      "minutes": 127
     },
     {
@@ -12583,10 +12925,10 @@
    "minutes": 126,
    "cut": 0,
    "cutMinutes": 0,
-   "merges": 75,
-   "perMerge": 1.7,
-   "granted": 8,
-   "declined": 121,
+   "merges": 86,
+   "perMerge": 1.5,
+   "granted": 9,
+   "declined": 143,
    "baselineDeclined": 0,
    "passedRuns": 4,
    "erroredRuns": 0,
@@ -12594,15 +12936,15 @@
    "releaseRuns": 0,
    "releaseMinutes": 0.0,
    "reversed": 1,
-   "refusedMerges": 119,
+   "refusedMerges": 141,
    "reasons": [
     {
      "why": "a reason this page does not yet read",
-     "n": 75
+     "n": 92
     },
     {
      "why": "no recent full check of the main line was on record to compare against",
-     "n": 38
+     "n": 43
     },
     {
      "why": "the version the change landed on was not the last one a full check had passed",
@@ -12614,18 +12956,18 @@
     }
    ],
    "idle": {
-    "hours": 13.7,
+    "hours": 15.8,
     "studio": {
-     "idle": 672,
-     "out": 1,
-     "waiting": 275,
-     "empty": 396
+     "idle": 797,
+     "out": 2,
+     "waiting": 338,
+     "empty": 457
     },
     "second": {
-     "idle": 115,
-     "out": 19,
-     "waiting": 31,
-     "empty": 64
+     "idle": 127,
+     "out": 22,
+     "waiting": 36,
+     "empty": 68
     }
    },
    "lost": {
@@ -12637,7 +12979,7 @@
     "episodes": 0,
     "failed": 0,
     "open": false,
-    "dayMinutes": 822
+    "dayMinutes": 947
    }
   }
  ],
@@ -12777,58 +13119,58 @@
   ]
  },
  "quota": {
-  "at": "13:42",
-  "accounts": 16,
-  "under25": 9,
-  "over80": 4
+  "at": "15:47",
+  "accounts": 15,
+  "under25": 14,
+  "over80": 0
  },
  "queue": null,
  "gaps": {
   "rows": [
    {
-    "at": "12:01",
+    "at": "14:24",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "12:22",
+    "at": "14:34",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "12:33",
+    "at": "14:44",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "12:43",
-    "minutes": 0,
-    "over": false,
-    "open": false
-   },
-   {
-    "at": "12:54",
-    "minutes": 3,
+    "at": "14:54",
+    "minutes": 5,
     "over": true,
     "open": false
    },
    {
-    "at": "13:08",
+    "at": "15:09",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "13:19",
+    "at": "15:19",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "13:40",
+    "at": "15:29",
+    "minutes": 0,
+    "over": false,
+    "open": false
+   },
+   {
+    "at": "15:39",
     "minutes": 0,
     "over": false,
     "open": false
@@ -12837,10 +13179,10 @@
   "target": 3
  },
  "retried": {
-  "today": 75,
+  "today": 86,
   "todayRetried": 1,
-  "all": 456,
-  "allRetried": 19,
+  "all": 461,
+  "allRetried": 18,
   "since": "9 Dec",
   "main": {
    "today": 4,
@@ -12849,7 +13191,7 @@
    "allRetried": 111,
    "files": 116,
    "todayDeclined": 0,
-   "todayGrants": 8
+   "todayGrants": 9
   }
  },
  "updateNow": null,
@@ -12985,7 +13327,7 @@
   }
  ],
  "disk": {
-  "studioGib": 75.9,
+  "studioGib": 52.7,
   "refuseGib": 20.0,
   "startGib": 28.0,
   "alarmGib": 32.0,
@@ -13100,47 +13442,63 @@
    {
     "at": "13:00",
     "pct": 5
+   },
+   {
+    "at": "13:30",
+    "pct": 1
+   },
+   {
+    "at": "14:00",
+    "pct": 3
+   },
+   {
+    "at": "14:30",
+    "pct": 22
+   },
+   {
+    "at": "15:00",
+    "pct": 17
    }
   ]
  },
  "waitParts": null,
  "mergeWin": {
-  "asOf": "13:42 Fri 25 Dec",
+  "asOf": "15:47 Fri 25 Dec",
   "rows": [
    {
     "k": "last 1 h",
     "now": 5,
-    "before": 4,
+    "before": 6,
     "b": "the period before"
    },
    {
     "k": "last 2 h",
-    "now": 9,
-    "before": 11,
+    "now": 11,
+    "before": 9,
     "b": "the period before"
    },
    {
     "k": "last 6 h",
     "now": 31,
-    "before": 33,
+    "before": 34,
     "b": "the period before"
    },
    {
     "k": "last 12 h",
-    "now": 64,
-    "before": 65,
+    "now": 65,
+    "before": 66,
     "b": "the period before"
    },
    {
     "k": "last 24 h",
-    "now": 129,
-    "before": 77,
+    "now": 131,
+    "before": 81,
     "b": "the period before"
    },
    {
-    "k": "today to 13:42",
-    "now": 75,
-    "before": 51,
+    "k": "today to 15:47",
+    "now": 86,
+    "before": 60,
     "b": "yesterday, same time"
    }
   ],
@@ -13154,12 +13512,12 @@
  },
  "diskParts": null,
  "sinceMerge": {
-  "at": "Fri 13:40",
-  "min": 1,
+  "at": "Fri 15:39",
+  "min": 8,
   "rows": [
    {
-    "at": "13:40",
-    "min": 1,
+    "at": "15:39",
+    "min": 8,
     "k": "No run",
     "c": "free"
    }
@@ -13219,44 +13577,44 @@
   }
  ],
  "declines": {
-  "merges": 75,
-  "declined": 121,
-  "afterMerge": 64,
+  "merges": 86,
+  "declined": 143,
+  "afterMerge": 76,
   "other": 0,
-  "repeats": 57,
+  "repeats": 67,
   "noBaseline": 38,
   "laterSkipped": 1,
   "rows": [
    {
-    "at": "12:03",
-    "why": "no passing check on record to compare against"
+    "at": "15:11",
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
-    "at": "12:07",
+    "at": "15:15",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "12:25",
-    "why": "the version it landed on was not the last one the main line check had passed (for example after a restart, when the check of the version before it had not passed, or when another merge landed just before it)"
+    "at": "15:21",
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
-    "at": "12:28",
+    "at": "15:25",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "12:36",
-    "why": "no passing check on record to compare against"
+    "at": "15:32",
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
-    "at": "12:39",
+    "at": "15:36",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "12:46",
-    "why": "no passing check on record to compare against"
+    "at": "15:41",
+    "why": "the main line check before it passed only after one test was run again, so there was no clean pass to compare against"
    },
    {
-    "at": "12:49",
+    "at": "15:45",
     "why": "a reason this page does not yet read"
    }
   ]
@@ -13305,7 +13663,7 @@
    },
    {
     "day": "25 Dec",
-    "merges": 71,
+    "merges": 82,
     "overlapped": 0,
     "today": true,
     "ruled": true
@@ -13339,17 +13697,12 @@
  },
  "runSplit": {
   "day": "25 Dec",
-  "runs": 79,
+  "runs": 90,
   "failed": 3,
   "errored": 0,
   "stopped": 0
  },
  "pace": [
-  {
-   "label": "14",
-   "merges": 9,
-   "partial": false
-  },
   {
    "label": "16",
    "merges": 12,
@@ -13402,7 +13755,12 @@
   },
   {
    "label": "12",
-   "merges": 8,
+   "merges": 9,
+   "partial": false
+  },
+  {
+   "label": "14",
+   "merges": 10,
    "partial": true
   }
  ],
@@ -13410,8 +13768,8 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 34,
-   "free": 86,
+   "main": 0,
+   "free": 120,
    "gaps": {
     "n": 5,
     "target": 3,
@@ -13437,30 +13795,30 @@
     ],
     "over5": 1,
     "over10": 1,
-    "openMin": 51
+    "openMin": 177
    }
   },
   {
    "machine": "M5",
-   "change": 110,
+   "change": 108,
    "main": 0,
-   "free": 10,
+   "free": 12,
    "gaps": {
-    "n": 78,
+    "n": 89,
     "target": 3,
-    "over": 6,
+    "over": 7,
     "median": 0.4,
     "longest": 30,
-    "total": 115,
+    "total": 127,
     "change": {
-     "n": 78,
-     "over": 6,
+     "n": 89,
+     "over": 7,
      "median": 0.4,
      "longest": 30
     },
     "install": {
-     "n": 5,
-     "total": 43
+     "n": 6,
+     "total": 48
     },
     "list": [
      {
@@ -13774,9 +14132,53 @@
      {
       "at": "13:41",
       "min": 1.1
+     },
+     {
+      "at": "13:54",
+      "min": 2.2
+     },
+     {
+      "at": "14:04",
+      "min": 0.4
+     },
+     {
+      "at": "14:14",
+      "min": 0.5
+     },
+     {
+      "at": "14:24",
+      "min": 0.4
+     },
+     {
+      "at": "14:34",
+      "min": 0.5
+     },
+     {
+      "at": "14:44",
+      "min": 0.7
+     },
+     {
+      "at": "14:59",
+      "min": 5.3
+     },
+     {
+      "at": "15:09",
+      "min": 0.5
+     },
+     {
+      "at": "15:19",
+      "min": 0.7
+     },
+     {
+      "at": "15:29",
+      "min": 0.5
+     },
+     {
+      "at": "15:39",
+      "min": 0.4
      }
     ],
-    "over5": 4,
+    "over5": 5,
     "over10": 2
    }
   }
@@ -14146,10 +14548,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 80,
+   "head": 82,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.902,
+   "progress": 0.941,
    "chip": null,
    "chipFor": null,
    "met": false
@@ -14165,7 +14567,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 3.8,
+   "head": 3.3,
    "headLabel": "today",
    "caption": "% of change runs",
    "progress": 1.0,
@@ -14238,14 +14640,14 @@
    "trend": "flat",
    "show": null,
    "measures": [],
-   "head": 7,
+   "head": 8,
    "headLabel": "of 16",
    "caption": "at risk",
    "progress": 0,
    "chip": null,
    "chipFor": null,
    "met": false,
-   "reading": "7 of 16 accounts are on pace to end their week more than half unused; 2 of them reset within 24 hours. Next to reset: Claude 5, Sat 08:00, 91% unused. Weeks that ended in the last 7 days with time unused: 10",
+   "reading": "8 of 16 accounts are on pace to end their week more than half unused; 2 of them reset within 24 hours. Next to reset: Claude 5, Sat 08:00, 85% unused. Weeks that ended in the last 7 days with time unused: 10",
    "projection": "Unused account time cannot be carried over: what is not used by the reset is gone",
    "source": "the account pool",
    "want": "down",
@@ -14267,7 +14669,7 @@
    "progress": 0.0,
    "chip": null,
    "met": false,
-   "reading": "The last 0 updates in a row reached every machine in the line and closed clean by the update record and the rulings on it; 5 in a row are needed. 70 of 103 single-machine install attempts on record closed clean",
+   "reading": "The last 0 updates in a row reached every machine in the line and closed clean by the update record and the rulings on it; 5 in a row are needed. 71 of 104 single-machine install attempts on record closed clean",
    "projection": "No projection yet: the install record holds only two days so far",
    "source": "the install record",
    "slug": "updates"
@@ -14302,7 +14704,7 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 3.8,
+   "head": 3.3,
    "headLabel": "today",
    "caption": "% of change runs",
    "progress": 1.0,
@@ -14384,7 +14786,7 @@
    "proj": null,
    "worst": 3,
    "lastFull": 105,
-   "today": 75,
+   "today": 86,
    "progress": 0.99,
    "head": 105,
    "headLabel": "yesterday",
@@ -14515,7 +14917,7 @@
     },
     {
      "day": "2026-12-25",
-     "value": 75,
+     "value": 86,
      "complete": false
     }
    ]
@@ -14533,9 +14935,9 @@
    "proj": null,
    "worst": 66.0,
    "lastFull": 3.6,
-   "today": 3.8,
+   "today": 3.3,
    "progress": 1.0,
-   "head": 3.8,
+   "head": 3.3,
    "headLabel": "today",
    "caption": "% of change runs",
    "source": "the test line log",
@@ -14664,14 +15066,14 @@
     },
     {
      "day": "2026-12-25",
-     "value": 3.8,
+     "value": 3.3,
      "complete": false
     }
    ],
    "sample": {
-    "todayRuns": 79,
-    "todayValue": 3.8,
-    "headRuns": 79,
+    "todayRuns": 90,
+    "todayValue": 3.3,
+    "headRuns": 90,
     "min": 10
    },
    "companion": {
@@ -15075,7 +15477,7 @@
    "proj": null,
    "worst": 243,
    "lastFull": 21,
-   "today": 7,
+   "today": 12,
    "progress": 0.914,
    "head": 21,
    "headLabel": "yesterday",
@@ -15206,7 +15608,7 @@
     },
     {
      "day": "2026-12-25",
-     "value": 7,
+     "value": 12,
      "complete": false
     }
    ],
@@ -15299,15 +15701,15 @@
      },
      {
       "day": "2026-12-25",
-      "value": 21,
+      "value": 39,
       "complete": false
      }
     ],
     "split": {
      "withRun": 43.2,
-     "withoutRun": 22.2,
+     "withoutRun": 23.8,
      "withHours": 10.9,
-     "withoutHours": 26.8
+     "withoutHours": 28.9
     }
    }
   },
@@ -15588,7 +15990,7 @@
      },
      {
       "day": "2026-12-25",
-      "value": 233,
+      "value": 255,
       "complete": false
      }
     ]
@@ -15756,7 +16158,7 @@
    "proj": null,
    "worst": 55,
    "lastFull": 36,
-   "today": 4,
+   "today": 6,
    "progress": 0.345,
    "head": 36,
    "headLabel": "yesterday",
@@ -15887,7 +16289,7 @@
     },
     {
      "day": "2026-12-25",
-     "value": 4,
+     "value": 6,
      "complete": false
     }
    ]
@@ -15901,14 +16303,14 @@
    "lineText": "85% (draft)",
    "trend": "closer",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Getting closer: today so far 80%, the last two full days averaged 48%. Worst day 34%. Finish line 85% (draft).",
+   "summary": "Getting closer: today so far 82%, the last two full days averaged 48%. Worst day 34%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 34,
    "lastFull": 62,
-   "today": 80,
-   "progress": 0.902,
-   "head": 80,
+   "today": 82,
+   "progress": 0.941,
+   "head": 82,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
@@ -15936,7 +16338,7 @@
     },
     {
      "day": "2026-12-25",
-     "value": 80,
+     "value": 82,
      "complete": false
     }
    ]

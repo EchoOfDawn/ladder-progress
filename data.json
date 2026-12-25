@@ -1,17 +1,12 @@
 {
  "repeats": {
-  "asOf": "24 Dec 23:28",
+  "asOf": "25 Dec 01:25",
   "measures": [
    {
     "key": "withdrawn",
     "name": "Rulings taken back or corrected",
     "note": "Decisions or statements made on the line, then withdrawn, amended, corrected or marked as wrong. Counted from 18 Dec by the words used in the decision record. Recounted by hand on 20 Dec: the earlier count missed about a quarter of that day, so every day was counted again the wider way.",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": 65,
-      "complete": true
-     },
      {
       "day": "2026-12-19",
       "value": 19,
@@ -40,6 +35,11 @@
      {
       "day": "2026-12-24",
       "value": 0,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ]
@@ -49,16 +49,6 @@
     "name": "Runs thrown away because main moved",
     "note": "Runs stopped part-way, plus finished passes sent back for a fresh run, because main moved. Each is split by what moved it: only our own release commit, or another change landing.",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": 20,
-      "complete": true,
-      "stopped": 8,
-      "rerun": 12,
-      "byRelease": 11,
-      "byChange": 9,
-      "unknown": 0
-     },
      {
       "day": "2026-12-19",
       "value": 23,
@@ -112,11 +102,21 @@
      {
       "day": "2026-12-24",
       "value": 4,
-      "complete": false,
+      "complete": true,
       "stopped": 1,
       "rerun": 3,
       "byRelease": 2,
       "byChange": 2,
+      "unknown": 0
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
+      "complete": false,
+      "stopped": 0,
+      "rerun": 0,
+      "byRelease": 0,
+      "byChange": 0,
       "unknown": 0
      }
     ]
@@ -126,11 +126,6 @@
     "name": "Times the first machine started a change itself",
     "note": "The faster machine is the lane. Each of these is the first machine taking a change as well. Counted from 18 Dec. Last one: 21 Dec 22:33.",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": 18,
-      "complete": true
-     },
      {
       "day": "2026-12-19",
       "value": 17,
@@ -159,6 +154,11 @@
      {
       "day": "2026-12-24",
       "value": 0,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ]
@@ -168,11 +168,6 @@
     "name": "Restarts that cut a check of main",
     "note": "A restart of the first machine while it was checking main; the check starts again from zero.",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": 1,
-      "complete": true
-     },
      {
       "day": "2026-12-19",
       "value": 8,
@@ -201,6 +196,11 @@
      {
       "day": "2026-12-24",
       "value": 0,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ]
@@ -209,14 +209,6 @@
   "runMix": {
    "note": "Runs that finished on the test lane, by day. The bars show passed runs; runs that finished without a pass are counted apart in each bar reading. Short means under eight minutes from hand-out to result; a short run is the quick route for a change that touches no program code. Counted from 18 Dec.",
    "days": [
-    {
-     "day": "2026-12-18",
-     "short": 0,
-     "full": 23,
-     "shortFailed": 0,
-     "fullFailed": 3,
-     "complete": true
-    },
     {
      "day": "2026-12-19",
      "short": 17,
@@ -260,9 +252,17 @@
     {
      "day": "2026-12-24",
      "short": 13,
-     "full": 92,
+     "full": 95,
      "shortFailed": 0,
      "fullFailed": 4,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "short": 1,
+     "full": 8,
+     "shortFailed": 0,
+     "fullFailed": 0,
      "complete": false
     }
    ]
@@ -1369,6 +1369,22 @@
       null,
       null
      ]
+    },
+    {
+     "window": "24 Dec 23:13",
+     "landings": 12,
+     "two": 12,
+     "one": 0,
+     "emptyNoPublished": 0,
+     "issuedToPublished": null,
+     "reserveMinutes": [],
+     "screenedWaiting": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
     }
    ],
    "split": {
@@ -1381,6 +1397,16 @@
    },
    "splitNow": null,
    "lane": [
+    {
+     "window": "23:13 on Thursday 24 Dec to 01:13 on Friday 25 Dec",
+     "merged": 12,
+     "passed": 107.8,
+     "failed": 0,
+     "running": 4.6,
+     "held": 0,
+     "empty": 7.7,
+     "note": "The lane is the faster machine. All twelve finished runs passed and twelve changes landed in twelve pull requests, one a run. The 7.7 minutes without a run are ten hand-overs of 24 to 34 seconds and two longer ones of about two minutes and one minute."
+    },
     {
      "window": "21:13 to 23:13 on Thursday 24 Dec",
      "merged": 21,
@@ -2112,9 +2138,13 @@
      {
       "t": "23:13",
       "n": 1
+     },
+     {
+      "t": "01:13",
+      "n": 0
      }
     ],
-    "note": "Changes that were published, admitted and waiting to be tested at the end of each two hours, not counting the one running. At 09:13 the one waiting was held by a rule of our own; at 11:13 the two waited behind a machine that was out of reach; at 13:13 seven waited behind a machine that was working, with full runs taking about 26 minutes each. At 15:13 six waited; the lane machine was nearly out of battery charge and the first machine was testing a seventh. At 17:13 seven waited behind one run on the lane machine, which was back on mains power. At 19:13 nine waited behind one run; two published changes were not yet admitted, held back by a counting error of our own that was corrected by 19:37. At 21:13 eight waited behind one run; an update of all three machines was booked for 21:38 to 22:08 and the lane machine took no new start from 21:12. At 23:13 five waited (four admitted changes and one that had failed earlier and returned by itself; it was taken out two minutes later) and no run was going: the lane machine was held for a trial of running two tests at once. At 01:13 on Monday two waited and one was running. At 03:13 on Monday one waited and one was running; at 02:43 none waited. At 05:13 on Monday five waited and one was running. At 07:13 on Monday ten waited and one was running. At 09:13 on Monday nine waited and one was running. At 11:13 on Monday nine waited and one was running. At 13:13 on Monday nine waited and one was running. At 15:13 on Monday nine waited and one was running. At 17:13 on Monday eight waited and one had just finished. At 19:13 on Monday five waited and one was running. At 21:13 on Monday seven waited and one was running. At 23:13 on Monday twelve waited and one was running. At 01:13 on Tuesday seven waited, one was running and two had passed and not landed. At 03:13 on Tuesday eleven waited and one was running. At 05:13 on Tuesday ten waited and one was running. At 07:13 on Tuesday six waited, one was running and one had passed and not landed. At 09:13 on Tuesday none waited, one was running and two had passed and not landed. At 11:13 on Tuesday none waited and one was running. At 13:13 on Tuesday none waited and none was running. At 15:13 on Tuesday one waited, one was running and one had passed and not landed. At 17:13 on Tuesday none waited and one was running. At 19:13 on Tuesday one waited and one was running. At 21:13 on Tuesday none waited and none was running. At 23:13 on Tuesday one waited and one was running. At 01:13 on Wednesday one waited and one was running. At 03:13 on Wednesday one waited and one was running. At 05:13 on Wednesday none waited and none was running. At 07:13 on Wednesday none waited and one was running. At 09:13 on Wednesday none waited. At 11:13 on Wednesday none waited. At 13:13 on Wednesday one waited. At 15:13 on Wednesday one waited. At 17:13 on Wednesday three waited. At 19:13 on Wednesday three waited. At 21:13 on Wednesday none waited. At 23:13 on Wednesday none waited. At 01:13 on Thursday none waited. At 03:13 on Thursday two waited. At 05:13 on Thursday one waited. At 07:13 on Thursday none waited. At 09:13 on Thursday none waited. At 11:13 on Thursday none waited. At 13:13 on Thursday none waited. At 15:13 on Thursday none waited. At 17:13 on Thursday two waited, both open behind the running one. At 19:13 on Thursday one waited, open behind the running one. At 21:13 on Thursday two waited, both open behind the running one. At 23:13 on Thursday one waited, open behind the running one."
+    "note": "Changes that were published, admitted and waiting to be tested at the end of each two hours, not counting the one running. At 09:13 the one waiting was held by a rule of our own; at 11:13 the two waited behind a machine that was out of reach; at 13:13 seven waited behind a machine that was working, with full runs taking about 26 minutes each. At 15:13 six waited; the lane machine was nearly out of battery charge and the first machine was testing a seventh. At 17:13 seven waited behind one run on the lane machine, which was back on mains power. At 19:13 nine waited behind one run; two published changes were not yet admitted, held back by a counting error of our own that was corrected by 19:37. At 21:13 eight waited behind one run; an update of all three machines was booked for 21:38 to 22:08 and the lane machine took no new start from 21:12. At 23:13 five waited (four admitted changes and one that had failed earlier and returned by itself; it was taken out two minutes later) and no run was going: the lane machine was held for a trial of running two tests at once. At 01:13 on Monday two waited and one was running. At 03:13 on Monday one waited and one was running; at 02:43 none waited. At 05:13 on Monday five waited and one was running. At 07:13 on Monday ten waited and one was running. At 09:13 on Monday nine waited and one was running. At 11:13 on Monday nine waited and one was running. At 13:13 on Monday nine waited and one was running. At 15:13 on Monday nine waited and one was running. At 17:13 on Monday eight waited and one had just finished. At 19:13 on Monday five waited and one was running. At 21:13 on Monday seven waited and one was running. At 23:13 on Monday twelve waited and one was running. At 01:13 on Tuesday seven waited, one was running and two had passed and not landed. At 03:13 on Tuesday eleven waited and one was running. At 05:13 on Tuesday ten waited and one was running. At 07:13 on Tuesday six waited, one was running and one had passed and not landed. At 09:13 on Tuesday none waited, one was running and two had passed and not landed. At 11:13 on Tuesday none waited and one was running. At 13:13 on Tuesday none waited and none was running. At 15:13 on Tuesday one waited, one was running and one had passed and not landed. At 17:13 on Tuesday none waited and one was running. At 19:13 on Tuesday one waited and one was running. At 21:13 on Tuesday none waited and none was running. At 23:13 on Tuesday one waited and one was running. At 01:13 on Wednesday one waited and one was running. At 03:13 on Wednesday one waited and one was running. At 05:13 on Wednesday none waited and none was running. At 07:13 on Wednesday none waited and one was running. At 09:13 on Wednesday none waited. At 11:13 on Wednesday none waited. At 13:13 on Wednesday one waited. At 15:13 on Wednesday one waited. At 17:13 on Wednesday three waited. At 19:13 on Wednesday three waited. At 21:13 on Wednesday none waited. At 23:13 on Wednesday none waited. At 01:13 on Thursday none waited. At 03:13 on Thursday two waited. At 05:13 on Thursday one waited. At 07:13 on Thursday none waited. At 09:13 on Thursday none waited. At 11:13 on Thursday none waited. At 13:13 on Thursday none waited. At 15:13 on Thursday none waited. At 17:13 on Thursday two waited, both open behind the running one. At 19:13 on Thursday one waited, open behind the running one. At 21:13 on Thursday two waited, both open behind the running one. At 23:13 on Thursday one waited, open behind the running one. At 01:13 on Friday none waited for about three minutes, then one."
    },
    "perLanding": {
     "aim": 23,
@@ -2412,6 +2442,11 @@
      },
      {
       "t": "21:13",
+      "min": 10,
+      "n": 12
+     },
+     {
+      "t": "23:13",
       "min": 10,
       "n": 12
      }
@@ -2841,6 +2876,11 @@
       "t": "21:13",
       "p": 12,
       "f": 1
+     },
+     {
+      "t": "23:13",
+      "p": 12,
+      "f": 0
      }
     ],
     "note": "Every full test run of a change that ended in the two-hour window, on either machine; short runs and checks of the main version are not counted. Each row is named by the start of its window. A failed run costs the lane as many minutes as a passed one and lands nothing. Of the thirteen failed runs on Sunday, six failed on a fault in the change (03:34, 06:27, 14:54, the two of 22:42 and 23:05, which were unaltered changes that had failed before, and 23:34), and seven failed on tests that were not the change's doing as far as shown. The row for 23:13 runs to 01:13 on Monday; its second failed run (00:35 on Monday) also failed on a fault in the change. The row for 01:13 is Monday's 01:13 to 03:13; its one failed run failed on a fault in the change. The row for 03:13 on Monday: of its two failed runs one failed on a known fault in a test and one on a fault in the change; a short run that passed and a run thrown away are not counted. The row for 05:13 on Monday: five full runs passed and none failed; one of the five passed and did not land. The row for 07:13 on Monday: five full runs passed and one failed, on a test not related to its change. The row for 09:13 on Monday: four full runs passed and none failed. The row for 11:13 on Monday: four full runs passed and none failed; one more was thrown away and is not counted as a failure. The row for 13:13 on Monday: six full runs passed and none failed; the hand-over of one of the six was refused and it landed just after 15:13 without a second test. The row for 15:13 on Monday: three full runs passed and none failed; three attempts were thrown away when the main version moved and are not counted as failed. The row for 17:13 on Monday: three full runs passed and none failed; two attempts were thrown away when the main version moved and are not counted as failed. The row for 19:13 on Monday: three full runs passed and one failed on a fault of the change itself; two attempts ended on a conflict before their tests and are not counted as failed. The row for 21:13 on Monday: two full runs passed and none failed. The row for 23:13 on Monday: four full runs passed and one failed. The row for 01:13 on Tuesday: three full runs passed and two failed. The row for 03:13 on Tuesday: five full runs passed and none failed. The row for 05:13 on Tuesday: five full runs passed and none failed. The row for 07:13 on Tuesday: five full runs passed and none failed. The row for 09:13 on Tuesday: two full runs passed and none failed. The row for 11:13 on Tuesday: no full run."
@@ -3201,6 +3241,12 @@
       "main": 0,
       "change": 0,
       "free": 117
+     },
+     {
+      "t": "23:13",
+      "main": 30,
+      "change": 0,
+      "free": 110
      }
     ],
     "note": "The first machine's 120 minutes in each two-hour window, from the test line's own log. Each row is named by the start of its window. Grey: checks of the main version, which land nothing but confirm that the main version still passes. Blue: full test runs of changes; the two on Sunday both failed. Light: no run. The light part is not the same as idle: restarts, updates and holds of our own are inside it. A check of main still going at the end of a window is counted as a check of main. No change of Sunday has landed on a pass of this machine; every landing was tested on the lane machine."
@@ -3414,6 +3460,10 @@
      },
      {
       "t": "21:13",
+      "min": 0
+     },
+     {
+      "t": "23:13",
       "min": 0
      }
     ],
@@ -3705,7 +3755,7 @@
     "note": "Each bar is one check of the main version on the first machine, named by the time it began, from the test line's own log: minutes from its start to its end. A check lands nothing; it confirms that the main version still passes all tests after changes have landed. Red: the check ended with no result. The one that began at 22:31 on Sunday ran into its time limit: every unit test file had passed, one lost status message caused the whole set to be run again, and the time ran out. A check that began at 09:39 on Sunday and stopped after 8 minutes on a set-up step is left out. While a check runs, the first machine tests no change."
    },
    "unpublished": {
-    "asOf": "23:13 on Thursday 24 Dec",
+    "asOf": "01:13 on Friday 25 Dec",
     "total": 13,
     "stale": 0,
     "stages": [
@@ -3741,22 +3791,6 @@
     "could": 1.5,
     "points": [
      {
-      "t": "19:13",
-      "n": 4
-     },
-     {
-      "t": "19:43",
-      "n": 2
-     },
-     {
-      "t": "20:13",
-      "n": 4
-     },
-     {
-      "t": "20:43",
-      "n": 2
-     },
-     {
       "t": "21:13",
       "n": 3
      },
@@ -3770,6 +3804,22 @@
      },
      {
       "t": "22:43",
+      "n": 2
+     },
+     {
+      "t": "23:13",
+      "n": 3
+     },
+     {
+      "t": "23:43",
+      "n": 3
+     },
+     {
+      "t": "00:13",
+      "n": 3
+     },
+     {
+      "t": "00:43",
       "n": 2
      }
     ],
@@ -4243,7 +4293,7 @@
     "note": "Minutes in the last 24 hours, from the test line's own records. The grey band is everything those records do not show: our other work, other projects on the same machine, and idle time. No record splits it further yet."
    },
    "kiss": {
-    "asOf": "21:13 to 23:13 on Thursday 24 Dec",
+    "asOf": "23:13 on Thursday 24 Dec to 01:13 on Friday 25 Dec",
     "handedBack": 0,
     "lateDrafts": 0,
     "openFindings": 0,
@@ -4268,13 +4318,13 @@
     "note": "From this evening every change is checked once against our own principles before its full test run, and every draft opens with three lines: the harm it removes, the smallest change that removes it, and what was left out. Handed back = drafts returned unread for missing those lines. Late drafts = drafts at a fourth version or more. Open findings = points the check raised that are neither fixed nor answered. The check counts cover the changes published in the two hours, each counted once. A check that could not run is shown as not checked yet, never as passed."
    },
    "credit": {
-    "asOf": "21:13 to 23:13 on Thursday 24 Dec",
+    "asOf": "23:13 on Thursday 24 Dec to 01:13 on Friday 25 Dec",
     "run": 0,
     "spared": 0,
     "note": "After every landing the main version used to be tested again in full on the first machine. A landing whose files are exactly what was already tested counts as that proof. Run = full re-checks that still ran in the two hours. Accepted = landings counted as that proof, from the test line's own log. This does not say how many re-checks would otherwise have run."
    },
    "stale": {
-    "asOf": "19 to 23 Dec, the lane machine, counted at 23:13 on Thursday",
+    "asOf": "19 to 23 Dec, the lane machine, counted at 01:13 on Friday",
     "days": [
      {
       "d": "Sat 19 Dec",
@@ -4353,18 +4403,6 @@
   }
  },
  "cycles": [
-  {
-   "iso": "2026-12-24T04:28:32.266000-08:00",
-   "at": "24 Dec 04:28",
-   "from": "24 Dec 03:53",
-   "total": 35.2,
-   "landings": 2,
-   "change": 0.0,
-   "changeLost": 0.0,
-   "mainLost": 0.0,
-   "main": 0.0,
-   "other": 35.2
-  },
   {
    "iso": "2026-12-24T05:05:36.687000-08:00",
    "at": "24 Dec 05:05",
@@ -4448,29 +4486,21 @@
    "mainLost": 0.0,
    "main": 0.0,
    "other": 243.5
+  },
+  {
+   "iso": "2026-12-25T00:39:17.295000-08:00",
+   "at": "25 Dec 00:39",
+   "from": "24 Dec 20:37",
+   "total": 241.9,
+   "landings": 23,
+   "change": 0.0,
+   "changeLost": 0.0,
+   "mainLost": 0.0,
+   "main": 0.0,
+   "other": 241.9
   }
  ],
  "allRuns": [
-  {
-   "iso": "2026-12-15",
-   "day": "15 Dec",
-   "partial": false,
-   "known": true,
-   "change": 10,
-   "changeBad": 6,
-   "main": 6,
-   "mainBad": 2,
-   "failures": 5,
-   "noResult": 3,
-   "ended": 16,
-   "bad": 8,
-   "timed": 16,
-   "minutes": 712,
-   "badMinutes": 359,
-   "passedUnder10": 0,
-   "noStart": 0,
-   "badPct": 50.0
-  },
   {
    "iso": "2026-12-16",
    "day": "16 Dec",
@@ -4634,39 +4664,45 @@
   {
    "iso": "2026-12-24",
    "day": "24 Dec",
-   "partial": true,
+   "partial": false,
    "known": true,
-   "change": 109,
+   "change": 112,
    "changeBad": 4,
    "main": 14,
    "mainBad": 2,
    "failures": 6,
    "noResult": 0,
-   "ended": 123,
+   "ended": 126,
    "bad": 6,
-   "timed": 123,
-   "minutes": 1528,
+   "timed": 126,
+   "minutes": 1557,
    "badMinutes": 142,
-   "passedUnder10": 50,
+   "passedUnder10": 53,
    "noStart": 0,
-   "badPct": 4.9
+   "badPct": 4.8
+  },
+  {
+   "iso": "2026-12-25",
+   "day": "25 Dec",
+   "partial": true,
+   "known": true,
+   "change": 9,
+   "changeBad": 0,
+   "main": 1,
+   "mainBad": 0,
+   "failures": 0,
+   "noResult": 0,
+   "ended": 10,
+   "bad": 0,
+   "timed": 10,
+   "minutes": 110,
+   "badMinutes": 0,
+   "passedUnder10": 9,
+   "noStart": 0,
+   "badPct": 0.0
   }
  ],
  "fullRuns": [
-  {
-   "iso": "2026-12-18",
-   "day": "18 Dec",
-   "partial": false,
-   "change": 33,
-   "changePassed": 27,
-   "main": 8,
-   "mainPassed": 8,
-   "ended": 41,
-   "passed": 35,
-   "hours": 24.0,
-   "passedPerHour": 1.46,
-   "merges": 19
-  },
   {
    "iso": "2026-12-19",
    "day": "19 Dec",
@@ -4740,28 +4776,34 @@
   {
    "iso": "2026-12-24",
    "day": "24 Dec",
-   "partial": true,
-   "change": 109,
-   "changePassed": 105,
+   "partial": false,
+   "change": 112,
+   "changePassed": 108,
    "main": 14,
    "mainPassed": 12,
-   "ended": 123,
-   "passed": 117,
-   "hours": 23.46,
-   "passedPerHour": 4.99,
-   "merges": 102
+   "ended": 126,
+   "passed": 120,
+   "hours": 24.0,
+   "passedPerHour": 5.0,
+   "merges": 105
+  },
+  {
+   "iso": "2026-12-25",
+   "day": "25 Dec",
+   "partial": true,
+   "change": 9,
+   "changePassed": 9,
+   "main": 1,
+   "mainPassed": 1,
+   "ended": 10,
+   "passed": 10,
+   "hours": 1.41,
+   "passedPerHour": 7.09,
+   "merges": 9
   }
  ],
- "updated": "24 Dec, 23:27 PT",
+ "updated": "25 Dec, 01:24 PT",
  "limitRuns": [
-  {
-   "ts": "2026-12-24T06:29:00.238Z",
-   "at": "23 Dec 22:29",
-   "min": 26.9,
-   "parts": 3,
-   "stopped": false,
-   "outcome": "success"
-  },
   {
    "ts": "2026-12-24T07:05:41.642Z",
    "at": "23 Dec 23:05",
@@ -4881,10 +4923,18 @@
    "parts": 3,
    "stopped": false,
    "outcome": "success"
+  },
+  {
+   "ts": "2026-12-25T08:09:32.788Z",
+   "at": "25 Dec 00:09",
+   "min": 22.5,
+   "parts": 3,
+   "stopped": false,
+   "outcome": "success"
   }
  ],
  "limitMin": 60,
- "today": "2026-12-24",
+ "today": "2026-12-25",
  "laneMinutes": [
   {
    "day": "2026-12-13",
@@ -4927,11 +4977,11 @@
     "label": "2 hours",
     "every": "every 2 hours",
     "n": null,
-    "last": "24 Dec 23:13",
-    "next": "25 Dec 01:13",
-    "finding": "From 21:13 to 23:13 on Thursday the lane machine ran tests for 114.8 of its 120 minutes and stood 5.2 without a run. Twelve of thirteen finished runs passed; one failed on an older test, was repaired within 35 minutes and passed on its second run. Twenty-one changes landed in twelve pull requests. When a test run ended, a next change was already open 13 times out of 13, and the hand-overs took 4 to 43 seconds. What is short is the night: by the owner of the turns, changes are ready for the runs until about 01:20, and for the hours from 03:25 to 08:00 none has been named yet.",
+    "last": "25 Dec 01:13",
+    "next": "25 Dec 03:13",
+    "finding": "From 23:13 on Thursday to 01:13 on Friday the lane machine ran tests for 112.3 of its 120 minutes and stood 7.7 without a run. All twelve finished runs passed. But each run carried one change: twelve changes landed in twelve pull requests, against 21 and 25 in the two windows before. The owner of the turns says why: the changes were finished one after another and several touch the same files, so they could not be grouped; to reach 200 in a day the daytime runs need groups. Thursday closed at 181 changes in 105 pull requests. For the night, changes are ready for the runs until about 04:30; for the hours from about 04:45 to 08:00 none has been named.",
     "prevents": "A fault of the moment going unseen for a day.",
-    "count": "review 177 was the latest"
+    "count": "review 178 was the latest"
    },
    {
     "key": "day",
@@ -4976,19 +5026,14 @@
   ],
   "stacked": null,
   "limitNow": {
-   "trend": "closer",
+   "trend": "further",
    "what": "Lane minutes without a test run",
-   "value": 5.2,
+   "value": 7.7,
    "goal": 10,
    "unit": "min",
-   "asOf": "24 Dec 23:13",
+   "asOf": "25 Dec 01:13",
    "basis": "minutes of each two-hour window in which the lane machine ran no test, from the test line's own log",
    "points": [
-    {
-     "t": "15:13",
-     "v": 6.4,
-     "k": "window"
-    },
     {
      "t": "17:13",
      "v": 10.2,
@@ -5003,1683 +5048,184 @@
      "t": "21:13",
      "v": 5.2,
      "k": "window"
+    },
+    {
+     "t": "23:13",
+     "v": 7.7,
+     "k": "window"
     }
    ],
    "head": "Is the next change ready when a test run ends?",
-   "second": "A next change was already open when a run ended: 13 of 13"
+   "second": "A next change was already open when a run ended: 12 of 12"
   }
  },
  "landing": {
   "name": "Landing",
   "finish": "all three under their line, 7 days in a row",
   "today": {
-   "day": "2026-12-24",
-   "granted": 12,
-   "refused": 162,
+   "day": "2026-12-25",
+   "granted": 0,
+   "refused": 16,
    "notAccepted": 0,
    "auditChecks": 0,
-   "timerChecks": 2,
-   "timerChecksIdle": 2,
-   "refusedLandings": 151,
+   "timerChecks": 1,
+   "timerChecksIdle": 1,
+   "refusedLandings": 15,
    "refusedByReason": {
-    "main-not-healthy": 5,
-    "parent-run-not-started-on-observed-head": 3,
-    "landing-parent-not-last-green": 11,
-    "release-parent-not-eligible": 67,
-    "independent-baseline-missing": 37,
-    "parent-result-not-green": 2,
-    "repeat-retry": 4,
-    "parent-credit-generation-mismatch": 2,
-    "parent-repeat-retry": 3,
-    "record-short-run": 6,
-    "record-verifier-mismatch": 3,
-    "signed-import-proof-missing": 4,
-    "equal-tree-credit-cap-reached": 14,
-    "commit-info-unavailable": 1
+    "equal-tree-credit-cap-reached": 6,
+    "release-parent-not-eligible": 9,
+    "landing-parent-not-last-green": 1
    },
    "perLandingCredit": [
     {
-     "at": "00:21",
+     "at": "00:04",
      "outcome": "refused",
-     "detail": "refused 00:21",
-     "reason": "main-not-healthy"
+     "detail": "refused 00:04",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "00:08",
+     "outcome": "refused",
+     "detail": "refused 00:08",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "00:14",
+     "outcome": "refused",
+     "detail": "refused 00:14",
+     "reason": "landing-parent-not-last-green"
+    },
+    {
+     "at": "00:19",
+     "outcome": "refused",
+     "detail": "refused 00:19",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "00:27",
+     "outcome": "refused",
+     "detail": "refused 00:27",
+     "reason": "equal-tree-credit-cap-reached"
     },
     {
      "at": "00:30",
      "outcome": "refused",
      "detail": "refused 00:30",
-     "reason": "parent-run-not-started-on-observed-head"
-    },
-    {
-     "at": "00:38",
-     "outcome": "refused",
-     "detail": "refused 00:38",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "00:41",
-     "outcome": "refused",
-     "detail": "refused 00:41",
      "reason": "release-parent-not-eligible"
     },
     {
-     "at": "01:05",
+     "at": "00:37",
      "outcome": "refused",
-     "detail": "refused 01:05",
-     "reason": "independent-baseline-missing"
+     "detail": "refused 00:37",
+     "reason": "equal-tree-credit-cap-reached"
     },
     {
-     "at": "01:09",
+     "at": "00:39",
      "outcome": "refused",
-     "detail": "refused 01:09",
+     "detail": "refused 00:39",
      "reason": "release-parent-not-eligible"
     },
     {
-     "at": "01:23",
+     "at": "00:47",
      "outcome": "refused",
-     "detail": "refused 01:23",
-     "reason": "independent-baseline-missing"
+     "detail": "refused 00:47",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "00:50",
+     "outcome": "refused",
+     "detail": "refused 00:50",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "00:58",
+     "outcome": "refused",
+     "detail": "refused 00:58",
+     "reason": "equal-tree-credit-cap-reached"
+    },
+    {
+     "at": "01:01",
+     "outcome": "refused",
+     "detail": "refused 01:01",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "01:11",
+     "outcome": "refused",
+     "detail": "refused 01:11",
+     "reason": "release-parent-not-eligible"
+    },
+    {
+     "at": "01:20",
+     "outcome": "refused",
+     "detail": "refused 01:20",
+     "reason": "equal-tree-credit-cap-reached"
     },
     {
      "at": "01:24",
      "outcome": "refused",
      "detail": "refused 01:24",
-     "reason": "parent-result-not-green"
-    },
-    {
-     "at": "01:50",
-     "outcome": "refused",
-     "detail": "refused 01:50",
-     "reason": "main-not-healthy"
-    },
-    {
-     "at": "02:09",
-     "outcome": "refused",
-     "detail": "refused 02:09",
-     "reason": "parent-run-not-started-on-observed-head"
-    },
-    {
-     "at": "02:53",
-     "outcome": "refused",
-     "detail": "refused 02:53",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "02:56",
-     "outcome": "refused",
-     "detail": "refused 02:56",
-     "reason": "parent-result-not-green"
-    },
-    {
-     "at": "03:21",
-     "outcome": "refused",
-     "detail": "refused 03:21",
-     "reason": "main-not-healthy"
-    },
-    {
-     "at": "03:35",
-     "outcome": "refused",
-     "detail": "refused 03:35",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "03:38",
-     "outcome": "refused",
-     "detail": "refused 03:38",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "03:46",
-     "outcome": "refused",
-     "detail": "refused 03:46",
-     "reason": "repeat-retry"
-    },
-    {
-     "at": "04:03",
-     "outcome": "refused",
-     "detail": "refused 04:03",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "04:07",
-     "outcome": "refused",
-     "detail": "refused 04:07",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "04:51",
-     "outcome": "refused",
-     "detail": "refused 04:51",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "04:54",
-     "outcome": "refused",
-     "detail": "refused 04:54",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "05:03",
-     "outcome": "refused",
-     "detail": "refused 05:03",
-     "reason": "repeat-retry"
-    },
-    {
-     "at": "05:05",
-     "outcome": "refused",
-     "detail": "refused 05:05",
-     "reason": "parent-repeat-retry"
-    },
-    {
-     "at": "05:20",
-     "outcome": "refused",
-     "detail": "refused 05:20",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "05:38",
-     "outcome": "refused",
-     "detail": "refused 05:38",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "05:41",
-     "outcome": "refused",
-     "detail": "refused 05:41",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "05:50",
-     "outcome": "credited",
-     "detail": "granted 05:50",
-     "reason": null
-    },
-    {
-     "at": "06:00",
-     "outcome": "credited",
-     "detail": "granted 06:00",
-     "reason": null
-    },
-    {
-     "at": "06:26",
-     "outcome": "refused",
-     "detail": "refused 06:26",
-     "reason": "record-short-run"
-    },
-    {
-     "at": "06:45",
-     "outcome": "refused",
-     "detail": "refused 06:45",
-     "reason": "record-short-run"
-    },
-    {
-     "at": "06:55",
-     "outcome": "refused",
-     "detail": "refused 06:55",
-     "reason": "record-short-run"
-    },
-    {
-     "at": "07:12",
-     "outcome": "refused",
-     "detail": "refused 07:12",
-     "reason": "record-short-run"
-    },
-    {
-     "at": "07:34",
-     "outcome": "refused",
-     "detail": "refused 07:34",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "07:37",
-     "outcome": "refused",
-     "detail": "refused 07:37",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "07:49",
-     "outcome": "refused",
-     "detail": "refused 07:49",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "07:52",
-     "outcome": "refused",
-     "detail": "refused 07:52",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "07:57",
-     "outcome": "refused",
-     "detail": "refused 07:57",
-     "reason": "signed-import-proof-missing"
-    },
-    {
-     "at": "08:00",
-     "outcome": "refused",
-     "detail": "refused 08:00",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "08:09",
-     "outcome": "refused",
-     "detail": "refused 08:09",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "08:12",
-     "outcome": "refused",
-     "detail": "refused 08:12",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "08:21",
-     "outcome": "refused",
-     "detail": "refused 08:21",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "08:24",
-     "outcome": "refused",
-     "detail": "refused 08:24",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "08:45",
-     "outcome": "refused",
-     "detail": "refused 08:45",
-     "reason": "repeat-retry"
-    },
-    {
-     "at": "08:55",
-     "outcome": "refused",
-     "detail": "refused 08:55",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "08:59",
-     "outcome": "refused",
-     "detail": "refused 08:59",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "09:08",
-     "outcome": "refused",
-     "detail": "refused 09:08",
-     "reason": "repeat-retry"
-    },
-    {
-     "at": "09:15",
-     "outcome": "refused",
-     "detail": "refused 09:15",
-     "reason": "parent-credit-generation-mismatch"
-    },
-    {
-     "at": "09:22",
-     "outcome": "refused",
-     "detail": "refused 09:22",
-     "reason": "record-verifier-mismatch"
-    },
-    {
-     "at": "09:26",
-     "outcome": "refused",
-     "detail": "refused 09:26",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "09:37",
-     "outcome": "refused",
-     "detail": "refused 09:37",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "09:41",
-     "outcome": "refused",
-     "detail": "refused 09:41",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "09:52",
-     "outcome": "refused",
-     "detail": "refused 09:52",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "09:56",
-     "outcome": "refused",
-     "detail": "refused 09:56",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "10:17",
-     "outcome": "refused",
-     "detail": "refused 10:17",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "10:33",
-     "outcome": "refused",
-     "detail": "refused 10:33",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "10:38",
-     "outcome": "refused",
-     "detail": "refused 10:38",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "10:54",
-     "outcome": "refused",
-     "detail": "refused 10:54",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "10:58",
-     "outcome": "refused",
-     "detail": "refused 10:58",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "11:04",
-     "outcome": "refused",
-     "detail": "refused 11:04",
-     "reason": "signed-import-proof-missing"
-    },
-    {
-     "at": "11:07",
-     "outcome": "refused",
-     "detail": "refused 11:07",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "11:17",
-     "outcome": "refused",
-     "detail": "refused 11:17",
-     "reason": "record-short-run"
-    },
-    {
-     "at": "11:46",
-     "outcome": "refused",
-     "detail": "refused 11:46",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "11:50",
-     "outcome": "refused",
-     "detail": "refused 11:50",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "12:13",
-     "outcome": "refused",
-     "detail": "refused 12:13",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "12:17",
-     "outcome": "refused",
-     "detail": "refused 12:17",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "12:39",
-     "outcome": "refused",
-     "detail": "refused 12:39",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "12:43",
-     "outcome": "refused",
-     "detail": "refused 12:43",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "12:53",
-     "outcome": "none",
-     "detail": "no skip: a full main check ran",
-     "reason": null
-    },
-    {
-     "at": "13:18",
-     "outcome": "refused",
-     "detail": "refused 13:18",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "13:21",
-     "outcome": "refused",
-     "detail": "refused 13:21",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "13:28",
-     "outcome": "refused",
-     "detail": "refused 13:28",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "13:32",
-     "outcome": "refused",
-     "detail": "refused 13:32",
-     "reason": "parent-repeat-retry"
-    },
-    {
-     "at": "13:40",
-     "outcome": "refused",
-     "detail": "refused 13:40",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "13:44",
-     "outcome": "refused",
-     "detail": "refused 13:44",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "13:57",
-     "outcome": "refused",
-     "detail": "refused 13:57",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "14:02",
-     "outcome": "refused",
-     "detail": "refused 14:02",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "14:09",
-     "outcome": "refused",
-     "detail": "refused 14:09",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "14:13",
-     "outcome": "refused",
-     "detail": "refused 14:13",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "14:28",
-     "outcome": "refused",
-     "detail": "refused 14:28",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "14:33",
-     "outcome": "refused",
-     "detail": "refused 14:33",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "14:50",
-     "outcome": "refused",
-     "detail": "refused 14:50",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "14:54",
-     "outcome": "refused",
-     "detail": "refused 14:54",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:02",
-     "outcome": "refused",
-     "detail": "refused 15:02",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "15:07",
-     "outcome": "refused",
-     "detail": "refused 15:07",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:14",
-     "outcome": "refused",
-     "detail": "refused 15:14",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "15:18",
-     "outcome": "refused",
-     "detail": "refused 15:18",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:26",
-     "outcome": "refused",
-     "detail": "refused 15:26",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "15:29",
-     "outcome": "refused",
-     "detail": "refused 15:29",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:36",
-     "outcome": "refused",
-     "detail": "refused 15:36",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "15:40",
-     "outcome": "refused",
-     "detail": "refused 15:40",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:48",
-     "outcome": "refused",
-     "detail": "refused 15:48",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "15:51",
-     "outcome": "refused",
-     "detail": "refused 15:51",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "15:58",
-     "outcome": "refused",
-     "detail": "refused 15:58",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "16:09",
-     "outcome": "refused",
-     "detail": "refused 16:09",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "16:12",
-     "outcome": "refused",
-     "detail": "refused 16:12",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "16:18",
-     "outcome": "refused",
-     "detail": "refused 16:18",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "16:21",
-     "outcome": "refused",
-     "detail": "refused 16:21",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "16:29",
-     "outcome": "refused",
-     "detail": "refused 16:29",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "16:33",
-     "outcome": "credited",
-     "detail": "granted 16:34 after a refusal at 16:33",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "16:39",
-     "outcome": "credited",
-     "detail": "granted 16:39",
-     "reason": null
-    },
-    {
-     "at": "16:49",
-     "outcome": "credited",
-     "detail": "granted 16:49",
-     "reason": null
-    },
-    {
-     "at": "17:00",
-     "outcome": "credited",
-     "detail": "granted 17:00",
-     "reason": null
-    },
-    {
-     "at": "17:10",
-     "outcome": "credited",
-     "detail": "granted 17:10",
-     "reason": null
-    },
-    {
-     "at": "17:14",
-     "outcome": "refused",
-     "detail": "refused 17:14",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "17:20",
-     "outcome": "refused",
-     "detail": "refused 17:20",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "17:24",
-     "outcome": "refused",
-     "detail": "refused 17:24",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "17:30",
-     "outcome": "refused",
-     "detail": "refused 17:30",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "17:34",
-     "outcome": "refused",
-     "detail": "refused 17:34",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "17:41",
-     "outcome": "refused",
-     "detail": "refused 17:41",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "17:45",
-     "outcome": "refused",
-     "detail": "refused 17:45",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "17:51",
-     "outcome": "refused",
-     "detail": "refused 17:51",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "17:55",
-     "outcome": "refused",
-     "detail": "refused 17:55",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "18:00",
-     "outcome": "refused",
-     "detail": "refused 18:00",
-     "reason": "record-verifier-mismatch"
-    },
-    {
-     "at": "18:04",
-     "outcome": "refused",
-     "detail": "refused 18:04",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "18:27",
-     "outcome": "refused",
-     "detail": "refused 18:27",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "18:30",
-     "outcome": "refused",
-     "detail": "refused 18:30",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "18:36",
-     "outcome": "refused",
-     "detail": "refused 18:36",
-     "reason": "signed-import-proof-missing"
-    },
-    {
-     "at": "18:40",
-     "outcome": "refused",
-     "detail": "refused 18:40",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "18:47",
-     "outcome": "refused",
-     "detail": "refused 18:47",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "18:50",
-     "outcome": "refused",
-     "detail": "refused 18:50",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "18:56",
-     "outcome": "refused",
-     "detail": "refused 18:56",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "19:02",
-     "outcome": "refused",
-     "detail": "refused 19:02",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "19:08",
-     "outcome": "refused",
-     "detail": "refused 19:08",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "19:12",
-     "outcome": "refused",
-     "detail": "refused 19:12",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "19:18",
-     "outcome": "refused",
-     "detail": "refused 19:18",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "19:22",
-     "outcome": "refused",
-     "detail": "refused 19:22",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "19:29",
-     "outcome": "refused",
-     "detail": "refused 19:29",
-     "reason": "signed-import-proof-missing"
-    },
-    {
-     "at": "19:33",
-     "outcome": "refused",
-     "detail": "refused 19:33",
-     "reason": "commit-info-unavailable"
-    },
-    {
-     "at": "19:40",
-     "outcome": "refused",
-     "detail": "refused 19:40",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "19:43",
-     "outcome": "refused",
-     "detail": "refused 19:43",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "19:49",
-     "outcome": "refused",
-     "detail": "refused 19:49",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "19:52",
-     "outcome": "refused",
-     "detail": "refused 19:52",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "20:01",
-     "outcome": "refused",
-     "detail": "refused 20:01",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "20:04",
-     "outcome": "refused",
-     "detail": "refused 20:04",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "20:11",
-     "outcome": "refused",
-     "detail": "refused 20:11",
-     "reason": "landing-parent-not-last-green"
-    },
-    {
-     "at": "20:15",
-     "outcome": "refused",
-     "detail": "refused 20:15",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "20:21",
-     "outcome": "refused",
-     "detail": "refused 20:21",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "20:24",
-     "outcome": "refused",
-     "detail": "refused 20:24",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "20:32",
-     "outcome": "refused",
-     "detail": "refused 20:32",
-     "reason": "independent-baseline-missing"
-    },
-    {
-     "at": "20:36",
-     "outcome": "credited",
-     "detail": "granted 20:37 after a refusal at 20:36",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "20:42",
-     "outcome": "credited",
-     "detail": "granted 20:42",
-     "reason": null
-    },
-    {
-     "at": "20:55",
-     "outcome": "credited",
-     "detail": "granted 20:55",
-     "reason": null
-    },
-    {
-     "at": "21:05",
-     "outcome": "credited",
-     "detail": "granted 21:05",
-     "reason": null
-    },
-    {
-     "at": "21:16",
-     "outcome": "credited",
-     "detail": "granted 21:16",
-     "reason": null
-    },
-    {
-     "at": "21:20",
-     "outcome": "refused",
-     "detail": "refused 21:20",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "21:26",
-     "outcome": "refused",
-     "detail": "refused 21:26",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "21:31",
-     "outcome": "refused",
-     "detail": "refused 21:31",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "21:48",
-     "outcome": "refused",
-     "detail": "refused 21:48",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "21:52",
-     "outcome": "refused",
-     "detail": "refused 21:52",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "21:58",
-     "outcome": "refused",
-     "detail": "refused 21:58",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "22:01",
-     "outcome": "refused",
-     "detail": "refused 22:01",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "22:12",
-     "outcome": "refused",
-     "detail": "refused 22:12",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "22:21",
-     "outcome": "refused",
-     "detail": "refused 22:21",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "22:25",
-     "outcome": "refused",
-     "detail": "refused 22:25",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "22:32",
-     "outcome": "refused",
-     "detail": "refused 22:32",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "22:35",
-     "outcome": "refused",
-     "detail": "refused 22:35",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "22:43",
-     "outcome": "refused",
-     "detail": "refused 22:43",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "22:46",
-     "outcome": "refused",
-     "detail": "refused 22:46",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "22:53",
-     "outcome": "refused",
-     "detail": "refused 22:53",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "22:56",
-     "outcome": "refused",
-     "detail": "refused 22:56",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "23:02",
-     "outcome": "refused",
-     "detail": "refused 23:02",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "23:13",
-     "outcome": "refused",
-     "detail": "refused 23:13",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "23:17",
-     "outcome": "refused",
-     "detail": "refused 23:17",
-     "reason": "release-parent-not-eligible"
-    },
-    {
-     "at": "23:23",
-     "outcome": "refused",
-     "detail": "refused 23:23",
-     "reason": "equal-tree-credit-cap-reached"
-    },
-    {
-     "at": "23:27",
-     "outcome": "refused",
-     "detail": "refused 23:27",
      "reason": "release-parent-not-eligible"
     }
    ],
    "timerForced": [
     {
-     "at": "12:53",
-     "minutes": 38,
-     "outcome": "success"
-    },
-    {
-     "at": "20:07",
+     "at": "00:09",
      "minutes": 30,
      "outcome": "success"
     }
    ],
    "freeSplit": [
     {
-     "from": "00:09",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "00:11",
-     "total": 0.9,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "00:24",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "00:35",
-     "total": 16.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "01:02",
-     "total": 6.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "01:20",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "01:22",
-     "total": 12.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "01:46",
-     "total": 11.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "01:59",
-     "total": 40.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "02:50",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "03:01",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "03:12",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "03:31",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "03:43",
-     "total": 6.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "04:01",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "04:03",
-     "total": 10.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "04:24",
-     "total": 13.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "04:47",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "05:01",
-     "total": 1.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "05:13",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "05:16",
-     "total": 9.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "05:35",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "05:46",
+     "from": "00:01",
      "total": 0.5,
      "notReady": null,
      "readyWaiting": null
     },
     {
-     "from": "05:57",
-     "total": 10.7,
+     "from": "00:12",
+     "total": 2.0,
      "notReady": null,
      "readyWaiting": null
     },
     {
-     "from": "06:18",
+     "from": "00:23",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "00:34",
+     "total": 0.6,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "00:44",
+     "total": 0.5,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "00:54",
+     "total": 0.4,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "01:04",
+     "total": 0.4,
+     "notReady": null,
+     "readyWaiting": null
+    },
+    {
+     "from": "01:07",
      "total": 1.0,
      "notReady": null,
      "readyWaiting": null
     },
     {
-     "from": "06:21",
-     "total": 6.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "06:38",
-     "total": 1.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "06:41",
-     "total": 8.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "06:52",
-     "total": 15.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "07:09",
-     "total": 11.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "07:31",
-     "total": 1.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "07:43",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "07:54",
-     "total": 1.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "08:05",
-     "total": 1.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "08:17",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "08:29",
-     "total": 1.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "08:42",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "08:53",
-     "total": 1.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "09:05",
-     "total": 4.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "09:20",
-     "total": 3.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "09:34",
-     "total": 3.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "09:49",
-     "total": 11.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "10:10",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "10:13",
-     "total": 7.9,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "10:31",
-     "total": 6.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "10:48",
-     "total": 1.9,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "11:00",
-     "total": 12.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "11:15",
-     "total": 18.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "11:43",
-     "total": 17.2,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "12:11",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "12:13",
-     "total": 12.9,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "12:36",
-     "total": 4.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "12:51",
-     "total": 13.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "13:15",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "13:26",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "13:37",
-     "total": 7.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "13:54",
-     "total": 1.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "14:06",
-     "total": 9.2,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "14:25",
-     "total": 12.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "14:48",
-     "total": 1.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:00",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:11",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:22",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:34",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:44",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "15:55",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:05",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:15",
-     "total": 0.8,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:26",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:36",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:46",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "16:57",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:07",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:18",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:28",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:38",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:48",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "17:58",
-     "total": 5.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "18:23",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "18:33",
-     "total": 0.6,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "18:44",
-     "total": 1.0,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "18:54",
-     "total": 1.2,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:05",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:16",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:26",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:36",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:47",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "19:57",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "20:08",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "20:18",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "20:29",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "20:39",
-     "total": 3.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "20:52",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:03",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:13",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:23",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:34",
-     "total": 0.1,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:45",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "21:55",
-     "total": 0.5,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:06",
-     "total": 0.7,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:08",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:19",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:29",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:39",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "22:50",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "23:00",
-     "total": 0.4,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "23:10",
-     "total": 0.3,
-     "notReady": null,
-     "readyWaiting": null
-    },
-    {
-     "from": "23:20",
+     "from": "01:18",
      "total": 0.4,
      "notReady": null,
      "readyWaiting": null
@@ -6687,12 +5233,6 @@
    ]
   },
   "parentNotLast": [
-   {
-    "day": "2026-12-18",
-    "versions": 10,
-    "minutes": 49,
-    "complete": true
-   },
    {
     "day": "2026-12-19",
     "versions": 15,
@@ -6727,6 +5267,12 @@
     "day": "2026-12-24",
     "versions": 11,
     "minutes": 0,
+    "complete": true
+   },
+   {
+    "day": "2026-12-25",
+    "versions": 1,
+    "minutes": 0,
     "complete": false
    }
   ],
@@ -6738,11 +5284,6 @@
     "target": 300,
     "why": "about seven checks a day; the lowest day since 9 Dec took 483, with 32 merges. A check that runs past midnight counts in full on the day it finished",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": 362,
-      "complete": true
-     },
      {
       "day": "2026-12-19",
       "value": 996,
@@ -6771,6 +5312,11 @@
      {
       "day": "2026-12-24",
       "value": 498,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 30,
       "complete": false
      }
     ],
@@ -6805,11 +5351,6 @@
     "why": "three minutes between runs, about forty runs a day. To 13 Dec both machines are added; from 14 Dec the faster machine alone, which takes every change (rule of 14 Dec), and the minutes from midnight to the first run of the day, or to 08:00 if no run has started by then, are shown apart and not counted. A wait put on a slow internet link is also shown apart and not counted. A pause that was ordered or booked is also shown apart and not counted",
     "days": [
      {
-      "day": "2026-12-18",
-      "value": 0,
-      "complete": true
-     },
-     {
       "day": "2026-12-19",
       "value": 256,
       "complete": true
@@ -6837,15 +5378,15 @@
      {
       "day": "2026-12-24",
       "value": 327,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ],
     "nightGap": [
-     {
-      "day": "2026-12-18",
-      "value": 63,
-      "open": false
-     },
      {
       "day": "2026-12-19",
       "value": 8,
@@ -6875,6 +5416,11 @@
       "day": "2026-12-24",
       "value": 9,
       "open": false
+     },
+     {
+      "day": "2026-12-25",
+      "value": 1,
+      "open": false
      }
     ]
    },
@@ -6885,11 +5431,6 @@
     "target": 1,
     "why": "counted low: a passing run repeated on the same version where the repeat also passed; from noon on 12 Dec also a passing run that could not land and was closed or tested again inside a larger group. Earlier days leave that second kind out. The lowest full day on record had 2",
     "days": [
-     {
-      "day": "2026-12-18",
-      "value": null,
-      "complete": true
-     },
      {
       "day": "2026-12-19",
       "value": null,
@@ -6902,7 +5443,7 @@
      },
      {
       "day": "2026-12-21",
-      "value": 1,
+      "value": null,
       "complete": true
      },
      {
@@ -6918,6 +5459,11 @@
      {
       "day": "2026-12-24",
       "value": 3,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ]
@@ -6925,168 +5471,126 @@
   ],
   "readiness": [
    {
-    "day": "2026-12-24",
-    "at": "21:24",
+    "day": "2026-12-25",
+    "at": "00:02",
     "nextStartMin": 0.1,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T05:24:15.780Z",
+    "ts": "2026-12-25T08:02:07.923Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "21:45",
-    "nextStartMin": 0.0,
+    "day": "2026-12-25",
+    "at": "00:12",
+    "nextStartMin": 1.5,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T05:45:20.761Z",
+    "ts": "2026-12-25T08:12:33.473Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "21:55",
+    "day": "2026-12-25",
+    "at": "00:24",
+    "nextStartMin": 10.3,
+    "screened": "not on record",
+    "note": null,
+    "discoverySec": null,
+    "changes": null,
+    "ts": "2026-12-25T08:24:15.913Z",
+    "solo": null,
+    "publisher": null,
+    "exception": null,
+    "exceptionSaved": null
+   },
+   {
+    "day": "2026-12-25",
+    "at": "00:34",
     "nextStartMin": 0.1,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T05:55:53.447Z",
+    "ts": "2026-12-25T08:34:30.820Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "22:06",
+    "day": "2026-12-25",
+    "at": "00:44",
     "nextStartMin": 0.1,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T06:06:48.322Z",
+    "ts": "2026-12-25T08:44:49.184Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "22:08",
-    "nextStartMin": 10.6,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T06:08:58.318Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-24",
-    "at": "22:19",
+    "day": "2026-12-25",
+    "at": "00:55",
     "nextStartMin": 0.1,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T06:19:31.526Z",
+    "ts": "2026-12-25T08:55:04.266Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "22:29",
+    "day": "2026-12-25",
+    "at": "01:05",
     "nextStartMin": 0.0,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T06:29:59.264Z",
+    "ts": "2026-12-25T09:05:18.354Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "22:40",
-    "nextStartMin": 0.0,
+    "day": "2026-12-25",
+    "at": "01:07",
+    "nextStartMin": 0.8,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T06:40:22.360Z",
+    "ts": "2026-12-25T09:07:37.622Z",
     "solo": null,
     "publisher": null,
     "exception": null,
     "exceptionSaved": null
    },
    {
-    "day": "2026-12-24",
-    "at": "22:50",
+    "day": "2026-12-25",
+    "at": "01:18",
     "nextStartMin": 0.0,
     "screened": "not on record",
     "note": null,
     "discoverySec": null,
     "changes": null,
-    "ts": "2026-12-25T06:50:35.454Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-24",
-    "at": "23:00",
-    "nextStartMin": 0.0,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T07:00:50.502Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-24",
-    "at": "23:10",
-    "nextStartMin": 0.0,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T07:10:49.356Z",
-    "solo": null,
-    "publisher": null,
-    "exception": null,
-    "exceptionSaved": null
-   },
-   {
-    "day": "2026-12-24",
-    "at": "23:21",
-    "nextStartMin": 0.0,
-    "screened": "not on record",
-    "note": null,
-    "discoverySec": null,
-    "changes": null,
-    "ts": "2026-12-25T07:21:04.209Z",
+    "ts": "2026-12-25T09:18:30.608Z",
     "solo": null,
     "publisher": null,
     "exception": null,
@@ -7095,10 +5599,10 @@
   ],
   "alone": {
    "since": "13:12",
-   "landings": 324,
+   "landings": 336,
    "changes": null,
-   "idleMin": 9542.3,
-   "spanMin": 16455.7,
+   "idleMin": 9550.0,
+   "spanMin": 16572.5,
    "handoffs": [
     {
      "at": "11:07",
@@ -9667,11 +8171,95 @@
      "failed": false,
      "min": 0.0,
      "open": false
+    },
+    {
+     "at": "23:31",
+     "failed": false,
+     "min": 0.2,
+     "open": false
+    },
+    {
+     "at": "23:41",
+     "failed": false,
+     "min": 0.0,
+     "open": false
+    },
+    {
+     "at": "23:51",
+     "failed": false,
+     "min": 0.0,
+     "open": false
+    },
+    {
+     "at": "00:02",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "00:12",
+     "failed": false,
+     "min": 1.5,
+     "open": false
+    },
+    {
+     "at": "00:24",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "00:34",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "00:44",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "00:55",
+     "failed": false,
+     "min": 0.1,
+     "open": false
+    },
+    {
+     "at": "01:05",
+     "failed": false,
+     "min": 0.0,
+     "open": false
+    },
+    {
+     "at": "01:07",
+     "failed": false,
+     "min": 0.8,
+     "open": false
+    },
+    {
+     "at": "01:18",
+     "failed": false,
+     "min": 0.0,
+     "open": false
     }
    ],
    "incidentMin": 0,
    "solo": [],
    "perLanding": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
     null,
     null,
     null,
@@ -10013,7 +8601,7 @@
    }
   ],
   "falseReady": {
-   "day": "2026-12-24",
+   "day": "2026-12-25",
    "rows": []
   },
   "readinessTarget": 5
@@ -10052,8 +8640,8 @@
     "2026-12-13": 2
    },
    "note": "1 at 17:02 when the planned check's late pass moved the last passing commit backwards and the next landing's skip was refused, and 1 at 20:41 when a landing's skip was refused because the commit before it was not the last one recorded as passing. Not counted here: 4 more of today's 13 that followed overnight reruns or unknown retry history",
-   "value": 14,
-   "detail": "14 main checks started today, 465.2 min finished: 12 on a landing or release the line would not credit, 0 on a commit that had already passed a main check, 2 to confirm a failed check.",
+   "value": 1,
+   "detail": "1 nobody planned: 1 by the two-hour timer, 0 by an audits change.",
    "alarm": true
   },
   {
@@ -10072,14 +8660,14 @@
    "unit": "",
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
-   "value": 3,
-   "alarm": true
+   "value": 0,
+   "alarm": false
   },
   {
    "id": "A6",
    "loss": "Fixes the checker made to the last review",
-   "value": 10,
-   "asOf": "review 177 (1 larger, 9 smaller)",
+   "value": 15,
+   "asOf": "review 178 (1 larger, 14 smaller)",
    "unit": "",
    "alarmText": "alarm above 2",
    "alarmAbove": 2,
@@ -10122,8 +8710,8 @@
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "note": "Not every refusal costs a main check: the main-check count is the row above",
-   "value": 162,
-   "detail": "67 because release parent not eligible; 37 because independent baseline missing; 14 because equal tree credit cap reached; 11 because the commit before it was not the last one recorded as passing; 6 because record short run; 5 because main not healthy; 4 because repeat retry; 4 because signed import proof missing; 3 because parent run not started on observed head; 3 because parent repeat retry; 3 because record verifier mismatch; 2 because the check of the version before it had not passed; 2 because parent credit generation mismatch; 1 because commit info unavailable. These lines belong to 151 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
+   "value": 16,
+   "detail": "9 because release parent not eligible; 6 because equal tree credit cap reached; 1 because the commit before it was not the last one recorded as passing. These lines belong to 15 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
    "alarm": true
   },
   {
@@ -10144,28 +8732,28 @@
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "value": 0,
-   "detail": "none today; in the last run that finished (13:32) the longest of the side-by-side parts took 26.2 of the 45 minutes allowed",
+   "detail": "none today",
    "alarm": false
   }
  ],
  "runLen": {
-  "runs": 92,
-  "median": 10.2,
-  "p90": 11.1,
-  "longest": 20.3,
+  "runs": 8,
+  "median": 9.8,
+  "p90": 9.9,
+  "longest": 9.9,
   "goal": 10,
   "ceiling": null,
   "byMachine": [
    {
     "machine": "M5",
-    "runs": 92,
-    "median": 10.2,
-    "longest": 20.3
+    "runs": 8,
+    "median": 9.8,
+    "longest": 9.9
    }
   ]
  },
  "refused": {
-  "from": "2026-12-18",
+  "from": "2026-12-19",
   "days": [
    {
     "day": "2026-12-19",
@@ -10212,20 +8800,11 @@
      "stack-protection": 1,
      "stacked-base-unreadable": 1
     },
-    "complete": false
+    "complete": true
    }
   ]
  },
  "repeated": [
-  {
-   "day": "2026-12-21",
-   "passes": 50,
-   "repeated": 1,
-   "moved": 1,
-   "held": 0,
-   "other": 0,
-   "complete": true
-  },
   {
    "day": "2026-12-22",
    "passes": 44,
@@ -10246,46 +8825,36 @@
   },
   {
    "day": "2026-12-24",
-   "passes": 105,
+   "passes": 108,
    "repeated": 3,
    "moved": 3,
+   "held": 0,
+   "other": 0,
+   "complete": true
+  },
+  {
+   "day": "2026-12-25",
+   "passes": 9,
+   "repeated": 0,
+   "moved": 0,
    "held": 0,
    "other": 0,
    "complete": false
   }
  ],
  "passMerge": {
-  "merged": 93,
-  "atOnce": 90,
-  "waited": 3,
-  "longest": 30,
-  "waits": [
-   11,
-   13,
-   30
-  ],
+  "merged": 9,
+  "atOnce": 9,
+  "waited": 0,
+  "longest": 0,
+  "waits": [],
   "byHand": {
-   "n": 9,
-   "known": 9,
-   "atOnce": 5,
-   "waits": [
-    6,
-    9,
-    10,
-    28
-   ],
-   "longest": 28,
-   "fromLast": [
-    0,
-    0,
-    2,
-    3,
-    4,
-    6,
-    9,
-    10,
-    28
-   ]
+   "n": 0,
+   "known": 0,
+   "atOnce": 0,
+   "waits": [],
+   "longest": 0,
+   "fromLast": []
   }
  },
  "preQueue": [
@@ -10595,10 +9164,20 @@
   },
   {
    "day": "2026-12-24",
-   "merged": 102,
-   "runs": 109,
+   "merged": 105,
+   "runs": 112,
    "perRun": 0.9,
-   "changes": 178,
+   "changes": 181,
+   "delivered": null,
+   "groups": 0,
+   "complete": true
+  },
+  {
+   "day": "2026-12-25",
+   "merged": 9,
+   "runs": 9,
+   "perRun": 1.0,
+   "changes": 9,
    "delivered": null,
    "groups": 0,
    "complete": false
@@ -10614,12 +9193,6 @@
   ]
  },
  "m5Drift": [
-  {
-   "day": "2026-12-18",
-   "runs": 22,
-   "middle": 18.6,
-   "fastest": 17.6
-  },
   {
    "day": "2026-12-19",
    "runs": 68,
@@ -10652,66 +9225,77 @@
   },
   {
    "day": "2026-12-24",
-   "runs": 105,
-   "middle": 10.1,
+   "runs": 108,
+   "middle": 10.0,
    "fastest": 1.6
+  },
+  {
+   "day": "2026-12-25",
+   "runs": 9,
+   "middle": 9.8,
+   "fastest": 2.0
   }
  ],
  "accounts": [
   {
    "label": "Claude 8",
    "kind": "Claude",
-   "used": 0,
-   "unused": 100,
-   "fableUsed": 0,
-   "hours": 11.5,
-   "setBacks": null,
-   "weekGonePct": 93,
-   "projectedUsed": 0,
+   "used": 6,
+   "unused": 94,
+   "fableUsed": 3,
+   "hours": 9.6,
+   "setBacks": [
+    {
+     "day": "Thu 24 Dec",
+     "before": 84
+    }
+   ],
+   "weekGonePct": 94,
+   "projectedUsed": 6,
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Claude 5",
    "kind": "Claude",
-   "used": 0,
-   "unused": 100,
+   "used": 1,
+   "unused": 99,
    "fableUsed": 0,
-   "hours": 32.5,
+   "hours": 30.6,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 65
     }
    ],
-   "weekGonePct": 81,
-   "projectedUsed": 0,
+   "weekGonePct": 82,
+   "projectedUsed": 1,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Claude 6",
    "kind": "Claude",
-   "used": 0,
-   "unused": 100,
+   "used": 1,
+   "unused": 99,
    "fableUsed": 0,
-   "hours": 37.5,
+   "hours": 35.6,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 62
     }
    ],
-   "weekGonePct": 78,
-   "projectedUsed": 0,
+   "weekGonePct": 79,
+   "projectedUsed": 1,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Codex 1",
@@ -10719,14 +9303,14 @@
    "used": 74,
    "unused": 26,
    "fableUsed": null,
-   "hours": 38.5,
+   "hours": 36.6,
    "setBacks": null,
-   "weekGonePct": 77,
-   "projectedUsed": 96,
+   "weekGonePct": 78,
+   "projectedUsed": 95,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:00",
-   "readAgoMin": 2
+   "readAgoMin": 14
   },
   {
    "label": "Codex 2",
@@ -10734,14 +9318,14 @@
    "used": 100,
    "unused": 0,
    "fableUsed": null,
-   "hours": 38.5,
+   "hours": 36.6,
    "setBacks": null,
-   "weekGonePct": 77,
+   "weekGonePct": 78,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:00",
-   "readAgoMin": 2
+   "readAgoMin": 14
   },
   {
    "label": "Codex 3",
@@ -10749,79 +9333,79 @@
    "used": 97,
    "unused": 3,
    "fableUsed": null,
-   "hours": 38.5,
+   "hours": 36.6,
    "setBacks": null,
-   "weekGonePct": 77,
+   "weekGonePct": 78,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:59",
-   "readAgoMin": 2
+   "readAgoMin": 14
   },
   {
    "label": "Codex 5",
    "kind": "Codex",
-   "used": 74,
-   "unused": 26,
+   "used": 75,
+   "unused": 25,
    "fableUsed": null,
-   "hours": 38.5,
+   "hours": 36.6,
    "setBacks": null,
-   "weekGonePct": 77,
+   "weekGonePct": 78,
    "projectedUsed": 96,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:58",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Codex 6",
    "kind": "Codex",
-   "used": 64,
-   "unused": 36,
+   "used": 65,
+   "unused": 35,
    "fableUsed": null,
-   "hours": 38.5,
+   "hours": 36.6,
    "setBacks": null,
-   "weekGonePct": 77,
+   "weekGonePct": 78,
    "projectedUsed": 83,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:58",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Codex 4",
    "kind": "Codex",
-   "used": 72,
-   "unused": 28,
+   "used": 73,
+   "unused": 27,
    "fableUsed": null,
-   "hours": 41.5,
+   "hours": 39.5,
    "setBacks": null,
-   "weekGonePct": 75,
-   "projectedUsed": 96,
+   "weekGonePct": 76,
+   "projectedUsed": 95,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 16:54",
-   "readAgoMin": 2
+   "readAgoMin": 13
   },
   {
    "label": "Claude 1",
    "kind": "Claude",
-   "used": 2,
-   "unused": 98,
+   "used": 3,
+   "unused": 97,
    "fableUsed": 0,
-   "hours": 51.5,
+   "hours": 49.6,
    "setBacks": [
     {
      "day": "Thu 24 Dec",
      "before": 53
     }
    ],
-   "weekGonePct": 69,
-   "projectedUsed": 3,
+   "weekGonePct": 70,
+   "projectedUsed": 4,
    "atRisk": true,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 2
+   "readAgoMin": 14
   },
   {
    "label": "Claude 10",
@@ -10829,14 +9413,14 @@
    "used": 1,
    "unused": 99,
    "fableUsed": null,
-   "hours": 87.0,
+   "hours": 84.7,
    "setBacks": null,
-   "weekGonePct": 48,
+   "weekGonePct": 50,
    "projectedUsed": 2,
    "atRisk": true,
    "fableFull": false,
-   "resets": "Mon 14:27",
-   "readAgoMin": 1
+   "resets": "Mon 14:07",
+   "readAgoMin": 17
   },
   {
    "label": "Claude 3",
@@ -10844,14 +9428,14 @@
    "used": 37,
    "unused": 63,
    "fableUsed": 16,
-   "hours": 114.5,
+   "hours": 112.6,
    "setBacks": null,
-   "weekGonePct": 32,
+   "weekGonePct": 33,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 2
+   "readAgoMin": 13
   },
   {
    "label": "Claude 2",
@@ -10859,14 +9443,14 @@
    "used": 10,
    "unused": 90,
    "fableUsed": 0,
-   "hours": 126.5,
+   "hours": 124.6,
    "setBacks": null,
-   "weekGonePct": 25,
-   "projectedUsed": 41,
+   "weekGonePct": 26,
+   "projectedUsed": 39,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 06:00",
-   "readAgoMin": 2
+   "readAgoMin": 14
   },
   {
    "label": "Claude 9",
@@ -10874,14 +9458,14 @@
    "used": 0,
    "unused": 100,
    "fableUsed": 0,
-   "hours": 136.5,
+   "hours": 134.6,
    "setBacks": null,
-   "weekGonePct": 19,
+   "weekGonePct": 20,
    "projectedUsed": 0,
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Claude 7",
@@ -10889,14 +9473,14 @@
    "used": 2,
    "unused": 98,
    "fableUsed": 0,
-   "hours": 152.5,
+   "hours": 150.6,
    "setBacks": null,
-   "weekGonePct": 9,
-   "projectedUsed": 22,
+   "weekGonePct": 10,
+   "projectedUsed": 19,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 1
+   "readAgoMin": 13
   },
   {
    "label": "Claude 4",
@@ -10904,14 +9488,14 @@
    "used": 1,
    "unused": 99,
    "fableUsed": 0,
-   "hours": 157.5,
+   "hours": 155.6,
    "setBacks": null,
-   "weekGonePct": 6,
-   "projectedUsed": 16,
+   "weekGonePct": 7,
+   "projectedUsed": 14,
    "atRisk": false,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 2
+   "readAgoMin": 13
   }
  ],
  "accountsExpired": [
@@ -11066,7 +9650,7 @@
      "expired": 13,
      "extra": 0,
      "known": 4,
-     "resets": 5,
+     "resets": 6,
      "late": 0
     },
     "worst": {
@@ -11105,7 +9689,7 @@
      "expired": 0,
      "extra": 0,
      "known": 0,
-     "resets": 0,
+     "resets": 13,
      "late": 0
     },
     "worst": {
@@ -11140,7 +9724,7 @@
    "expiredSoFar": 34,
    "resetsSoFar": 8,
    "knownSoFar": 8,
-   "projected": 100,
+   "projected": 94,
    "called": 1,
    "tooEarly": 0,
    "extraSoFar": 102,
@@ -11166,7 +9750,7 @@
   "machinesRead": 2,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "23:27"
+  "at": "01:24"
  },
  "holds": [
   {
@@ -11176,59 +9760,31 @@
    ],
    "since": "2026-12-14",
    "auto": true,
-   "detail": "The M5 has not passed a full test run for 245.5 hours (last pass 14 Dec 17:56). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
+   "detail": "The M5 has not passed a full test run for 247.5 hours (last pass 14 Dec 17:56). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
    "releases": "The M5 passes a full run"
-  },
-  {
-   "short": "Studio: no pass since 20:37",
-   "rungs": [
-    5
-   ],
-   "since": "2026-12-24",
-   "auto": true,
-   "detail": "The Studio has not passed a full test run for 2.8 hours (last pass 24 Dec 20:37). This can mean that runs failed or that none was started; the busy and free minutes below show which. Read from the test run journal at each rebuild.",
-   "releases": "The Studio passes a full run"
   }
  ],
  "holdsChecked": "11 Dec, 15:14",
  "mainLine": {
-  "lastChecked": "24 Dec 20:37",
+  "lastChecked": "25 Dec 00:39",
   "lastOutcome": "passed",
-  "lastGreen": "24 Dec 20:37",
-  "hoursSinceGreen": 2.8
+  "lastGreen": "25 Dec 00:39",
+  "hoursSinceGreen": 0.8
  },
- "credits": {
-  "since": "05:50",
-  "firstMerge": "05:46",
-  "merges": 83,
-  "skipped": 12,
-  "notSkipped": 71,
-  "fullChecks": 14,
-  "periodic": {
-   "today": 2,
-   "last": "20:07"
-  }
- },
+ "credits": null,
  "memory": {
-  "count": 1,
-  "minutes": 1,
+  "count": 0,
+  "minutes": 0,
   "openMinutes": null,
   "openSince": null,
-  "openDay": null,
   "machine": "A test machine",
   "others": [],
-  "blocking": false,
-  "secondSplit": {
-   "pauses": 1,
-   "minutes": 1,
-   "duringRun": 1,
-   "free": 0
-  }
+  "blocking": false
  },
  "reruns": {
-  "passed": 102,
-  "twice": 3,
-  "extraRuns": 3
+  "passed": 9,
+  "twice": 0,
+  "extraRuns": 0
  },
  "helpers": {
   "unknown": true,
@@ -11340,60 +9896,6 @@
   ]
  },
  "landed": [
-  {
-   "iso": "2026-12-20",
-   "day": "20 Dec",
-   "partial": false,
-   "minutes": 2224,
-   "pct": 36,
-   "parts": [
-    {
-     "k": "landed",
-     "pct": 36,
-     "minutes": 790
-    },
-    {
-     "k": "main",
-     "pct": 7,
-     "minutes": 154
-    },
-    {
-     "k": "recheck",
-     "pct": 30,
-     "minutes": 675
-    },
-    {
-     "k": "moved",
-     "pct": 1,
-     "minutes": 23
-    },
-    {
-     "k": "again",
-     "pct": 0,
-     "minutes": 0
-    },
-    {
-     "k": "stranded",
-     "pct": 0,
-     "minutes": 0
-    },
-    {
-     "k": "cut",
-     "pct": 1,
-     "minutes": 19
-    },
-    {
-     "k": "errored",
-     "pct": 9,
-     "minutes": 196
-    },
-    {
-     "k": "failed",
-     "pct": 17,
-     "minutes": 368
-    }
-   ]
-  },
   {
    "iso": "2026-12-21",
    "day": "21 Dec",
@@ -11559,18 +10061,18 @@
   {
    "iso": "2026-12-24",
    "day": "24 Dec",
-   "partial": true,
-   "minutes": 1526,
-   "pct": 61,
+   "partial": false,
+   "minutes": 1564,
+   "pct": 62,
    "parts": [
     {
      "k": "landed",
-     "pct": 61,
-     "minutes": 937
+     "pct": 62,
+     "minutes": 975
     },
     {
      "k": "main",
-     "pct": 3,
+     "pct": 2,
      "minutes": 38
     },
     {
@@ -11609,75 +10111,63 @@
      "minutes": 142
     }
    ]
+  },
+  {
+   "iso": "2026-12-25",
+   "day": "25 Dec",
+   "partial": true,
+   "minutes": 102,
+   "pct": 71,
+   "parts": [
+    {
+     "k": "landed",
+     "pct": 71,
+     "minutes": 72
+    },
+    {
+     "k": "main",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "recheck",
+     "pct": 29,
+     "minutes": 30
+    },
+    {
+     "k": "moved",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "again",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "stranded",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "cut",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "errored",
+     "pct": 0,
+     "minutes": 0
+    },
+    {
+     "k": "failed",
+     "pct": 0,
+     "minutes": 0
+    }
+   ]
   }
  ],
  "mainCost": [
-  {
-   "iso": "2026-12-18",
-   "day": "18 Dec",
-   "partial": false,
-   "runs": 8,
-   "minutes": 362,
-   "cut": 1,
-   "cutMinutes": 25,
-   "merges": 19,
-   "perMerge": 19.0,
-   "granted": 3,
-   "declined": 24,
-   "baselineDeclined": 2,
-   "passedRuns": 8,
-   "erroredRuns": 0,
-   "erroredMinutes": 0,
-   "releaseRuns": 1,
-   "releaseMinutes": 43.5,
-   "reversed": 0,
-   "refusedMerges": 20,
-   "reasons": [
-    {
-     "why": "the version the change landed on was not the last one a full check had passed",
-     "n": 10
-    },
-    {
-     "why": "a reason this page does not yet read",
-     "n": 6
-    },
-    {
-     "why": "its test run was signed by a different version of the test tool than the one this machine now expects (the machines were being updated)",
-     "n": 2
-    },
-    {
-     "why": "the check of the version before it needed one test run again, and the test line did not know its earlier retries",
-     "n": 2
-    },
-    {
-     "why": "the test line could not match the landing to the test record of the change at that moment",
-     "n": 2
-    },
-    {
-     "why": "no recent full check of the main line was on record to compare against",
-     "n": 2
-    }
-   ],
-   "idle": {
-    "hours": 24.0,
-    "studio": {
-     "idle": 528,
-     "out": 2,
-     "waiting": 33,
-     "empty": 494
-    },
-    "second": {
-     "idle": 838,
-     "out": 736,
-     "waiting": 39,
-     "empty": 63
-    }
-   },
-   "lost": {
-    "runs": 14,
-    "changes": 12
-   }
-  },
   {
    "iso": "2026-12-19",
    "day": "19 Dec",
@@ -12070,15 +10560,15 @@
   {
    "iso": "2026-12-24",
    "day": "24 Dec",
-   "partial": true,
+   "partial": false,
    "runs": 14,
    "minutes": 498,
    "cut": 1,
    "cutMinutes": 11,
-   "merges": 102,
-   "perMerge": 4.9,
+   "merges": 105,
+   "perMerge": 4.7,
    "granted": 12,
-   "declined": 162,
+   "declined": 168,
    "baselineDeclined": 0,
    "passedRuns": 12,
    "erroredRuns": 0,
@@ -12086,11 +10576,11 @@
    "releaseRuns": 0,
    "releaseMinutes": 0.0,
    "reversed": 2,
-   "refusedMerges": 153,
+   "refusedMerges": 159,
    "reasons": [
     {
      "why": "a reason this page does not yet read",
-     "n": 104
+     "n": 110
     },
     {
      "why": "no recent full check of the main line was on record to compare against",
@@ -12114,17 +10604,17 @@
     }
    ],
    "idle": {
-    "hours": 23.5,
+    "hours": 24.0,
     "studio": {
-     "idle": 904,
+     "idle": 937,
      "out": 2,
-     "waiting": 179,
-     "empty": 723
+     "waiting": 195,
+     "empty": 740
     },
     "second": {
-     "idle": 382,
+     "idle": 383,
      "out": 19,
-     "waiting": 27,
+     "waiting": 28,
      "empty": 336
     }
    },
@@ -12137,7 +10627,64 @@
     "episodes": 2,
     "failed": 2,
     "open": false,
-    "dayMinutes": 1407
+    "dayMinutes": 1440
+   }
+  },
+  {
+   "iso": "2026-12-25",
+   "day": "25 Dec",
+   "partial": true,
+   "runs": 1,
+   "minutes": 30,
+   "cut": 0,
+   "cutMinutes": 0,
+   "merges": 9,
+   "perMerge": 3.3,
+   "granted": 0,
+   "declined": 16,
+   "baselineDeclined": 0,
+   "passedRuns": 1,
+   "erroredRuns": 0,
+   "erroredMinutes": 0,
+   "releaseRuns": 0,
+   "releaseMinutes": 0.0,
+   "reversed": 0,
+   "refusedMerges": 15,
+   "reasons": [
+    {
+     "why": "a reason this page does not yet read",
+     "n": 15
+    },
+    {
+     "why": "the version the change landed on was not the last one a full check had passed",
+     "n": 1
+    }
+   ],
+   "idle": {
+    "hours": 1.4,
+    "studio": {
+     "idle": 55,
+     "out": 0,
+     "waiting": 25,
+     "empty": 30
+    },
+    "second": {
+     "idle": 6,
+     "out": 0,
+     "waiting": 5,
+     "empty": 1
+    }
+   },
+   "lost": {
+    "runs": 0,
+    "changes": 0
+   },
+   "held": {
+    "minutes": 0,
+    "episodes": 0,
+    "failed": 0,
+    "open": false,
+    "dayMinutes": 84
    }
   }
  ],
@@ -12277,7 +10824,7 @@
   ]
  },
  "quota": {
-  "at": "23:27",
+  "at": "01:24",
   "accounts": 16,
   "under25": 9,
   "over80": 2
@@ -12286,49 +10833,49 @@
  "gaps": {
   "rows": [
    {
-    "at": "22:08",
+    "at": "00:12",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "22:19",
+    "at": "00:24",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "22:29",
+    "at": "00:34",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "22:40",
+    "at": "00:44",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "22:50",
+    "at": "00:55",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "23:00",
+    "at": "01:05",
     "minutes": 0,
     "over": false,
     "open": false
    },
    {
-    "at": "23:10",
-    "minutes": 0,
+    "at": "01:07",
+    "minutes": 1,
     "over": false,
     "open": false
    },
    {
-    "at": "23:21",
+    "at": "01:18",
     "minutes": 0,
     "over": false,
     "open": false
@@ -12337,19 +10884,19 @@
   "target": 3
  },
  "retried": {
-  "today": 102,
-  "todayRetried": 6,
-  "all": 467,
+  "today": 9,
+  "todayRetried": 0,
+  "all": 479,
   "allRetried": 27,
   "since": "9 Dec",
   "main": {
-   "today": 12,
-   "todayRetried": 7,
-   "all": 208,
+   "today": 1,
+   "todayRetried": 0,
+   "all": 209,
    "allRetried": 110,
    "files": 115,
    "todayDeclined": 0,
-   "todayGrants": 12
+   "todayGrants": 0
   }
  },
  "updateNow": null,
@@ -12485,7 +11032,7 @@
   }
  ],
  "disk": {
-  "studioGib": 115.0,
+  "studioGib": 108.7,
   "refuseGib": 20.0,
   "startGib": 28.0,
   "alarmGib": 32.0,
@@ -12495,228 +11042,52 @@
   "rows": [
    {
     "at": "00:00",
-    "pct": 13
+    "pct": 4
    },
    {
     "at": "00:30",
-    "pct": 20
-   },
-   {
-    "at": "01:00",
-    "pct": 17
-   },
-   {
-    "at": "01:30",
-    "pct": 14
-   },
-   {
-    "at": "02:00",
-    "pct": 16
-   },
-   {
-    "at": "02:30",
-    "pct": 11
-   },
-   {
-    "at": "03:00",
-    "pct": 5
-   },
-   {
-    "at": "03:30",
-    "pct": 6
-   },
-   {
-    "at": "04:00",
-    "pct": 8
-   },
-   {
-    "at": "04:30",
-    "pct": 6
-   },
-   {
-    "at": "05:00",
-    "pct": 4
-   },
-   {
-    "at": "05:30",
-    "pct": 1
-   },
-   {
-    "at": "06:00",
     "pct": 2
-   },
-   {
-    "at": "06:30",
-    "pct": 3
-   },
-   {
-    "at": "07:00",
-    "pct": 3
-   },
-   {
-    "at": "07:30",
-    "pct": 3
-   },
-   {
-    "at": "08:00",
-    "pct": 1
-   },
-   {
-    "at": "08:30",
-    "pct": 2
-   },
-   {
-    "at": "09:00",
-    "pct": 5
-   },
-   {
-    "at": "09:30",
-    "pct": 3
-   },
-   {
-    "at": "10:00",
-    "pct": 4
-   },
-   {
-    "at": "10:30",
-    "pct": 14
-   },
-   {
-    "at": "11:00",
-    "pct": 7
-   },
-   {
-    "at": "11:30",
-    "pct": 2
-   },
-   {
-    "at": "12:00",
-    "pct": 9
-   },
-   {
-    "at": "12:30",
-    "pct": 11
-   },
-   {
-    "at": "13:00",
-    "pct": 7
-   },
-   {
-    "at": "13:30",
-    "pct": 3
-   },
-   {
-    "at": "14:00",
-    "pct": 6
-   },
-   {
-    "at": "14:30",
-    "pct": 5
-   },
-   {
-    "at": "15:00",
-    "pct": 3
-   },
-   {
-    "at": "15:30",
-    "pct": 1
-   },
-   {
-    "at": "16:00",
-    "pct": 12
-   },
-   {
-    "at": "16:30",
-    "pct": 12
-   },
-   {
-    "at": "17:00",
-    "pct": 9
-   },
-   {
-    "at": "17:30",
-    "pct": 8
-   },
-   {
-    "at": "18:00",
-    "pct": 7
-   },
-   {
-    "at": "18:30",
-    "pct": 5
-   },
-   {
-    "at": "19:00",
-    "pct": 5
-   },
-   {
-    "at": "19:30",
-    "pct": 6
-   },
-   {
-    "at": "20:00",
-    "pct": 7
-   },
-   {
-    "at": "20:30",
-    "pct": 2
-   },
-   {
-    "at": "21:00",
-    "pct": 4
-   },
-   {
-    "at": "21:30",
-    "pct": 5
-   },
-   {
-    "at": "22:00",
-    "pct": 1
-   },
-   {
-    "at": "22:30",
-    "pct": 0
    }
   ]
  },
  "waitParts": null,
  "mergeWin": {
-  "asOf": "23:27 Thu 24 Dec",
+  "asOf": "01:24 Fri 25 Dec",
   "rows": [
    {
     "k": "last 1 h",
     "now": 6,
-    "before": 5,
+    "before": 6,
     "b": "the period before"
    },
    {
     "k": "last 2 h",
-    "now": 11,
+    "now": 12,
     "before": 11,
     "b": "the period before"
    },
    {
     "k": "last 6 h",
-    "now": 33,
-    "before": 26,
+    "now": 35,
+    "before": 30,
     "b": "the period before"
    },
    {
     "k": "last 12 h",
-    "now": 59,
-    "before": 45,
+    "now": 65,
+    "before": 43,
     "b": "the period before"
    },
    {
     "k": "last 24 h",
-    "now": 104,
-    "before": 52,
+    "now": 108,
+    "before": 56,
     "b": "the period before"
    },
    {
-    "k": "today to 23:27",
-    "now": 102,
-    "before": 50,
+    "k": "today to 01:24",
+    "now": 9,
+    "before": 6,
     "b": "yesterday, same time"
    }
   ],
@@ -12730,12 +11101,12 @@
  },
  "diskParts": null,
  "sinceMerge": {
-  "at": "Thu 23:21",
-  "min": 7,
+  "at": "Fri 01:18",
+  "min": 6,
   "rows": [
    {
-    "at": "23:21",
-    "min": 7,
+    "at": "01:18",
+    "min": 6,
     "k": "No run",
     "c": "free"
    }
@@ -12743,11 +11114,6 @@
   "cut": false
  },
  "lastTen": [
-  {
-   "at": "Thu 03:23",
-   "k": "main line",
-   "r": "clean"
-  },
   {
    "at": "Thu 03:53",
    "k": "main line",
@@ -12792,47 +11158,52 @@
    "at": "Thu 20:37",
    "k": "main line",
    "r": "clean"
+  },
+  {
+   "at": "Fri 00:39",
+   "k": "main line",
+   "r": "clean"
   }
  ],
  "declines": {
-  "merges": 102,
-  "declined": 162,
-  "afterMerge": 88,
-  "other": 4,
-  "repeats": 70,
-  "noBaseline": 14,
-  "laterSkipped": 2,
+  "merges": 9,
+  "declined": 15,
+  "afterMerge": 8,
+  "other": 0,
+  "repeats": 7,
+  "noBaseline": 0,
+  "laterSkipped": 0,
   "rows": [
    {
-    "at": "22:46",
+    "at": "00:39",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "22:53",
+    "at": "00:40",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "22:56",
+    "at": "00:47",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "23:02",
+    "at": "00:50",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "23:13",
+    "at": "00:58",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "23:17",
+    "at": "01:01",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "23:23",
+    "at": "01:11",
     "why": "a reason this page does not yet read"
    },
    {
-    "at": "23:27",
+    "at": "01:20",
     "why": "a reason this page does not yet read"
    }
   ]
@@ -12851,13 +11222,6 @@
  },
  "overlap": {
   "rows": [
-   {
-    "day": "20 Dec",
-    "merges": 41,
-    "overlapped": 0,
-    "today": false,
-    "ruled": true
-   },
    {
     "day": "21 Dec",
     "merges": 43,
@@ -12881,8 +11245,15 @@
    },
    {
     "day": "24 Dec",
-    "merges": 93,
+    "merges": 96,
     "overlapped": 1,
+    "today": false,
+    "ruled": true
+   },
+   {
+    "day": "25 Dec",
+    "merges": 9,
+    "overlapped": 0,
     "today": true,
     "ruled": true
    }
@@ -12891,54 +11262,8 @@
   "goal": 106
  },
  "sendbacks": {
-  "today": 9,
-  "rows": [
-   {
-    "at": "00:24",
-    "kind": "service",
-    "extraMin": 11
-   },
-   {
-    "at": "02:09",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "02:10",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "02:10",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "02:10",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "02:10",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "03:01",
-    "kind": "service",
-    "extraMin": 30
-   },
-   {
-    "at": "04:28",
-    "kind": "service",
-    "extraMin": null
-   },
-   {
-    "at": "08:29",
-    "kind": "service",
-    "extraMin": 13
-   }
-  ],
+  "today": 0,
+  "rows": [],
   "ever": 96
  },
  "m5delays": {
@@ -12949,18 +11274,13 @@
   "open": null
  },
  "runSplit": {
-  "day": "24 Dec",
-  "runs": 109,
-  "failed": 4,
+  "day": "25 Dec",
+  "runs": 9,
+  "failed": 0,
   "errored": 0,
-  "stopped": 1
+  "stopped": 0
  },
  "pace": [
-  {
-   "label": "00",
-   "merges": 7,
-   "partial": false
-  },
   {
    "label": "02",
    "merges": 5,
@@ -13013,6 +11333,11 @@
   },
   {
    "label": "22",
+   "merges": 12,
+   "partial": false
+  },
+  {
+   "label": "00",
    "merges": 9,
    "partial": true
   }
@@ -13021,491 +11346,91 @@
   {
    "machine": "Studio",
    "change": 0,
-   "main": 0,
-   "free": 120,
+   "main": 30,
+   "free": 90,
    "gaps": {
-    "n": 14,
+    "n": 1,
     "target": 3,
-    "over": 5,
-    "median": 0.1,
-    "longest": 218,
-    "total": 730,
+    "over": 1,
+    "median": 212.2,
+    "longest": 212,
+    "total": 212,
     "change": {
      "n": 0,
      "over": 0
     },
     "install": {
-     "n": 4,
-     "total": 583
+     "n": 0,
+     "total": 0
     },
     "list": [],
     "over5": 0,
     "over10": 0,
-    "openMin": 170
+    "openMin": 45
    }
   },
   {
    "machine": "M5",
-   "change": 115,
+   "change": 112,
    "main": 0,
-   "free": 5,
+   "free": 8,
    "gaps": {
-    "n": 109,
+    "n": 9,
     "target": 3,
-    "over": 31,
-    "median": 0.7,
-    "longest": 40,
-    "total": 383,
+    "over": 0,
+    "median": 0.5,
+    "longest": 2,
+    "total": 6,
     "change": {
-     "n": 109,
-     "over": 31,
-     "median": 0.7,
-     "longest": 40
+     "n": 9,
+     "over": 0,
+     "median": 0.5,
+     "longest": 2
     },
     "install": {
-     "n": 4,
-     "total": 25
+     "n": 0,
+     "total": 0
     },
     "list": [
      {
-      "at": "00:09",
-      "min": 0.1
+      "at": "00:02",
+      "min": 0.5
      },
      {
-      "at": "00:11",
-      "min": 0.9
+      "at": "00:14",
+      "min": 2.0
      },
      {
       "at": "00:24",
-      "min": 0.1
-     },
-     {
-      "at": "00:51",
-      "min": 16.3
-     },
-     {
-      "at": "01:09",
-      "min": 6.5
-     },
-     {
-      "at": "01:20",
-      "min": 0.4
-     },
-     {
-      "at": "01:35",
-      "min": 12.7
-     },
-     {
-      "at": "01:57",
-      "min": 11.6
-     },
-     {
-      "at": "02:39",
-      "min": 40.0
-     },
-     {
-      "at": "02:50",
-      "min": 0.4
-     },
-     {
-      "at": "03:01",
-      "min": 0.1
-     },
-     {
-      "at": "03:12",
-      "min": 0.1
-     },
-     {
-      "at": "03:19",
-      "min": 0.9
-     },
-     {
-      "at": "03:32",
-      "min": 0.3
-     },
-     {
-      "at": "03:50",
-      "min": 6.6
-     },
-     {
-      "at": "04:01",
-      "min": 0.4
-     },
-     {
-      "at": "04:14",
-      "min": 10.6
-     },
-     {
-      "at": "04:37",
-      "min": 13.3
-     },
-     {
-      "at": "04:48",
-      "min": 0.3
-     },
-     {
-      "at": "05:02",
-      "min": 1.7
-     },
-     {
-      "at": "05:14",
-      "min": 0.6
-     },
-     {
-      "at": "05:25",
-      "min": 9.1
-     },
-     {
-      "at": "05:35",
-      "min": 0.3
-     },
-     {
-      "at": "05:47",
       "min": 0.5
      },
      {
-      "at": "06:08",
-      "min": 10.7
+      "at": "00:34",
+      "min": 0.6
      },
      {
-      "at": "06:19",
+      "at": "00:44",
+      "min": 0.5
+     },
+     {
+      "at": "00:55",
+      "min": 0.4
+     },
+     {
+      "at": "01:05",
+      "min": 0.4
+     },
+     {
+      "at": "01:08",
       "min": 1.0
      },
      {
-      "at": "06:28",
-      "min": 6.6
-     },
-     {
-      "at": "06:39",
-      "min": 1.0
-     },
-     {
-      "at": "06:50",
-      "min": 8.5
-     },
-     {
-      "at": "07:07",
-      "min": 15.6
-     },
-     {
-      "at": "07:21",
-      "min": 11.6
-     },
-     {
-      "at": "07:32",
-      "min": 1.6
-     },
-     {
-      "at": "07:43",
-      "min": 0.5
-     },
-     {
-      "at": "07:55",
-      "min": 1.0
-     },
-     {
-      "at": "08:07",
-      "min": 1.4
-     },
-     {
-      "at": "08:18",
-      "min": 0.7
-     },
-     {
-      "at": "08:30",
-      "min": 1.1
-     },
-     {
-      "at": "08:42",
-      "min": 0.6
-     },
-     {
-      "at": "08:54",
-      "min": 1.1
-     },
-     {
-      "at": "09:10",
-      "min": 4.7
-     },
-     {
-      "at": "09:24",
-      "min": 3.6
-     },
-     {
-      "at": "09:38",
-      "min": 3.8
-     },
-     {
-      "at": "10:00",
-      "min": 11.5
-     },
-     {
-      "at": "10:11",
-      "min": 0.8
-     },
-     {
-      "at": "10:21",
-      "min": 7.9
-     },
-     {
-      "at": "10:38",
-      "min": 6.8
-     },
-     {
-      "at": "10:50",
-      "min": 1.9
-     },
-     {
-      "at": "11:13",
-      "min": 12.6
-     },
-     {
-      "at": "11:34",
-      "min": 18.6
-     },
-     {
-      "at": "12:01",
-      "min": 17.2
-     },
-     {
-      "at": "12:11",
-      "min": 0.8
-     },
-     {
-      "at": "12:26",
-      "min": 12.9
-     },
-     {
-      "at": "12:41",
-      "min": 4.5
-     },
-     {
-      "at": "13:04",
-      "min": 13.7
-     },
-     {
-      "at": "13:15",
-      "min": 0.7
-     },
-     {
-      "at": "13:26",
-      "min": 0.8
-     },
-     {
-      "at": "13:44",
-      "min": 7.4
-     },
-     {
-      "at": "13:56",
-      "min": 1.3
-     },
-     {
-      "at": "14:15",
-      "min": 9.2
-     },
-     {
-      "at": "14:37",
-      "min": 12.0
-     },
-     {
-      "at": "14:49",
-      "min": 1.7
-     },
-     {
-      "at": "15:01",
-      "min": 0.8
-     },
-     {
-      "at": "15:12",
-      "min": 0.6
-     },
-     {
-      "at": "15:23",
-      "min": 0.8
-     },
-     {
-      "at": "15:34",
-      "min": 0.6
-     },
-     {
-      "at": "15:45",
-      "min": 0.6
-     },
-     {
-      "at": "15:55",
-      "min": 0.6
-     },
-     {
-      "at": "16:05",
-      "min": 0.5
-     },
-     {
-      "at": "16:16",
-      "min": 0.9
-     },
-     {
-      "at": "16:26",
-      "min": 0.4
-     },
-     {
-      "at": "16:36",
-      "min": 0.7
-     },
-     {
-      "at": "16:47",
-      "min": 0.4
-     },
-     {
-      "at": "16:57",
-      "min": 0.5
-     },
-     {
-      "at": "17:08",
-      "min": 0.5
-     },
-     {
-      "at": "17:18",
-      "min": 0.5
-     },
-     {
-      "at": "17:28",
-      "min": 0.5
-     },
-     {
-      "at": "17:38",
-      "min": 0.4
-     },
-     {
-      "at": "17:49",
-      "min": 0.4
-     },
-     {
-      "at": "18:03",
-      "min": 5.0
-     },
-     {
-      "at": "18:24",
-      "min": 0.1
-     },
-     {
-      "at": "18:34",
-      "min": 0.6
-     },
-     {
-      "at": "18:45",
-      "min": 1.0
-     },
-     {
-      "at": "18:56",
-      "min": 1.2
-     },
-     {
-      "at": "19:06",
-      "min": 0.3
-     },
-     {
-      "at": "19:16",
-      "min": 0.3
-     },
-     {
-      "at": "19:26",
-      "min": 0.7
-     },
-     {
-      "at": "19:37",
-      "min": 0.5
-     },
-     {
-      "at": "19:47",
-      "min": 0.4
-     },
-     {
-      "at": "19:58",
-      "min": 0.5
-     },
-     {
-      "at": "20:08",
-      "min": 0.7
-     },
-     {
-      "at": "20:19",
-      "min": 0.5
-     },
-     {
-      "at": "20:29",
-      "min": 0.5
-     },
-     {
-      "at": "20:42",
-      "min": 3.5
-     },
-     {
-      "at": "20:53",
-      "min": 0.4
-     },
-     {
-      "at": "21:03",
-      "min": 0.4
-     },
-     {
-      "at": "21:13",
-      "min": 0.4
-     },
-     {
-      "at": "21:24",
-      "min": 0.5
-     },
-     {
-      "at": "21:34",
-      "min": 0.1
-     },
-     {
-      "at": "21:45",
-      "min": 0.3
-     },
-     {
-      "at": "21:56",
-      "min": 0.5
-     },
-     {
-      "at": "22:06",
-      "min": 0.7
-     },
-     {
-      "at": "22:09",
-      "min": 0.3
-     },
-     {
-      "at": "22:19",
-      "min": 0.4
-     },
-     {
-      "at": "22:30",
-      "min": 0.4
-     },
-     {
-      "at": "22:40",
-      "min": 0.4
-     },
-     {
-      "at": "22:50",
-      "min": 0.4
-     },
-     {
-      "at": "23:00",
-      "min": 0.4
-     },
-     {
-      "at": "23:10",
-      "min": 0.3
-     },
-     {
-      "at": "23:21",
+      "at": "01:18",
       "min": 0.4
      }
     ],
-    "over5": 26,
-    "over10": 16
+    "over5": 0,
+    "over10": 0
    }
   }
  ],
@@ -13850,15 +11775,15 @@
    "short": "Merges",
    "name": "Whole pipeline: merges a day",
    "finish": "106 merges in one day",
-   "trend": "closer",
+   "trend": "flat",
    "show": "merges",
    "measures": [
     "merges"
    ],
-   "head": 102,
-   "headLabel": "so far today",
+   "head": 105,
+   "headLabel": "yesterday",
    "caption": "merges",
-   "progress": 0.961,
+   "progress": 0.99,
    "chip": null,
    "met": false,
    "chipFor": null
@@ -13874,10 +11799,10 @@
    "measures": [
     "landed_pct"
    ],
-   "head": 61,
+   "head": 71,
    "headLabel": "today",
    "caption": "% reached merge",
-   "progress": 0.529,
+   "progress": 0.725,
    "chip": null,
    "chipFor": null,
    "met": false
@@ -13893,10 +11818,10 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 3.7,
-   "headLabel": "today",
+   "head": 3.6,
+   "headLabel": "yesterday",
    "caption": "% of change runs",
-   "progress": 0.877,
+   "progress": 1.0,
    "chip": null,
    "met": true,
    "chipFor": null
@@ -13973,7 +11898,7 @@
    "chip": null,
    "chipFor": null,
    "met": false,
-   "reading": "7 of 16 accounts are on pace to end their week more than half unused; 1 of them reset within 24 hours. Next to reset: Claude 8, Fri 11:00, 100% unused. Weeks that ended in the last 7 days with time unused: 11",
+   "reading": "7 of 16 accounts are on pace to end their week more than half unused; 1 of them reset within 24 hours. Next to reset: Claude 8, Fri 11:00, 94% unused. Weeks that ended in the last 7 days with time unused: 9",
    "projection": "Unused account time cannot be carried over: what is not used by the reset is gone",
    "source": "the account pool",
    "want": "down",
@@ -14011,10 +11936,10 @@
     "stalls_studio",
     "stalls_m5"
    ],
-   "head": 44,
+   "head": 21,
    "headLabel": "yesterday",
    "caption": "stalls",
-   "progress": 0.819,
+   "progress": 0.914,
    "chip": null,
    "met": false,
    "chipFor": null,
@@ -14030,10 +11955,10 @@
    "measures": [
     "failed_pct"
    ],
-   "head": 3.7,
-   "headLabel": "today",
+   "head": 3.6,
+   "headLabel": "yesterday",
    "caption": "% of change runs",
-   "progress": 0.877,
+   "progress": 1.0,
    "chip": null,
    "met": false,
    "chipFor": null,
@@ -14083,13 +12008,13 @@
    "short": "Coordination",
    "name": "Rung 6. Coordination errors",
    "finish": "7 days in a row with no message between working sessions refused",
-   "trend": "further",
+   "trend": "flat",
    "show": "ladder_refused",
    "measures": [
     "ladder_refused"
    ],
    "head": 36,
-   "headLabel": "so far today",
+   "headLabel": "yesterday",
    "caption": "refused",
    "progress": 0.345,
    "chip": null,
@@ -14106,16 +12031,16 @@
    "line": 106,
    "want": "up",
    "lineText": "106 a day",
-   "trend": "closer",
-   "projection": "No date shown: at today's test length the two test machines can finish fewer than 90 single changes a day even if no run failed or had to be repeated (the figure is on the run-length bar), so 106 needs shorter runs, grouped changes or more machines, not more of the same",
+   "trend": "flat",
+   "projection": "Not reaching the line at this pace",
    "chip": null,
    "proj": null,
    "worst": 3,
-   "lastFull": 52,
-   "today": 102,
-   "progress": 0.961,
-   "head": 102,
-   "headLabel": "so far today",
+   "lastFull": 105,
+   "today": 9,
+   "progress": 0.99,
+   "head": 105,
+   "headLabel": "yesterday",
    "caption": "merges",
    "source": "the merge record",
    "met": false,
@@ -14238,7 +12163,12 @@
     },
     {
      "day": "2026-12-24",
-     "value": 102,
+     "value": 105,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 9,
      "complete": false
     }
    ]
@@ -14255,15 +12185,15 @@
    "chip": null,
    "proj": null,
    "worst": 66.0,
-   "lastFull": 16.9,
-   "today": 3.7,
-   "progress": 0.877,
-   "head": 3.7,
-   "headLabel": "today",
+   "lastFull": 3.6,
+   "today": 0.0,
+   "progress": 1.0,
+   "head": 3.6,
+   "headLabel": "yesterday",
    "caption": "% of change runs",
    "source": "the test line log",
    "met": true,
-   "metDays": 0,
+   "metDays": 1,
    "points": [
     {
      "day": "2026-12-01",
@@ -14382,14 +12312,19 @@
     },
     {
      "day": "2026-12-24",
-     "value": 3.7,
+     "value": 3.6,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 0.0,
      "complete": false
     }
    ],
    "sample": {
-    "todayRuns": 109,
-    "todayValue": 3.7,
-    "headRuns": 109,
+    "todayRuns": 9,
+    "todayValue": 0.0,
+    "headRuns": 112,
     "min": 10
    },
    "companion": {
@@ -14517,6 +12452,11 @@
      {
       "day": "2026-12-24",
       "value": 22,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 0,
       "complete": false
      }
     ]
@@ -14530,7 +12470,7 @@
    "want": "down",
    "lineText": "under 10 min",
    "trend": "flat",
-   "projection": "No projection yet (4 full days of record, 5 needed)",
+   "projection": "No projection yet (3 full days of record, 5 needed)",
    "chip": null,
    "proj": null,
    "worst": 54.4,
@@ -14643,19 +12583,19 @@
    "line": 10,
    "want": "down",
    "lineText": "under 10 min",
-   "trend": "further",
+   "trend": "flat",
    "projection": "Not reaching the line at this pace",
    "chip": null,
    "proj": null,
    "worst": 32.8,
-   "lastFull": 18.8,
-   "today": 10.1,
-   "progress": 0.614,
-   "head": 10.1,
+   "lastFull": 10.0,
+   "today": 9.8,
+   "progress": 1.0,
+   "head": 9.8,
    "headLabel": "today",
    "caption": "min",
    "source": "the test line log",
-   "met": false,
+   "met": true,
    "metDays": 0,
    "points": [
     {
@@ -14760,7 +12700,12 @@
     },
     {
      "day": "2026-12-24",
-     "value": 10.1,
+     "value": 10.0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 9.8,
      "complete": false
     }
    ]
@@ -14773,14 +12718,14 @@
    "want": "down",
    "lineText": "none for 7 days",
    "trend": "flat",
-   "projection": "No day with none yet, so no date; the earliest possible is 31 Dec",
+   "projection": "No day with none yet, so no date; the earliest possible is 1 Jan",
    "chip": null,
    "proj": null,
    "worst": 243,
-   "lastFull": 44,
-   "today": 21,
-   "progress": 0.819,
-   "head": 44,
+   "lastFull": 21,
+   "today": 1,
+   "progress": 0.914,
+   "head": 21,
    "headLabel": "yesterday",
    "caption": "stalls",
    "source": "the stall records",
@@ -14905,6 +12850,11 @@
     {
      "day": "2026-12-24",
      "value": 21,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 1,
      "complete": false
     }
    ],
@@ -14993,14 +12943,19 @@
      {
       "day": "2026-12-24",
       "value": 89,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 3,
       "complete": false
      }
     ],
     "split": {
-     "withRun": 56.8,
-     "withoutRun": 21.4,
-     "withHours": 22.9,
-     "withoutHours": 24.6
+     "withRun": 45.9,
+     "withoutRun": 26.5,
+     "withHours": 8.9,
+     "withoutHours": 16.5
     }
    }
   },
@@ -15011,20 +12966,20 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "further",
-   "projection": "No day with none yet, so no date; the earliest possible is 31 Dec",
+   "trend": "flat",
+   "projection": "30 Dec, if every day until then stays at none (the last day with any was 23 Dec)",
    "chip": null,
    "proj": null,
    "worst": 60,
-   "lastFull": 3,
+   "lastFull": 0,
    "today": 0,
-   "progress": 0.95,
-   "head": 3,
+   "progress": 1.0,
+   "head": 0,
    "headLabel": "yesterday",
    "caption": "stalls",
    "source": "the stall records",
-   "met": false,
-   "metDays": 0,
+   "met": true,
+   "metDays": 1,
    "points": [
     {
      "day": "2026-12-01",
@@ -15143,6 +13098,11 @@
     },
     {
      "day": "2026-12-24",
+     "value": 0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
      "value": 0,
      "complete": false
     }
@@ -15272,6 +13232,11 @@
      {
       "day": "2026-12-24",
       "value": 57,
+      "complete": true
+     },
+     {
+      "day": "2026-12-25",
+      "value": 7,
       "complete": false
      }
     ]
@@ -15285,7 +13250,7 @@
    "want": "down",
    "lineText": "none for 7 nights",
    "trend": "flat",
-   "projection": "Met on 24 Dec if today and the days after stay at none",
+   "projection": "Met on 25 Dec if today and the days after stay at none",
    "chip": null,
    "proj": null,
    "worst": 10,
@@ -15297,7 +13262,7 @@
    "caption": "ended",
    "source": "the session closure log",
    "met": true,
-   "metDays": 12,
+   "metDays": 13,
    "points": [
     {
      "day": "2026-12-01",
@@ -15417,6 +13382,11 @@
     {
      "day": "2026-12-24",
      "value": 0,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 0,
      "complete": false
     }
    ]
@@ -15428,16 +13398,16 @@
    "line": 0,
    "want": "down",
    "lineText": "none for 7 days",
-   "trend": "further",
-   "projection": "No day with none yet, so no date; the earliest possible is 31 Dec",
+   "trend": "flat",
+   "projection": "No day with none yet, so no date; the earliest possible is 1 Jan",
    "chip": null,
    "proj": null,
    "worst": 55,
-   "lastFull": 3,
-   "today": 36,
+   "lastFull": 36,
+   "today": 0,
    "progress": 0.345,
    "head": 36,
-   "headLabel": "so far today",
+   "headLabel": "yesterday",
    "caption": "refused",
    "source": "the message log",
    "met": false,
@@ -15561,6 +13531,11 @@
     {
      "day": "2026-12-24",
      "value": 36,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 0,
      "complete": false
     }
    ]
@@ -15574,24 +13549,19 @@
    "lineText": "85% (draft)",
    "trend": "closer",
    "projection": "No date is shown yet: three full days are too few to project one. Why 85: with every avoidable loss gone, about 15% would still go to failing runs (goal under 10%) and the first check of each new main line version (3% today, the first day a merge could skip that check; 18 to 28% on the days before)",
-   "summary": "Getting closer: today so far 61%, the last two full days averaged 38%. Worst day 34%. Finish line 85% (draft).",
+   "summary": "Getting closer: today so far 71%, the last two full days averaged 48%. Worst day 34%. Finish line 85% (draft).",
    "chip": null,
    "proj": null,
    "worst": 34,
-   "lastFull": 34,
-   "today": 61,
-   "progress": 0.529,
-   "head": 61,
+   "lastFull": 62,
+   "today": 71,
+   "progress": 0.725,
+   "head": 71,
    "headLabel": "today",
    "caption": "% reached merge",
    "source": "the test line record",
    "met": false,
    "points": [
-    {
-     "day": "2026-12-20",
-     "value": 36,
-     "complete": true
-    },
     {
      "day": "2026-12-21",
      "value": 39,
@@ -15609,7 +13579,12 @@
     },
     {
      "day": "2026-12-24",
-     "value": 61,
+     "value": 62,
+     "complete": true
+    },
+    {
+     "day": "2026-12-25",
+     "value": 71,
      "complete": false
     }
    ]

@@ -837,7 +837,7 @@ html,body{overflow-x:hidden}
     add(c,bullet(n1(v),goal,''));if(tr){var T={closer:['\u2198 getting better','var(--closer)'],further:['\u2197 getting worse','var(--further)'],flat:['\u2192 not moving','var(--flat)']}[tr];if(T)add(c,'<div style="font-size:16px;font-weight:800;margin:4px 0 0 4px;color:'+T[1]+'">'+T[0]+'</div>');}if(pts){add(c,trend(pts.slice(-14),goal,unit));add(c,'<div class="v-tip">Touch a point for its day.</div>');tips(c,c.querySelector('.v-tip'),'.hit');}return c;}
   fetch('data.json?g='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var G=document.getElementById('glance');var M=d.measures||{};
-    var FLOW={asOf:'the end of Friday 25 Dec',q0:3,q0d:'start of 24 Dec',unsealed:null,days:[{d:'24 Dec',fin:195,land:181,q:17,pr:[106,105,22]},{d:'25 Dec',fin:274,land:280,q:11,pr:[132,133,0],sofar:false}]};
+    var FLOW={asOf:'the end of Friday 25 Dec',q0:3,q0d:'start of 24 Dec',unsealed:null,days:[{d:'24 Dec',fin:195,land:181,q:17,pr:[106,105,22]},{d:'25 Dec',fin:275,land:280,q:12,pr:[132,133,0],sofar:false}]};
     (function(F){if(!F||!F.days||F.days.length<2)return;var t=F.days[F.days.length-1],y=F.days[F.days.length-2];var g=t.q-y.q;var cls=g<0?'good':(g===0?'warn':'bad');
       var c=card(cls,'Are we landing as fast as we finish?',g<0?'Yes: queue shrinking':(g===0?'Level: queue the same':'No: queue growing'));
       add(c,'<div class="v-what">Finished changes waiting to land</div>');

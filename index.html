@@ -207,7 +207,7 @@ html,body{overflow-x:hidden}
 .v-goal.v-miss{border-color:var(--further);background:var(--further-bg)}
 .v-goal.v-miss span{color:var(--further)}
 .v-goal span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--closer)}
-.v-goal b{font-family:var(--num);font-size:30px;font-weight:800;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.v-goal b{display:block;font-size:17px;font-weight:800;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .v-goal b small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
 .v svg{display:block;width:100%;height:auto;margin-top:6px}
 .v-tip{font-size:13px;color:var(--muted);min-height:18px;margin:4px 0 0 4px;font-variant-numeric:tabular-nums}
@@ -249,6 +249,9 @@ html,body{overflow-x:hidden}
   <header><h1>Ladder progress</h1><span id="updated"></span></header>
   <section id="glance" aria-label="The numbers that matter"></section>
   <div id="detailwrap">
+  <!-- 27 Dec. HARM: 49 detail figures stood still for days and read as today's. SMALLEST: one line saying what was taken off, the list behind a tap. LEFT OUT: the old figures themselves. -->
+  <details id="stood" style="display:none;margin:0 0 12px;font-size:13px;color:var(--muted)"><summary id="stoodsum" style="cursor:pointer"></summary><div id="stoodlist" style="margin:6px 0 0"></div></details>
+  <script>fetch('data.json').then(function(r){return r.json();}).then(function(d){var s=d.stoodStill;if(!s||!s.rows||!s.rows.length)return;document.getElementById('stoodsum').textContent='Taken off this page on '+s.on+': '+s.rows.length+' blocks whose figures had stood still for more than two days';var l=document.getElementById('stoodlist');s.rows.forEach(function(r){var x=document.createElement('div');x.textContent=r.name+' (last reading: '+r.since+')';l.appendChild(x);});document.getElementById('stood').style.display='block';}).catch(function(){});</script>
   <section id="repeats" aria-label="Mistakes that repeat, counted per day"></section>
   <div class="tally" id="tally" role="group" aria-label="How the nine measures on this screen are moving"></div>
   <div class="which" id="which"></div>
@@ -788,7 +791,7 @@ html,body{overflow-x:hidden}
     }
     go(true);
     try{(function(){var WK={readAt:'27 Dec 08:37',days:[["2026-11-29",59,47,315],["2026-11-30",24,21,313],["2026-12-01",13,31,293],["2026-12-02",18,16,294],["2026-12-03",11,13,292],["2026-12-04",41,40,286],["2026-12-05",73,81,262],["2026-12-06",45,26,247],["2026-12-07",25,5,248],["2026-12-08",38,6,237],["2026-12-09",68,32,239],["2026-12-10",40,33,220],["2026-12-11",42,29,218],["2026-12-12",54,29,205],["2026-12-13",38,32,182],["2026-12-14",28,18,183],["2026-12-15",7,4,182],["2026-12-16",8,7,180],["2026-12-17",7,3,184],["2026-12-18",25,19,181],["2026-12-19",61,63,171],["2026-12-20",58,44,182],["2026-12-21",61,49,156],["2026-12-22",32,40,31],["2026-12-23",59,52,32],["2026-12-24",106,105,4],["2026-12-25",132,133,2],["2026-12-26",119,120,0]]};var host=document.getElementById('weeks');if(!host||!WK.days.length)return;
-      function one(title,sub,series,note){var W=520,H=210,L=40,R=64,T=14,B=28,n=WK.days.length;
+      function one(title,sub,series,note){var W=520,H=210,L=40,R=92,T=14,B=28,n=WK.days.length;
         var hi=Math.max.apply(null,series.reduce(function(a,s){return a.concat(WK.days.map(function(d){return d[s.i];}));},[]))*1.12||1;
         function px(i){return L+(W-L-R)*(i/(n-1));}function py(v){return T+(H-T-B)*(1-v/hi);}
         var box=el('div',{style:'background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:0 0 10px'});
@@ -825,7 +828,8 @@ html,body{overflow-x:hidden}
   var IC={good:'✓',warn:'!',bad:'✕'};
   function card(cls,label,pill){var c=document.createElement('div');c.className='v '+cls;c.innerHTML='<div class="v-top"><span class="v-lab">'+label+'</span><span class="v-pill">'+IC[cls]+' '+pill+'</span></div>';return c;}
   function add(c,h){var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)c.appendChild(d.firstChild);}
-  function goalBox(t,u,pre,met){var miss=(met===false);return '<div class="v-goal'+(miss?' v-miss':'')+'"><span>'+(miss?'\u2715 ':'')+(pre||'GOAL')+'</span><b>'+t+(u?'<small>'+u+'</small>':'')+'</b></div>';}
+  // 27 Dec. HARM: a first-time reader took the limit in the box for a second measurement (12 beside 12), once, page 206. SMALLEST: the limit as words in one size, the verdict above it. LEFT OUT: any new figure; the box keeps its place and frame (the owner asked for goals that are easy to see).
+  function goalBox(t,u,pre,met){var miss=(met===false),w=String(pre||'GOAL').toLowerCase();return '<div class="v-goal'+(miss?' v-miss':'')+'"><span>'+(miss?'\u2715 NOT YET':(met===true?'\u2713 ON GOAL':'GOAL'))+'</span><b>'+w+' '+t+(u?' '+u:'')+'</b></div>';}
   function tips(c,tip,sel){Array.prototype.forEach.call(c.querySelectorAll(sel),function(b){var f=function(){tip.textContent=b.getAttribute('data-t');};b.addEventListener('pointerenter',f);b.addEventListener('pointerdown',f);});}
   // half-dial: value toward goal, with a tick for where the day should be by now
   function dial(v,goal,exp,cls){var R=120,L=Math.PI*R,f=Math.min(1,v/goal);var a=Math.PI*(1-Math.min(1,exp/goal));var x1=150+(R-22)*Math.cos(a),y1=150-(R-22)*Math.sin(a),x2=150+(R+22)*Math.cos(a),y2=150-(R+22)*Math.sin(a);var lx=150+(R+40)*Math.cos(a),ly=150-(R+40)*Math.sin(a);
@@ -867,9 +871,9 @@ html,body{overflow-x:hidden}
     add(c,bullet(n1(v),goal,''));if(tr){var T={closer:['\u2198 getting better','var(--closer)'],further:['\u2197 getting worse','var(--further)'],flat:['\u2192 not moving','var(--flat)']}[tr];if(T)add(c,'<div style="font-size:16px;font-weight:800;margin:4px 0 0 4px;color:'+T[1]+'">'+T[0]+'</div>');}if(pts){add(c,trend(pts.slice(-14),goal,unit));add(c,'<div class="v-tip">Touch a point for its day.</div>');tips(c,c.querySelector('.v-tip'),'.hit');}return c;}
   fetch('data.json?g='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var G=document.getElementById('glance');var M=d.measures||{};
-    var WORSE={since:'07:13',stuck:'1 change',stuckNote:"Finished; waits for one approval.",news:null,items:[]};
+    var WORSE={since:'09:13',stuck:'1 change',stuckNote:"Finished; waits for one approval.",news:null,items:[{what:'Finished changes waiting to land',now:'14',was:'12',red:true},{what:'Minutes the test computer stood idle',now:'16.4',was:'11.9',red:true}]};
     (function(W){if(!W)return;var n=W.items.filter(function(i){return i.red!==false;}).length;var x=document.createElement('div');x.className='v '+(n?'bad':'good');if(!n){x.style.setProperty('--st','var(--flat)');x.style.setProperty('--stbg','var(--flat-bg)');}var row='font-size:16px;font-weight:800;margin:6px 4px 0;line-height:1.3;display:flex;justify-content:space-between;gap:8px;align-items:baseline';var was='color:var(--muted);font-weight:700;font-size:13px';x.innerHTML='<div class="v-top"><span class="v-lab">Since '+W.since+'</span><span class="v-pill">'+(n?'\u25CF '+n+' worse':(W.items.length?W.items.length+' a little worse':'\u2192 nothing worse'))+'</span></div>'+(W.items.length?W.items.map(function(i){return '<div style="'+row+'"><span><span style="color:'+(i.red===false?'var(--muted)':'var(--further)')+'">'+'\u25CF'+'</span> '+i.what+'</span><span style="white-space:nowrap"><span style="font-family:var(--num)">'+i.now+'</span> <span style="'+was+'">was '+i.was+'</span></span></div>';}).join(''):'<div style="'+row+'"><span>Nothing got worse</span></div>')+'<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px"><span><span style="color:'+(W.stuck?'var(--further)':'var(--muted)')+'">\u25A0</span> Stuck 2 hours or more</span><span style="white-space:nowrap">'+(W.stuck||'nothing')+'</span></div>';if(W.stuckNote){x.innerHTML+='<div style="font-size:13px;color:var(--muted);font-weight:600;margin:2px 4px 0 22px;line-height:1.3">'+W.stuckNote+'</div>';}if(W.news){x.innerHTML+='<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px;font-weight:700;font-size:14px"><span><span style="color:var(--closer)">\u2713 New:</span> '+W.news+'</span></div>';}if(W.corr){x.innerHTML+='<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px;font-weight:700;font-size:14px"><span><span style="color:var(--muted)">Corrected:</span> '+W.corr+'</span></div>';}G.appendChild(x);})(WORSE);
-    var FLOW={asOf:'09:14 on Sunday 27 Dec',q0:17,q0d:'end of 24 Dec',unsealed:null,h24:{fin:235,land:237,lab:'In the 24 hours to 09:14'},days:[{d:'25 Dec',fin:275,land:280,q:12,pr:[132,133,0]},{d:'26 Dec',fin:221,land:229,q:4,pr:[119,120,1]},{d:'27 Dec',fin:94,land:86,q:12,pr:[46,42,2],sofar:true}]};
+    var FLOW={asOf:'11:21 on Sunday 27 Dec',q0:17,q0d:'end of 24 Dec',unsealed:null,h24:{fin:241,land:238,lab:'In the 24 hours to 11:21'},days:[{d:'25 Dec',fin:275,land:280,q:12,pr:[132,133,0]},{d:'26 Dec',fin:221,land:229,q:4,pr:[119,120,1]},{d:'27 Dec',fin:117,land:107,q:14,pr:[56,52,2],sofar:true}]};
     (function(F){if(!F||!F.days||F.days.length<2)return;var t=F.days[F.days.length-1],y=F.days[F.days.length-2];var g=t.q-y.q;var QG=12;var h=F.h24||{fin:y.fin,land:y.land,lab:'On '+y.d+', the last full day'};var hd=h.land-h.fin;var cls=hd>=0?'good':'bad';
       var c=card(cls,'Are we landing as fast as we finish?',hd>=0?'Yes':'No, '+(-hd)+' behind');
       add(c,'<div class="v-what">'+(h.lab||'In the last 24 hours')+'</div>');

@@ -1,6 +1,6 @@
 {
  "repeats": {
-  "asOf": "26 Dec 17:23",
+  "asOf": "26 Dec 17:27",
   "measures": [
    {
     "key": "withdrawn",
@@ -5797,12 +5797,12 @@
    "mainPassed": 4,
    "ended": 99,
    "passed": 95,
-   "hours": 17.38,
-   "passedPerHour": 5.47,
+   "hours": 17.44,
+   "passedPerHour": 5.45,
    "merges": 91
   }
  ],
- "updated": "26 Dec, 17:22 PT",
+ "updated": "26 Dec, 17:26 PT",
  "limitRuns": [
   {
    "ts": "2026-12-24T23:58:31.611Z",
@@ -6065,15 +6065,15 @@
   "today": {
    "day": "2026-12-26",
    "granted": 12,
-   "refused": 161,
+   "refused": 162,
    "notAccepted": 0,
    "auditChecks": 0,
    "timerChecks": 5,
    "timerChecksIdle": 5,
-   "refusedLandings": 156,
+   "refusedLandings": 157,
    "refusedByReason": {
     "independent-baseline-missing": 62,
-    "release-parent-not-eligible": 76,
+    "release-parent-not-eligible": 77,
     "landing-parent-not-last-green": 4,
     "record-verifier-mismatch": 2,
     "signed-import-proof-missing": 4,
@@ -7102,6 +7102,12 @@
      "outcome": "refused",
      "detail": "refused 17:20",
      "reason": "independent-baseline-missing"
+    },
+    {
+     "at": "17:23",
+     "outcome": "refused",
+     "detail": "refused 17:23",
+     "reason": "release-parent-not-eligible"
     }
    ],
    "timerForced": [
@@ -8104,7 +8110,7 @@
    "landings": 544,
    "changes": null,
    "idleMin": 9838.0,
-   "spanMin": 18971.1,
+   "spanMin": 18975.0,
    "handoffs": [
     {
      "at": "11:07",
@@ -12740,8 +12746,8 @@
    "alarmText": "alarm at 1",
    "alarmAbove": 0,
    "note": "Not every refusal costs a main check: the main-check count is the row above",
-   "value": 161,
-   "detail": "76 because release parent not eligible; 62 because independent baseline missing; 8 because equal tree credit cap reached; 4 because the commit before it was not the last one recorded as passing; 4 because signed import proof missing; 3 because main not healthy; 2 because record verifier mismatch; 1 because the test line could not match the landing to the test record of the change at that moment; 1 because release parent unavailable. These lines belong to 156 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
+   "value": 162,
+   "detail": "77 because release parent not eligible; 62 because independent baseline missing; 8 because equal tree credit cap reached; 4 because the commit before it was not the last one recorded as passing; 4 because signed import proof missing; 3 because main not healthy; 2 because record verifier mismatch; 1 because the test line could not match the landing to the test record of the change at that moment; 1 because release parent unavailable. These lines belong to 157 landings still refused at the last reading. Not every refusal costs a main check: the main-check count is the row above",
    "alarm": true
   },
   {
@@ -13303,7 +13309,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sun 03:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 10",
@@ -13311,14 +13317,14 @@
    "used": 7,
    "unused": 93,
    "fableUsed": null,
-   "hours": 45.3,
+   "hours": 45.2,
    "setBacks": null,
    "weekGonePct": 73,
    "projectedUsed": 10,
    "atRisk": true,
    "fableFull": false,
    "resets": "Mon 14:41",
-   "readAgoMin": 41
+   "readAgoMin": 45
   },
   {
    "label": "Claude 3",
@@ -13333,7 +13339,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Tue 18:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 2",
@@ -13348,7 +13354,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 06:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 9",
@@ -13363,7 +13369,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Wed 16:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 7",
@@ -13378,7 +13384,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 08:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 4",
@@ -13393,7 +13399,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Thu 13:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 8",
@@ -13408,7 +13414,7 @@
    "atRisk": true,
    "fableFull": false,
    "resets": "Fri 11:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 5",
@@ -13419,11 +13425,11 @@
    "hours": 158.6,
    "setBacks": null,
    "weekGonePct": 6,
-   "projectedUsed": 90,
+   "projectedUsed": 89,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 08:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Claude 6",
@@ -13438,7 +13444,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 13:00",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 1",
@@ -13453,7 +13459,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:31",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 2",
@@ -13461,14 +13467,14 @@
    "used": 7,
    "unused": 93,
    "fableUsed": null,
-   "hours": 165.3,
+   "hours": 165.2,
    "setBacks": null,
    "weekGonePct": 2,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:40",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 3",
@@ -13476,14 +13482,14 @@
    "used": 3,
    "unused": 97,
    "fableUsed": null,
-   "hours": 165.1,
+   "hours": 165.0,
    "setBacks": null,
    "weekGonePct": 2,
    "projectedUsed": 100,
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:28",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 4",
@@ -13498,7 +13504,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:23",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 5",
@@ -13513,7 +13519,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:36",
-   "readAgoMin": 7
+   "readAgoMin": 11
   },
   {
    "label": "Codex 6",
@@ -13528,7 +13534,7 @@
    "atRisk": false,
    "fableFull": false,
    "resets": "Sat 14:30",
-   "readAgoMin": 7
+   "readAgoMin": 11
   }
  ],
  "accountsExpired": [
@@ -13798,7 +13804,7 @@
   "machinesRead": 2,
   "machinesAsked": 5,
   "unlabelled": 0,
-  "at": "17:22"
+  "at": "17:26"
  },
  "holds": [
   {
@@ -14691,7 +14697,7 @@
    "merges": 91,
    "perMerge": 2.0,
    "granted": 12,
-   "declined": 161,
+   "declined": 162,
    "baselineDeclined": 0,
    "passedRuns": 4,
    "erroredRuns": 1,
@@ -14699,11 +14705,11 @@
    "releaseRuns": 0,
    "releaseMinutes": 0.0,
    "reversed": 3,
-   "refusedMerges": 160,
+   "refusedMerges": 161,
    "reasons": [
     {
      "why": "a reason this page does not yet read",
-     "n": 89
+     "n": 90
     },
     {
      "why": "no recent full check of the main line was on record to compare against",
@@ -14729,9 +14735,9 @@
    "idle": {
     "hours": 17.4,
     "studio": {
-     "idle": 829,
+     "idle": 833,
      "out": 9,
-     "waiting": 477,
+     "waiting": 481,
      "empty": 343
     },
     "second": {
@@ -14750,7 +14756,7 @@
     "episodes": 2,
     "failed": 0,
     "open": false,
-    "dayMinutes": 1042
+    "dayMinutes": 1046
    }
   }
  ],
@@ -14890,7 +14896,7 @@
   ]
  },
  "quota": {
-  "at": "17:22",
+  "at": "17:26",
   "accounts": 16,
   "under25": 14,
   "over80": 0
@@ -15098,7 +15104,7 @@
   }
  ],
  "disk": {
-  "studioGib": 59.9,
+  "studioGib": 59.2,
   "refuseGib": 20.0,
   "startGib": 28.0,
   "alarmGib": 32.0,
@@ -15246,12 +15252,12 @@
  },
  "waitParts": null,
  "mergeWin": {
-  "asOf": "17:23 Sat 26 Dec",
+  "asOf": "17:26 Sat 26 Dec",
   "rows": [
    {
     "k": "last 1 h",
-    "now": 6,
-    "before": 5,
+    "now": 5,
+    "before": 6,
     "b": "the period before"
    },
    {
@@ -15279,7 +15285,7 @@
     "b": "the period before"
    },
    {
-    "k": "today to 17:23",
+    "k": "today to 17:26",
     "now": 91,
     "before": 95,
     "b": "yesterday, same time"
@@ -15296,11 +15302,11 @@
  "diskParts": null,
  "sinceMerge": {
   "at": "Sat 17:17",
-  "min": 5,
+  "min": 9,
   "rows": [
    {
     "at": "17:17",
-    "min": 5,
+    "min": 9,
     "k": "No run",
     "c": "free"
    }
@@ -15361,17 +15367,13 @@
  ],
  "declines": {
   "merges": 91,
-  "declined": 161,
+  "declined": 162,
   "afterMerge": 83,
   "other": 1,
-  "repeats": 77,
+  "repeats": 78,
   "noBaseline": 62,
   "laterSkipped": 3,
   "rows": [
-   {
-    "at": "16:41",
-    "why": "a reason this page does not yet read"
-   },
    {
     "at": "16:48",
     "why": "no passing check on record to compare against"
@@ -15399,6 +15401,10 @@
    {
     "at": "17:20",
     "why": "no passing check on record to compare against"
+   },
+   {
+    "at": "17:23",
+    "why": "a reason this page does not yet read"
    }
   ]
  },
@@ -15567,7 +15573,7 @@
     ],
     "over5": 1,
     "over10": 1,
-    "openMin": 334
+    "openMin": 338
    }
   },
   {
@@ -17536,13 +17542,13 @@
      },
      {
       "day": "2026-12-26",
-      "value": 118,
+      "value": 119,
       "complete": false
      }
     ],
     "split": {
      "withRun": 47.3,
-     "withoutRun": 20.0,
+     "withoutRun": 20.1,
      "withHours": 7.8,
      "withoutHours": 33.6
     }

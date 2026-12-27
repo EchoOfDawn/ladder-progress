@@ -204,6 +204,8 @@ html,body{overflow-x:hidden}
 .v-now{font-family:var(--num);font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .v-now small{font-size:18px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
 .v-goal{text-align:center;border:3px solid var(--closer);border-radius:14px;padding:4px 12px 6px;min-width:96px;background:var(--closer-bg)}
+.v-goal.v-miss{border-color:var(--further);background:var(--further-bg)}
+.v-goal.v-miss span{color:var(--further)}
 .v-goal span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--closer)}
 .v-goal b{font-family:var(--num);font-size:30px;font-weight:800;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
 .v-goal b small{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
@@ -260,6 +262,8 @@ html,body{overflow-x:hidden}
   <section class="layers" id="landing" aria-label="New rung: landing" hidden></section>
   <div class="grp">Whole pipeline</div>
   <section class="pipe" id="pipe" aria-label="Whole pipeline, one row per measure"></section>
+  <div class="grp">Pull requests over four weeks</div>
+  <section id="weeks" aria-label="Pull requests opened, landed and still open per day over four weeks" style="margin:0 14px 10px"></section>
   <div class="grp" id="layers-h" hidden>Reviews, by time span</div>
   <section class="layers" id="layers" aria-label="Reviews by time span" hidden></section>
   <details class="about"><summary>About these numbers</summary><p id="about"></p></details>
@@ -783,6 +787,32 @@ html,body{overflow-x:hidden}
       LH.appendChild(st);LH.appendChild(more);var li=data.layers.layers.length-1;show(data.layers.layers[li],cols[li]);
     }
     go(true);
+    try{(function(){var WK={readAt:'27 Dec 08:37',days:[["2026-11-29",59,47,315],["2026-11-30",24,21,313],["2026-12-01",13,31,293],["2026-12-02",18,16,294],["2026-12-03",11,13,292],["2026-12-04",41,40,286],["2026-12-05",73,81,262],["2026-12-06",45,26,247],["2026-12-07",25,5,248],["2026-12-08",38,6,237],["2026-12-09",68,32,239],["2026-12-10",40,33,220],["2026-12-11",42,29,218],["2026-12-12",54,29,205],["2026-12-13",38,32,182],["2026-12-14",28,18,183],["2026-12-15",7,4,182],["2026-12-16",8,7,180],["2026-12-17",7,3,184],["2026-12-18",25,19,181],["2026-12-19",61,63,171],["2026-12-20",58,44,182],["2026-12-21",61,49,156],["2026-12-22",32,40,31],["2026-12-23",59,52,32],["2026-12-24",106,105,4],["2026-12-25",132,133,2],["2026-12-26",119,120,0]]};var host=document.getElementById('weeks');if(!host||!WK.days.length)return;
+      function one(title,sub,series,note){var W=520,H=210,L=40,R=64,T=14,B=28,n=WK.days.length;
+        var hi=Math.max.apply(null,series.reduce(function(a,s){return a.concat(WK.days.map(function(d){return d[s.i];}));},[]))*1.12||1;
+        function px(i){return L+(W-L-R)*(i/(n-1));}function py(v){return T+(H-T-B)*(1-v/hi);}
+        var box=el('div',{style:'background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:0 0 10px'});
+        box.appendChild(el('div',{style:'font-size:15px;font-weight:750'},title));box.appendChild(el('div',{style:'font-size:13px;color:var(--muted);margin:1px 0 6px'},sub));
+        var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title});
+        [0,0.5,1].forEach(function(f){var v=hi/1.12*f;s.appendChild(sv('line',{x1:L,y1:py(v),x2:W-R,y2:py(v),stroke:'var(--grid)'}));
+          s.appendChild(sv('text',{x:L-6,y:py(v)+4,'font-size':12,fill:'var(--muted)','text-anchor':'end'},String(Math.round(v))));});
+        series.forEach(function(se){var a={fill:'none',stroke:se.c,'stroke-width':se.w,'stroke-linejoin':'round',points:WK.days.map(function(d,i){return px(i).toFixed(1)+','+py(d[se.i]).toFixed(1);}).join(' ')};
+          if(se.dash)a['stroke-dasharray']=se.dash;s.appendChild(sv('polyline',a));
+          var last=WK.days[n-1][se.i];s.appendChild(sv('text',{x:W-R+6,y:py(last)+se.dy,'font-size':12,'font-weight':700,fill:'var(--ink)'},se.name+' '+last));});
+        s.appendChild(sv('text',{x:L,y:H-8,'font-size':12,fill:'var(--muted)'},dayLabel(WK.days[0][0])));
+        s.appendChild(sv('text',{x:W-R,y:H-8,'font-size':12,fill:'var(--muted)','text-anchor':'end'},dayLabel(WK.days[n-1][0])));
+        hover(s,W,H,T,B,WK.days.map(function(d,i){return {x:px(i),y:py(d[series[series.length-1].i]),label:dayLabel(d[0])+': '+series.map(function(se){return se.name+' '+d[se.i];}).join(', ')};}));
+        box.appendChild(s);
+        if(series.length>1){var lg=el('div',{style:'display:flex;gap:14px;font-size:12px;color:var(--muted);margin:2px 0 0'});
+          series.forEach(function(se){var it=el('span',{style:'display:inline-flex;align-items:center;gap:5px'});var sw=sv('svg',{viewBox:'0 0 26 8',width:26,height:8});var a={x1:1,y1:4,x2:25,y2:4,stroke:se.c,'stroke-width':se.w};if(se.dash)a['stroke-dasharray']=se.dash;sw.appendChild(sv('line',a));it.appendChild(sw);it.appendChild(document.createTextNode(se.long));lg.appendChild(it);});box.appendChild(lg);}
+        if(note)box.appendChild(el('div',{style:'font-size:12px;color:var(--muted);margin:6px 0 0'},note));host.appendChild(box);}
+      one('Opened and landed per day','Good: the solid line at or above the dashed one. Pull requests, Pacific days.',
+        [{i:1,name:'opened',long:'opened that day',c:'var(--muted)',w:2,dash:'5 4',dy:-6},{i:2,name:'landed',long:'landed that day',c:'var(--data)',w:2.5,dy:12}],
+        'A pull request can carry one to four changes, so these counts are lower than the changes on the first card. Read from the code host on '+WK.readAt+'.');
+      one('Still open at the end of each day','Lower is better. Pull requests opened since 28 Oct and not yet landed or closed.',
+        [{i:3,name:'open',long:'open',c:'var(--data)',w:2.5,dy:4}],
+        'The queue of finished changes waiting to land is counted only since 24 Dec: 17, 12 and 4 at the ends of 24, 25 and 26 Dec.');
+    })();}catch(e){}
     document.getElementById('about').textContent='Finish lines are drafts until the owner confirms them. '+data.rule+' Counts lead with the last full day, because a day still in progress is not comparable; rates lead with today so far, except that the failing-runs rate leads with yesterday until 10 runs have finished today. Where a rung has two machines, the row shows the one further from its finish line and the tap shows both. Rebuilt from the work records at every review, about every two hours.';
   }).catch(function(){document.getElementById('updated').textContent='Could not load. Reload to retry.';});
 })();
@@ -795,7 +825,7 @@ html,body{overflow-x:hidden}
   var IC={good:'✓',warn:'!',bad:'✕'};
   function card(cls,label,pill){var c=document.createElement('div');c.className='v '+cls;c.innerHTML='<div class="v-top"><span class="v-lab">'+label+'</span><span class="v-pill">'+IC[cls]+' '+pill+'</span></div>';return c;}
   function add(c,h){var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)c.appendChild(d.firstChild);}
-  function goalBox(t,u,pre){return '<div class="v-goal"><span>'+(pre||'GOAL')+'</span><b>'+t+(u?'<small>'+u+'</small>':'')+'</b></div>';}
+  function goalBox(t,u,pre,met){var miss=(met===false);return '<div class="v-goal'+(miss?' v-miss':'')+'"><span>'+(miss?'\u2715 ':'')+(pre||'GOAL')+'</span><b>'+t+(u?'<small>'+u+'</small>':'')+'</b></div>';}
   function tips(c,tip,sel){Array.prototype.forEach.call(c.querySelectorAll(sel),function(b){var f=function(){tip.textContent=b.getAttribute('data-t');};b.addEventListener('pointerenter',f);b.addEventListener('pointerdown',f);});}
   // half-dial: value toward goal, with a tick for where the day should be by now
   function dial(v,goal,exp,cls){var R=120,L=Math.PI*R,f=Math.min(1,v/goal);var a=Math.PI*(1-Math.min(1,exp/goal));var x1=150+(R-22)*Math.cos(a),y1=150-(R-22)*Math.sin(a),x2=150+(R+22)*Math.cos(a),y2=150-(R+22)*Math.sin(a);var lx=150+(R+40)*Math.cos(a),ly=150-(R+40)*Math.sin(a);
@@ -833,20 +863,20 @@ html,body{overflow-x:hidden}
     s+='<text x="8" y="'+(H-3)+'" font-size="12" font-weight="700" fill="var(--muted)">'+(pts[0].label?pts[0].first:day(pts[0].day))+'</text><text x="'+(W-8)+'" y="'+(H-3)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)">'+(pts[0].label?'latest':'today')+'</text></svg>';return s;}
   function lower(label,v,goal,unit,goalTxt,pts,what,tr){var r=goal?v/goal:(v>0?2:0);var cls=r<=1?'good':(r<=1.25?'warn':'bad');var pill=r<=1?'on goal':(!goal?'over the goal':(r>=1.95?Math.round(r)+'× the goal':Math.round((r-1)*100)+'% over'));
     var c=card(cls,label,pill);if(what)add(c,'<div class="v-what">'+what+'</div>');
-    add(c,'<div class="v-pair"><div class="v-now">'+n1(v)+'<small>'+unit.trim()+'</small></div>'+goalBox(String(goal),unit.trim(),'GOAL: UNDER')+'</div>');
+    add(c,'<div class="v-pair"><div class="v-now">'+n1(v)+'<small>'+unit.trim()+'</small></div>'+goalBox(String(goal),unit.trim(),'GOAL: UNDER',Number(v)<Number(goal))+'</div>');
     add(c,bullet(n1(v),goal,''));if(tr){var T={closer:['\u2198 getting better','var(--closer)'],further:['\u2197 getting worse','var(--further)'],flat:['\u2192 not moving','var(--flat)']}[tr];if(T)add(c,'<div style="font-size:16px;font-weight:800;margin:4px 0 0 4px;color:'+T[1]+'">'+T[0]+'</div>');}if(pts){add(c,trend(pts.slice(-14),goal,unit));add(c,'<div class="v-tip">Touch a point for its day.</div>');tips(c,c.querySelector('.v-tip'),'.hit');}return c;}
   fetch('data.json?g='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var G=document.getElementById('glance');var M=d.measures||{};
-    var WORSE={since:'05:13',stuck:'1 change',stuckNote:"Finished; waits for the owner's approval on GitHub. We'll ask on December 29.",news:null,items:[{what:'Finished changes waiting to land',now:'12',was:'8',red:true},{what:'Lane minutes without a test run',now:'18.3',was:'5.9',red:true}]};
+    var WORSE={since:'07:13',stuck:'1 change',stuckNote:"Finished; waits for one approval.",news:null,items:[]};
     (function(W){if(!W)return;var n=W.items.filter(function(i){return i.red!==false;}).length;var x=document.createElement('div');x.className='v '+(n?'bad':'good');if(!n){x.style.setProperty('--st','var(--flat)');x.style.setProperty('--stbg','var(--flat-bg)');}var row='font-size:16px;font-weight:800;margin:6px 4px 0;line-height:1.3;display:flex;justify-content:space-between;gap:8px;align-items:baseline';var was='color:var(--muted);font-weight:700;font-size:13px';x.innerHTML='<div class="v-top"><span class="v-lab">Since '+W.since+'</span><span class="v-pill">'+(n?'\u25CF '+n+' worse':(W.items.length?W.items.length+' a little worse':'\u2192 nothing worse'))+'</span></div>'+(W.items.length?W.items.map(function(i){return '<div style="'+row+'"><span><span style="color:'+(i.red===false?'var(--muted)':'var(--further)')+'">'+'\u25CF'+'</span> '+i.what+'</span><span style="white-space:nowrap"><span style="font-family:var(--num)">'+i.now+'</span> <span style="'+was+'">was '+i.was+'</span></span></div>';}).join(''):'<div style="'+row+'"><span>Nothing got worse</span></div>')+'<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px"><span><span style="color:'+(W.stuck?'var(--further)':'var(--muted)')+'">\u25A0</span> Stuck 2 hours or more</span><span style="white-space:nowrap">'+(W.stuck||'nothing')+'</span></div>';if(W.stuckNote){x.innerHTML+='<div style="font-size:13px;color:var(--muted);font-weight:600;margin:2px 4px 0 22px;line-height:1.3">'+W.stuckNote+'</div>';}if(W.news){x.innerHTML+='<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px;font-weight:700;font-size:14px"><span><span style="color:var(--closer)">\u2713 New:</span> '+W.news+'</span></div>';}if(W.corr){x.innerHTML+='<div style="'+row+';border-top:1px solid var(--line,#e3e6ec);padding-top:6px;font-weight:700;font-size:14px"><span><span style="color:var(--muted)">Corrected:</span> '+W.corr+'</span></div>';}G.appendChild(x);})(WORSE);
-    var FLOW={asOf:'07:23 on Sunday 27 Dec',q0:17,q0d:'end of 24 Dec',unsealed:null,h24:{fin:232,land:227,lab:'In the 24 hours to 07:15'},days:[{d:'25 Dec',fin:275,land:280,q:12,pr:[132,133,0]},{d:'26 Dec',fin:221,land:229,q:4,pr:[119,120,1]},{d:'27 Dec',fin:71,land:63,q:12,pr:[33,31,2],sofar:true}]};
+    var FLOW={asOf:'09:14 on Sunday 27 Dec',q0:17,q0d:'end of 24 Dec',unsealed:null,h24:{fin:235,land:237,lab:'In the 24 hours to 09:14'},days:[{d:'25 Dec',fin:275,land:280,q:12,pr:[132,133,0]},{d:'26 Dec',fin:221,land:229,q:4,pr:[119,120,1]},{d:'27 Dec',fin:94,land:86,q:12,pr:[46,42,2],sofar:true}]};
     (function(F){if(!F||!F.days||F.days.length<2)return;var t=F.days[F.days.length-1],y=F.days[F.days.length-2];var g=t.q-y.q;var QG=12;var h=F.h24||{fin:y.fin,land:y.land,lab:'On '+y.d+', the last full day'};var hd=h.land-h.fin;var cls=hd>=0?'good':'bad';
       var c=card(cls,'Are we landing as fast as we finish?',hd>=0?'Yes':'No, '+(-hd)+' behind');
       add(c,'<div class="v-what">'+(h.lab||'In the last 24 hours')+'</div>');
       add(c,'<div class="v-pair"><div class="v-now">'+h.land+'<small>landed</small></div><div class="v-now" style="color:var(--muted);font-size:40px">'+h.fin+'<small>finished</small></div></div>');
       add(c,'<div style="font-size:17px;font-weight:800;margin:4px 0 12px 4px;color:var(--'+(hd>=0?'closer':'further')+')">'+(hd>0?'\u2713 '+hd+' more landed than finished':(hd===0?'\u2713 as many landed as finished':'\u2717 '+(-hd)+' fewer landed than finished'))+'</div>');
       add(c,'<div class="v-what">Finished changes waiting to land</div>');
-      add(c,'<div class="v-pair"><div class="v-now">'+t.q+'</div>'+goalBox(String(QG),'','GOAL: UNDER')+'</div>');
+      add(c,'<div class="v-pair"><div class="v-now">'+t.q+'</div>'+goalBox(String(QG),'','GOAL: UNDER',Number(t.q)<QG)+'</div>');
       add(c,'<div style="font-size:15px;font-weight:700;margin:4px 0 0 4px;color:var(--muted)">'+(g<0?(-g)+' fewer':(g===0?'the same':g+' more'))+' than at the end of '+y.d+' ('+y.q+')</div><div style="font-size:13px;font-weight:600;margin:3px 0 0 4px;color:var(--muted)">Goal changed on 27 Dec: fixed at under 12. Until 26 Dec it was the queue of the night before (26 Dec: under 12).</div>');
       var mx=t.sofar?Math.max(t.fin,t.land,1):Math.max(t.fin,t.land,y.fin,y.land);function bar(lab,v,col){return '<div style="display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:8px;margin:5px 0"><span style="font-size:15px;font-weight:800">'+lab+'</span><span style="height:16px;border-radius:4px;background:var(--track);overflow:hidden"><span class="hit" data-t="'+lab+' on '+t.d+(t.sofar?' so far':'')+': '+v+' changes" style="display:block;height:100%;width:'+(100*v/mx).toFixed(1)+'%;background:'+col+';border-radius:0 4px 4px 0"></span></span><span style="font-family:var(--num);font-size:18px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums">'+v+'</span></div>';}
       add(c,'<div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px 4px">'+(t.sofar?'Today so far':'On '+t.d)+', in changes</div><div style="margin:0 4px">'+bar('Finished',t.fin,'var(--flat)')+bar('Landed',t.land,'var(--data)')+'</div>');
